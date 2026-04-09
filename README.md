@@ -7,7 +7,7 @@ Produktionsnahe Next.js-Web-App für persönliches Training: Onboarding, regelba
 - **Next.js 16** (App Router), TypeScript, Tailwind CSS  
 - **PostgreSQL** + **Prisma 5**  
 - **Auth.js / next-auth v5** (Credentials, Datenbank-Sessions)  
-- **Brevo** per SMTP (`nodemailer`) für Verifizierung & Passwort-Reset  
+- **Brevo** per Transactional API (`BREVO_API_KEY`), SMTP optional als Fallback  
 - **Zod** + Server Actions  
 - **Docker Compose** nur für Postgres (Port **5547**, nicht 5432)
 
