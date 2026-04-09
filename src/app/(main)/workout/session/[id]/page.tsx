@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import type { Exercise } from "@prisma/client";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { exerciseForClientComponent } from "@/lib/exercise-client";
@@ -10,6 +11,30 @@ import {
 import { WorkoutRunner } from "./WorkoutRunner";
 
 type Props = { params: Promise<{ id: string }> };
+
+function fallbackMediaForExercise(ex: Exercise) {
+  const urlByType: Record<Exercise["exerciseType"], string> = {
+    STRENGTH: "/catalog/exercises/full-body.svg",
+    MOBILITY: "/catalog/exercises/mobility.svg",
+    CARDIO: "/catalog/exercises/cardio.svg",
+    REHAB: "/catalog/exercises/rehab-shoulder.svg",
+    CORE: "/catalog/exercises/plank-core.svg",
+  };
+  return {
+    kind: "IMAGE" as const,
+    url: urlByType[ex.exerciseType] ?? "/catalog/exercises/full-body.svg",
+    alt: `Symbolbild ${ex.name}`,
+    license: "CLEARED_NO_ATTRIBUTION_NEEDED" as const,
+    origin: "OWN_OR_LICENSE_FREE" as const,
+    attributionText: null,
+    attributionAuthor: null,
+    attributionSource: "Sports Coach (eigenes SVG-Symbolbild)",
+    attributionLicenseType: null,
+    attributionUsageHint: null,
+    attributionOriginalUrl: null,
+    attributionUrl: null,
+  };
+}
 
 export default async function WorkoutSessionPage({ params }: Props) {
   const session = await auth();
@@ -43,7 +68,7 @@ export default async function WorkoutSessionPage({ params }: Props) {
       );
       const displayMedia = toClientExerciseMedia(
         pickFirstDisplayableMedia(ex.media),
-      );
+      ) ?? fallbackMediaForExercise(ex);
       const targetSets = Math.max(
         1,
         pe?.targetSets ?? ex.defaultSets ?? 3,

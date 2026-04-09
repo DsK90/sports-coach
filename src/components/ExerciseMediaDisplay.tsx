@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import type { ExerciseMedia } from "@prisma/client";
 
 type MediaProps = Pick<
@@ -32,6 +35,12 @@ export function ExerciseMediaDisplay({
   media,
   showOptionalAttributionFields = true,
 }: Props) {
+  const [imgSrc, setImgSrc] = useState(media.url);
+
+  useEffect(() => {
+    setImgSrc(media.url);
+  }, [media.url]);
+
   if (media.kind === "VIDEO_LINK") {
     return (
       <div className="rounded-xl border border-neutral-800 overflow-hidden bg-neutral-900/50">
@@ -58,9 +67,14 @@ export function ExerciseMediaDisplay({
     <figure className="rounded-xl border border-neutral-800 overflow-hidden bg-neutral-900/50">
       {/* eslint-disable-next-line @next/next/no-img-element -- externe Lizenz-URLs, keine next/image-Domain-Liste */}
       <img
-        src={media.url}
+        src={imgSrc}
         alt={media.alt ?? ""}
         className="w-full h-auto max-h-56 object-contain bg-neutral-950"
+        onError={() => {
+          if (imgSrc !== "/catalog/exercises/full-body.svg") {
+            setImgSrc("/catalog/exercises/full-body.svg");
+          }
+        }}
       />
       <ExerciseMediaAttribution
         media={media}

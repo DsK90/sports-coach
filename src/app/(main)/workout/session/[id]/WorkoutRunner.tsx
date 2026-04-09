@@ -6,7 +6,6 @@ import type { Exercise } from "@prisma/client";
 import { ExerciseDetailModal } from "@/components/ExerciseDetailModal";
 import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
 import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
-import { useWorkoutAudio } from "@/hooks/use-workout-audio";
 import { finishWorkoutSession, logWorkoutSet } from "@/actions/workout";
 
 export type RunnerItem = {
@@ -29,12 +28,13 @@ export function WorkoutRunner({
   items: RunnerItem[];
   musicNote: string;
 }) {
-  const audio = useWorkoutAudio();
+  const DEFAULT_REST_SEC = 60;
+  const [view, setView] = useState<"overview" | "exercise">("overview");
   const [ix, setIx] = useState(0);
   const [setIndex, setSetIndex] = useState(0);
   const [reps, setReps] = useState(String(items[0]?.targetReps ?? 12));
   const [weight, setWeight] = useState("");
-  const [workLeft, setWorkLeft] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const [restLeft, setRestLeft] = useState(0);
   const [roundStarted, setRoundStarted] = useState(false);
   const [done, setDone] = useState(false);
@@ -47,7 +47,7 @@ export function WorkoutRunner({
     if (!cur) return;
     setReps(String(cur.targetReps));
     setWeight("");
-    setWorkLeft(0);
+    setElapsedSec(0);
     setRestLeft(0);
     setRoundStarted(false);
     setDetailOpen(false);
@@ -55,13 +55,15 @@ export function WorkoutRunner({
 
   const advanceAfterSet = useCallback(async () => {
     if (!cur) return;
+    setRoundStarted(false);
     if (setIndex + 1 < totalSets) {
-      setRestLeft(cur.restSec);
+      setRestLeft(DEFAULT_REST_SEC);
       return;
     }
     if (ix + 1 < items.length) {
       setIx((i) => i + 1);
       setSetIndex(0);
+      setView("overview");
       return;
     }
     await finishWorkoutSession(sessionId, {});
@@ -81,32 +83,24 @@ export function WorkoutRunner({
       });
     }, 1000);
     return () => clearInterval(iv);
-  }, [restLeft > 0]);
+  }, [restLeft]);
 
   useEffect(() => {
-    if (!cur?.isTimeBased || workLeft <= 0 || !roundStarted) return;
+    if (!roundStarted || restLeft > 0) return;
     const iv = setInterval(() => {
-      setWorkLeft((s) => (s <= 1 ? 0 : s - 1));
+      setElapsedSec((s) => s + 1);
     }, 1000);
     return () => clearInterval(iv);
-  }, [cur?.isTimeBased, roundStarted, workLeft > 0]);
+  }, [roundStarted, restLeft]);
 
-  async function runCountdown() {
-    if (!cur) return;
-    await audio.unlock();
-    for (let n = 3; n >= 1; n--) {
-      audio.countdownTick();
-      await new Promise((r) => setTimeout(r, 900));
-    }
-    audio.startSignal();
-    if (cur.isTimeBased && cur.targetDurationSec) {
-      setRoundStarted(true);
-      setWorkLeft(cur.targetDurationSec);
-    }
+  function startSet() {
+    if (!cur || restLeft > 0) return;
+    setElapsedSec(0);
+    setRoundStarted(true);
   }
 
   async function confirmRepSet() {
-    if (!cur) return;
+    if (!cur || !roundStarted) return;
     const r = parseInt(reps, 10) || cur.targetReps;
     const w = weight.trim() ? parseFloat(weight) : null;
     await logWorkoutSet({
@@ -114,20 +108,32 @@ export function WorkoutRunner({
       setIndex,
       reps: r,
       weightKg: w,
+      durationSec: elapsedSec > 0 ? elapsedSec : null,
     });
     await advanceAfterSet();
   }
 
   async function confirmTimeSet() {
-    if (!cur) return;
+    if (!cur || !roundStarted) return;
+    const duration = Math.max(1, elapsedSec || cur.targetDurationSec || 1);
     await logWorkoutSet({
       sessionExerciseId: cur.sessionExerciseId,
       setIndex,
-      durationSec: cur.targetDurationSec,
+      durationSec: duration,
     });
-    setWorkLeft(0);
-    setRoundStarted(false);
     await advanceAfterSet();
+  }
+
+  function endRestNow() {
+    if (restLeft <= 0) return;
+    setRestLeft(0);
+    setSetIndex((x) => x + 1);
+  }
+
+  function fmt(sec: number) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
   const muscleList = cur
@@ -147,8 +153,63 @@ export function WorkoutRunner({
 
   if (!cur) return null;
 
+  if (view === "overview") {
+    return (
+      <div className="space-y-4">
+        <h1 className="text-xl font-semibold">Übersicht Übungen</h1>
+        <p className="text-xs text-neutral-500">
+          Wähle eine Übung zum Starten oder Fortfahren.
+        </p>
+        <ul className="space-y-2">
+          {items.map((item, idx) => {
+            const isDone = idx < ix;
+            const isCurrent = idx === ix;
+            return (
+              <li key={item.sessionExerciseId}>
+                <button
+                  type="button"
+                  className={`w-full text-left rounded-xl border px-3 py-3 ${
+                    isCurrent
+                      ? "border-emerald-600/70 bg-emerald-950/20"
+                      : isDone
+                        ? "border-neutral-700 bg-neutral-900/40"
+                        : "border-neutral-800 bg-neutral-900/20"
+                  }`}
+                  onClick={() => {
+                    setIx(idx);
+                    setSetIndex(0);
+                    setRestLeft(0);
+                    setRoundStarted(false);
+                    setElapsedSec(0);
+                    setView("exercise");
+                  }}
+                >
+                  <p className="font-medium">{item.exercise.name}</p>
+                  <p className="text-xs text-neutral-500 mt-1">
+                    {isDone ? "Erledigt" : isCurrent ? "Aktuell" : "Ausstehend"} ·{" "}
+                    {item.targetSets} Sätze
+                  </p>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <Link href="/dashboard" className="text-sm text-neutral-500 block text-center">
+          Später weitermachen
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
+      <button
+        type="button"
+        onClick={() => setView("overview")}
+        className="text-xs text-emerald-400 hover:text-emerald-300"
+      >
+        Zur Übersicht
+      </button>
       <p className="text-xs text-neutral-500">
         {ix + 1} / {items.length} Übungen
       </p>
@@ -185,11 +246,12 @@ export function WorkoutRunner({
         <p className="text-sm text-neutral-400">
           Satz {setIndex + 1} von {totalSets}
         </p>
+        <p className="text-sm text-neutral-400">
+          Timer: <span className="font-mono text-neutral-200">{fmt(elapsedSec)}</span>
+        </p>
         {restLeft > 0 ? (
           <p className="text-2xl font-mono">Pause {restLeft}s</p>
-        ) : cur.isTimeBased ? (
-          <p className="text-3xl font-mono tabular-nums">{workLeft}s</p>
-        ) : (
+        ) : !cur.isTimeBased ? (
           <div className="grid grid-cols-2 gap-3">
             <label className="text-xs text-neutral-500">
               Wdh.
@@ -210,35 +272,40 @@ export function WorkoutRunner({
               />
             </label>
           </div>
+        ) : (
+          <p className="text-xs text-neutral-500">
+            Zeitbasierte Übung: Beim Bestätigen wird die gemessene Zeit gespeichert.
+          </p>
         )}
       </div>
 
       <div className="flex flex-col gap-3">
-        {restLeft === 0 && (
+        {restLeft > 0 ? (
+          <button
+            type="button"
+            onClick={endRestNow}
+            className="rounded-xl border border-neutral-600 py-3"
+          >
+            Pause beenden
+          </button>
+        ) : !roundStarted ? (
+          <button
+            type="button"
+            onClick={startSet}
+            className="rounded-xl bg-emerald-600 hover:bg-emerald-500 py-4 font-semibold"
+          >
+            Start
+          </button>
+        ) : (
           <>
-            <button
-              type="button"
-              onClick={() => void runCountdown()}
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-500 py-4 font-semibold"
-            >
-              Audio: Countdown 3-2-1 + Start
-            </button>
             {cur.isTimeBased ? (
-              !roundStarted ? (
-                <p className="text-xs text-neutral-500 text-center">
-                  Start drücken: Countdown, dann Timer. Wenn Zeit abgelaufen, Satz speichern.
-                </p>
-              ) : workLeft > 0 ? (
-                <p className="text-xs text-amber-200/80 text-center">Timer läuft…</p>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => void confirmTimeSet()}
-                  className="rounded-xl border border-neutral-600 py-3"
-                >
-                  Satz speichern (Zeit)
-                </button>
-              )
+              <button
+                type="button"
+                onClick={() => void confirmTimeSet()}
+                className="rounded-xl border border-neutral-600 py-3"
+              >
+                Satz bestätigen (Zeit)
+              </button>
             ) : (
               <button
                 type="button"
