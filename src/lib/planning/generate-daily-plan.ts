@@ -287,11 +287,11 @@ export async function ensureDailyPlan(userId: string) {
   const equipmentRows = await prisma.userEquipment.findMany({
     where: { userId, confirmed: true },
   });
-  const available = new Set<EquipmentTag>();
+  // Bodyweight ("NONE") muss immer verfügbar sein, auch wenn zusätzliches Equipment vorhanden ist.
+  const available = new Set<EquipmentTag>(["NONE"]);
   for (const row of equipmentRows) {
     if (row.tag) available.add(row.tag);
   }
-  if (available.size === 0) available.add("NONE");
 
   const pains = await prisma.userProfilePainZone.findMany({
     where: { profileId: profile.id },
