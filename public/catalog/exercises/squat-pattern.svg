@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Kniebeuge / Unterkörper</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 36 L120 100 M120 100 L95 130 M120 100 L145 130 M120 56 L95 72 M120 56 L145 72"/>
+  <circle cx="120" cy="28" r="10" fill="#737373"/>
+</svg>

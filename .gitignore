@@ -46,3 +46,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# gebündelter Prisma-Seed (Docker-Build / npm run db:seed:bundle)
+prisma/seed.run.cjs
