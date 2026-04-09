@@ -35,10 +35,19 @@ export async function ensureDailyPlan(userId: string) {
     where: {
       userId,
       scheduledFor: { gte: start, lt: end },
+      exercises: { some: {} },
     },
     include: { exercises: { include: { exercise: true } } },
   });
   if (existing) return existing;
+
+  await prisma.workoutPlan.deleteMany({
+    where: {
+      userId,
+      scheduledFor: { gte: start, lt: end },
+      exercises: { none: {} },
+    },
+  });
 
   const profile = await prisma.userProfile.findUnique({ where: { userId } });
   if (!profile) throw new Error("Profil fehlt");
@@ -58,10 +67,13 @@ export async function ensureDailyPlan(userId: string) {
   const painZones = pains.map((p) => p.zone);
 
   const all = await prisma.exercise.findMany();
-  const candidates = all.filter((ex) => {
+  let candidates = all.filter((ex) => {
     if (painConflict(painZones, ex.cautionPainZones)) return false;
     return hasEquipment(ex.equipment, available);
   });
+  if (candidates.length === 0 && all.length > 0) {
+    candidates = all.filter((ex) => hasEquipment(ex.equipment, available));
+  }
 
   let ordered: typeof candidates = [];
   const lastSessions = await prisma.workoutSession.findMany({
