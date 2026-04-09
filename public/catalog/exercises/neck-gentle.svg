@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Nacken / sanfte Mobilisation</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <ellipse cx="120" cy="88" rx="28" ry="36" fill="none" stroke="#a3a3a3" stroke-width="3"/>
+  <path fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round"
+    d="M96 72 Q120 60 144 72"/>
+</svg>

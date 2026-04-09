@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Dehnung an Fixpunkt</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <rect x="40" y="36" width="8" height="88" rx="2" fill="#404040"/>
+  <path fill="none" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"
+    d="M120 100 L56 52"/>
+  <circle cx="128" cy="104" r="8" fill="#525252"/>
+</svg>
