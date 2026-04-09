@@ -5,6 +5,9 @@ import Link from "next/link";
 import type { Exercise } from "@prisma/client";
 import { ExerciseDetailModal } from "@/components/ExerciseDetailModal";
 import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
+import { MusicMiniController } from "@/components/music/music-mini-controller";
+import { MusicPlayer } from "@/components/music/music-player";
+import { useWorkoutCues } from "@/lib/audio/workout-cues";
 import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
 import { finishWorkoutSession, logWorkoutSet } from "@/actions/workout";
 
@@ -30,6 +33,7 @@ export function WorkoutRunner({
 }) {
   const DEFAULT_REST_SEC = 60;
   const [view, setView] = useState<"overview" | "exercise">("overview");
+  const [musicOpen, setMusicOpen] = useState(false);
   const [ix, setIx] = useState(0);
   const [setIndex, setSetIndex] = useState(0);
   const [reps, setReps] = useState(String(items[0]?.targetReps ?? 12));
@@ -39,6 +43,7 @@ export function WorkoutRunner({
   const [roundStarted, setRoundStarted] = useState(false);
   const [done, setDone] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
+  const cues = useWorkoutCues();
 
   const cur = items[ix];
   const totalSets = cur?.targetSets ?? 3;
@@ -76,6 +81,7 @@ export function WorkoutRunner({
       setRestLeft((prev) => {
         if (prev <= 1) {
           clearInterval(iv);
+          cues.restEndSignal();
           setSetIndex((x) => x + 1);
           return 0;
         }
@@ -83,7 +89,7 @@ export function WorkoutRunner({
       });
     }, 1000);
     return () => clearInterval(iv);
-  }, [restLeft]);
+  }, [cues, restLeft]);
 
   useEffect(() => {
     if (!roundStarted || restLeft > 0) return;
@@ -97,6 +103,7 @@ export function WorkoutRunner({
     if (!cur || restLeft > 0) return;
     setElapsedSec(0);
     setRoundStarted(true);
+    void cues.unlock().then(() => cues.startSignal());
   }
 
   async function confirmRepSet() {
@@ -157,6 +164,8 @@ export function WorkoutRunner({
     return (
       <div className="space-y-4">
         <h1 className="text-xl font-semibold">Übersicht Übungen</h1>
+        <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
+        {musicOpen ? <MusicPlayer /> : null}
         <p className="text-xs text-neutral-500">
           Wähle eine Übung zum Starten oder Fortfahren.
         </p>
@@ -203,6 +212,8 @@ export function WorkoutRunner({
 
   return (
     <div className="space-y-6">
+      <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
+      {musicOpen ? <MusicPlayer /> : null}
       <button
         type="button"
         onClick={() => setView("overview")}
@@ -319,7 +330,9 @@ export function WorkoutRunner({
         )}
       </div>
 
-      <p className="text-xs text-neutral-600 border-t border-neutral-800 pt-4">{musicNote}</p>
+      <p className="text-xs text-neutral-600 border-t border-neutral-800 pt-4">
+        {musicNote}
+      </p>
 
       <Link href="/dashboard" className="text-sm text-neutral-500 block text-center">
         Später weitermachen
