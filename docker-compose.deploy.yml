@@ -1,6 +1,10 @@
-# Produktion auf eigenem VPS — getrennt von inboxDaemon / mailsortdaemon.
-# Öffentlich nur Host-Port SPORTS_COACH_HTTP_PORT (Standard 13087) → Container 3000.
-# PostgreSQL nur im Docker-Netz, kein Host-Mapping (kein Konflikt mit anderen DBs).
+# Produktion auf eigenem VPS — getrennt von MailSortDaemon (inboxdaemon).
+#
+# Ports: MailSortDaemon mit docker-compose.ssl.yml bindet Host 80/443 (edge). Dieser Stack darf 80/443 nicht belegen.
+# Sports Coach: nur SPORTS_COACH_HTTP_PORT (Standard 13087) → Container 3000. Kein Konflikt mit MailSort-internen
+# Ports (api 3000, web 80, ml 8000 sind nur im Docker-Netz, nicht auf dem Host).
+#
+# Hinter derselben Edge-Nginx: SPORTS_COACH_HOST_BIND=127.0.0.1 setzen und vhost in MailSortDaemon nginx/conf.d/ (siehe deploy/COEXISTENCE-MAILSORTDAEMON.md).
 #
 # Im gleichen Verzeichnis eine Datei `.env` anlegen (siehe deploy/env.production.example).
 
@@ -49,7 +53,7 @@ services:
       UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
       ENABLE_HSTS: ${ENABLE_HSTS:-false}
     ports:
-      - "${SPORTS_COACH_HTTP_PORT:-13087}:3000"
+      - "${SPORTS_COACH_HOST_BIND:-0.0.0.0}:${SPORTS_COACH_HTTP_PORT:-13087}:3000"
     networks:
       - internal
 
