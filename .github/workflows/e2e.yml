@@ -1,0 +1,65 @@
+name: E2E
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sports_coach
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sports_coach"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sports_coach?schema=public
+      AUTH_SECRET: ci-test-secret-must-be-at-least-32-characters-long
+      AUTH_URL: http://127.0.0.1:3087
+      NEXTAUTH_URL: http://127.0.0.1:3087
+      AUTH_TRUST_HOST: "true"
+      E2E_USER_EMAIL: e2e@sports-coach.local
+      E2E_USER_PASSWORD: E2E_CI_Pass_2025_Secure!
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prisma migrate & seed
+        run: npx prisma migrate deploy && npm run db:seed && npm run e2e:seed
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Playwright
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

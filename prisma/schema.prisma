@@ -1,0 +1,600 @@
+// Sports Coach — personal training app (PostgreSQL + Prisma)
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- NextAuth (Prisma adapter) ---
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+
+  profile                 UserProfile?
+  trainingGoals           TrainingGoal[]
+  workoutPlans            WorkoutPlan[]
+  workoutSessions         WorkoutSession[]
+  progressMetrics         ProgressMetric[]
+  userEquipment           UserEquipment[]
+  equipmentPhotos         EquipmentPhoto[]
+  aiPlanLogs              AIPlanGenerationLog[]
+  adaptationDecisionLogs  AdaptationDecisionLog[]
+  exercisePreferenceScores ExercisePreferenceScore[]
+  workspaceScratchpad     WorkspaceScratchpad?
+  gamification            UserGamification?
+  achievements            UserAchievement[]
+}
+
+/// XP & Level (Gamification).
+model UserGamification {
+  userId   String   @id
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalXp  Int      @default(0)
+  level    Int      @default(1)
+  updatedAt DateTime @updatedAt
+}
+
+/// Freigeschaltete Abzeichen (key = slug, z. B. FIRST_WORKOUT).
+model UserAchievement {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key        String
+  unlockedAt DateTime @default(now())
+
+  @@unique([userId, key])
+  @@index([userId])
+}
+
+/// Persönliche Projekt-/Notiz-Fläche (Arbeitsraum im Browser).
+model WorkspaceScratchpad {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String   @db.Text @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  tokenHash String
+  expires   DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+// --- Profile & onboarding ---
+
+enum Gender {
+  MALE
+  FEMALE
+  DIVERSE
+  PREFER_NOT_SAY
+}
+
+enum TrainingLevel {
+  BEGINNER
+  LIGHT_INTERMEDIATE
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum PrimaryGoal {
+  MUSCLE_GAIN
+  FAT_LOSS
+  GENERAL_FITNESS
+  MOBILITY
+  BACK_NECK_HEALTH
+  ENDURANCE
+  MIXED
+}
+
+enum TrainingLocation {
+  HOME
+  GYM
+  BOTH
+}
+
+enum EquipmentTag {
+  NONE
+  DUMBBELL
+  BARBELL
+  RESISTANCE_BAND
+  KETTLEBELL
+  PULLUP_BAR
+  MACHINES
+  BENCH
+  MAT
+  CABLE
+  OTHER
+}
+
+enum WorkoutSplitPreference {
+  FULL_BODY
+  UPPER_LOWER
+  PUSH_PULL_LEGS
+  MOBILITY
+  CARDIO_STRENGTH
+}
+
+enum IntensityPreference {
+  LOW
+  MODERATE
+  HIGH
+}
+
+enum PainZone {
+  NECK
+  SHOULDER
+  UPPER_BACK
+  LOWER_BACK
+  KNEE
+  WRIST
+  HIP
+  ELBOW
+  CHEST
+  ANKLE
+}
+
+model UserProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  age                   Int
+  gender                Gender?
+  heightCm              Int
+  weightKg              Float
+  trainingLevel         TrainingLevel
+  primaryGoal           PrimaryGoal
+  trainingLocation      TrainingLocation
+  availableMinutes      Int
+  sessionsPerWeek       Int
+  focusAreas            String? @db.Text
+  problemAreas          String? @db.Text
+  injuries              String? @db.Text
+  workoutSplitPreference WorkoutSplitPreference
+  intensityPreference   IntensityPreference
+  sleepEnergyStressNote String? @db.Text
+
+  onboardingCompleted Boolean @default(false)
+
+  painZones UserProfilePainZone[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserProfilePainZone {
+  id        String      @id @default(cuid())
+  profileId String
+  profile   UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  zone      PainZone
+
+  @@unique([profileId, zone])
+}
+
+model TrainingGoal {
+  id          String      @id @default(cuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String?     @db.Text
+  kind        PrimaryGoal
+  active      Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+}
+
+// --- Equipment (manual + vision-assisted) ---
+
+enum UserEquipmentSource {
+  MANUAL
+  FREE_TEXT
+  VISION
+}
+
+model UserEquipment {
+  id             String              @id @default(cuid())
+  userId         String
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  source         UserEquipmentSource
+  tag            EquipmentTag?
+  customLabel    String?
+  inferenceId    String?             @unique
+  inference      EquipmentInference? @relation(fields: [inferenceId], references: [id], onDelete: SetNull)
+  confirmed      Boolean             @default(true)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([userId])
+}
+
+enum InferenceStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+model EquipmentPhoto {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storageKey  String
+  mimeType    String
+  sizeBytes   Int
+  createdAt   DateTime @default(now())
+  analyzedAt  DateTime?
+
+  inferences EquipmentInference[]
+
+  @@index([userId])
+}
+
+model EquipmentInference {
+  id           String          @id @default(cuid())
+  photoId      String
+  photo        EquipmentPhoto  @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  tag          EquipmentTag
+  confidence   Float
+  status       InferenceStatus @default(PENDING)
+  note         String?
+  rawModelJson Json?
+
+  userEquipment UserEquipment?
+
+  @@index([photoId])
+}
+
+// --- Exercise catalog ---
+
+enum ExerciseType {
+  STRENGTH
+  MOBILITY
+  CARDIO
+  REHAB
+  CORE
+}
+
+enum MuscleGroup {
+  CHEST
+  BACK
+  SHOULDERS
+  BICEPS
+  TRICEPS
+  FOREARMS
+  CORE_ABS
+  GLUTES
+  QUADS
+  HAMSTRINGS
+  CALVES
+  FULL_BODY
+  CARDIO_SYSTEM
+}
+
+model Exercise {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String         @db.Text
+  difficulty  TrainingLevel
+  exerciseType ExerciseType
+  equipment   EquipmentTag[]
+  primaryMuscles MuscleGroup[]
+  secondaryMuscles MuscleGroup[]
+  cautionPainZones PainZone[]
+  repMin      Int?
+  repMax      Int?
+  defaultSets Int            @default(3)
+  defaultRestSec Int         @default(60)
+  isTimeBased Boolean        @default(false)
+  defaultDurationSec Int?
+  contraindicationNote String? @db.Text
+
+  /// Policy: für diese Übung ist Medien-Attribution (Bildnachweise) laut Vorgabe relevant — unabhängig von einzelnen ExerciseMedia-Zeilen.
+  imageAttributionRequired Boolean @default(false)
+
+  /// Optional: Urheber:in des Übungsbilds auf Exercise-Ebene (z. B. wenn ein zentrales Katalogbild gilt).
+  imageAuthor String? @db.Text
+
+  /// Optional: Plattform/Quelle des Übungsbilds auf Exercise-Ebene (z. B. „Unsplash“, „Pexels“).
+  imageSourceName String? @db.Text
+
+  /// Optional: URL zur Quelle/Original-Seite des Übungsbilds auf Exercise-Ebene.
+  imageSourceUrl String? @db.Text
+
+  /// Optional: Lizenzbezeichnung des Übungsbilds auf Exercise-Ebene (z. B. „CC BY 4.0“, „CC0“).
+  imageLicense String? @db.Text
+
+  /// Optional: vollständige Credit-Zeile für das Übungsbild auf Exercise-Ebene (z. B. Unsplash-Attribution).
+  imageAttributionText String? @db.Text
+
+  media       ExerciseMedia[]
+  planItems   WorkoutPlanExercise[]
+  sessionItems WorkoutSessionExercise[]
+  alternativesFrom ExerciseAlternative[] @relation("ExerciseAltFrom")
+  alternativesTo   ExerciseAlternative[] @relation("ExerciseAltTo")
+  preferenceScores ExercisePreferenceScore[]
+}
+
+model ExerciseAlternative {
+  id            String   @id @default(cuid())
+  exerciseId    String
+  alternativeId String
+  exercise      Exercise @relation("ExerciseAltFrom", fields: [exerciseId], references: [id], onDelete: Cascade)
+  alternative   Exercise @relation("ExerciseAltTo", fields: [alternativeId], references: [id], onDelete: Cascade)
+
+  @@unique([exerciseId, alternativeId])
+}
+
+model ExerciseMedia {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  kind       MediaKind
+  url        String
+  alt        String?
+  sortOrder  Int      @default(0)
+
+  /// Siehe docs/MEDIA-ATTRIBUTION.md — bei UNCLEAR_DO_NOT_USE wird die URL nie gerendert.
+  license MediaLicense @default(UNCLEAR_DO_NOT_USE)
+
+  /// Pflicht, wenn license = CLEARED_ATTRIBUTION_REQUIRED (gespeicherte Credit-Zeile).
+  attributionText String? @db.Text
+
+  /// Optional: strukturierter Name Fotograf:in / Autor:in (zusätzlich zu attributionText).
+  attributionAuthor String? @db.Text
+
+  /// Optional: Plattform/Quelle (z. B. Unsplash). Auch bei CLEARED_NO_ATTRIBUTION_NEEDED empfohlen (Nachvollziehbarkeit).
+  attributionSource String? @db.Text
+
+  /// Optional: Lizenzbezeichnung (z. B. „CC BY 4.0“, „CC0“, „Unsplash License“), falls bekannt.
+  attributionLicenseType String? @db.Text
+
+  /// Optional: Hinweis zur vorgeschriebenen Nutzungsnennung (z. B. „Photo by X on Unsplash“).
+  attributionUsageHint String? @db.Text
+
+  /// Optional: URL zur Original-Seite des Werks (z. B. Foto auf Unsplash/Pexels).
+  attributionOriginalUrl String?
+
+  /// Optional: Link zu Lizenz-Deed oder weiterer Credit-/Quellen-URL.
+  attributionUrl String?
+
+  /// Herkunft des Motivs (Nachvollziehbarkeit).
+  origin MediaOrigin @default(STOCK_OR_EXTERNAL)
+
+  /// Optional: Zeitpunkt, zu dem die Freigabe dokumentiert wurde (Audit).
+  provenanceRecordedAt DateTime?
+
+  /// Optional: interner Vermerk für Betreiber (nicht in der Nutzer-UI).
+  internalProvenanceNote String? @db.Text
+}
+
+/// Lizenz-/Attributions-Status für Katalog-Medien (Übungsbilder, GIFs, Video-Links).
+enum MediaLicense {
+  CLEARED_ATTRIBUTION_REQUIRED
+  CLEARED_NO_ATTRIBUTION_NEEDED
+  UNCLEAR_DO_NOT_USE
+}
+
+enum MediaKind {
+  IMAGE
+  GIF
+  VIDEO_LINK
+}
+
+/// Woher das Medium stammt — für Nachvollziehbarkeit (siehe docs/MEDIA-ATTRIBUTION.md).
+enum MediaOrigin {
+  /// Fremdbild (Stock, Wikipedia, …); Standard für bestehende Zeilen.
+  STOCK_OR_EXTERNAL
+  /// KI-generiert — mindestens Quelle- oder Credit-Text bei Freigabe erforderlich (Logik in exercise-media.ts).
+  AI_GENERATED
+  /// Eigenes Werk / eindeutig freie Nutzung ohne Fremd-Lizenzfalle.
+  OWN_OR_LICENSE_FREE
+}
+
+// --- Plans & execution ---
+
+enum PlanGenerator {
+  RULE_BASED
+  AI_ASSISTED
+  HYBRID
+}
+
+model WorkoutPlan {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  scheduledFor DateTime?
+  weekLabel   String?
+  generator   PlanGenerator @default(RULE_BASED)
+  aiLogId     String?
+  aiLog       AIPlanGenerationLog? @relation(fields: [aiLogId], references: [id], onDelete: SetNull)
+  createdAt   DateTime      @default(now())
+
+  exercises WorkoutPlanExercise[]
+  sessions  WorkoutSession[]
+
+  @@index([userId, scheduledFor])
+}
+
+model WorkoutPlanExercise {
+  id          String     @id @default(cuid())
+  planId      String
+  plan        WorkoutPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  exerciseId  String
+  exercise    Exercise   @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  sortOrder   Int
+  targetSets  Int
+  targetReps  Int?
+  targetDurationSec Int?
+  restSec     Int        @default(60)
+  notes       String?    @db.Text
+
+  @@index([planId])
+}
+
+enum SessionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+model WorkoutSession {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planId      String?
+  plan        WorkoutPlan?  @relation(fields: [planId], references: [id], onDelete: SetNull)
+  status      SessionStatus @default(IN_PROGRESS)
+  startedAt   DateTime      @default(now())
+  endedAt     DateTime?
+  perceivedDifficulty Int?
+  painZonesBefore PainZone[]
+  painZonesAfter  PainZone[]
+  notes       String?       @db.Text
+
+  exercises WorkoutSessionExercise[]
+
+  @@index([userId, startedAt])
+}
+
+model WorkoutSessionExercise {
+  id          String         @id @default(cuid())
+  sessionId   String
+  session     WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exerciseId  String
+  exercise    Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  sortOrder   Int
+  completed   Boolean        @default(false)
+  skippedReason String?
+  painReported PainZone[]
+
+  sets WorkoutSet[]
+
+  @@index([sessionId])
+}
+
+model WorkoutSet {
+  id                 String               @id @default(cuid())
+  sessionExerciseId  String
+  sessionExercise    WorkoutSessionExercise @relation(fields: [sessionExerciseId], references: [id], onDelete: Cascade)
+  setIndex           Int
+  reps               Int?
+  weightKg           Float?
+  durationSec        Int?
+  rpe                Int?
+  restAfterSec       Int?
+  completedAt        DateTime?
+
+  @@unique([sessionExerciseId, setIndex])
+}
+
+model ProgressMetric {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime @db.Date
+  metricKey String
+  value     Float
+  meta      Json?
+
+  @@index([userId, date])
+}
+
+enum AdaptationSource {
+  RULE
+  HEURISTIC
+  AI
+}
+
+model AdaptationDecisionLog {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String?
+  source    AdaptationSource
+  decision  Json
+  createdAt DateTime         @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AIPlanGenerationLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose      String
+  model        String
+  success      Boolean
+  errorMessage String?  @db.Text
+  costEstimate Float?
+  meta         Json?
+  createdAt    DateTime @default(now())
+
+  plans WorkoutPlan[]
+}
+
+model ExercisePreferenceScore {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  score      Float    @default(0)
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, exerciseId])
+}

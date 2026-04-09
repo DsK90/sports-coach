@@ -1,0 +1,53 @@
+import Link from "next/link";
+import { auth } from "@/auth";
+import prisma from "@/lib/prisma";
+
+export default async function HistoryPage() {
+  const session = await auth();
+  if (!session?.user?.id) return null;
+
+  const rows = await prisma.workoutSession.findMany({
+    where: { userId: session.user.id, status: "COMPLETED" },
+    orderBy: { startedAt: "desc" },
+    take: 40,
+    include: {
+      plan: { select: { name: true } },
+    },
+  });
+
+  return (
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold">Historie</h1>
+      <ul className="space-y-3 text-sm">
+        {rows.length === 0 && (
+          <li className="text-neutral-500">Noch keine abgeschlossenen Trainings.</li>
+        )}
+        {rows.map((r) => (
+          <li key={r.id}>
+            <Link
+              href={`/history/${r.id}`}
+              className="border border-neutral-800 rounded-xl p-4 flex justify-between gap-4 hover:border-neutral-600 transition-colors block"
+            >
+              <div>
+                <p className="font-medium">
+                  {r.startedAt.toLocaleString("de-DE", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}
+                </p>
+                <p className="text-neutral-500">{r.plan?.name ?? "Training"}</p>
+              </div>
+              <div className="text-right text-neutral-400">
+                {r.perceivedDifficulty != null ? (
+                  <span>RPE {r.perceivedDifficulty}</span>
+                ) : (
+                  <span>—</span>
+                )}
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

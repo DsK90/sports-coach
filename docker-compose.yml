@@ -1,0 +1,23 @@
+# Nur Datenbank für lokale Entwicklung (empfohlen: App per `npm run dev` auf Port 3087).
+# PostgreSQL extern gemapst auf 5547 (nicht 5432).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sports_coach
+    ports:
+      - "5547:5432"
+    volumes:
+      - sports_coach_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sports_coach"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sports_coach_pg:
