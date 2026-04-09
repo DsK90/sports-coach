@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Rotation / Chop / Pallof</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
-    d="M120 40 L120 100 M120 100 L100 128 M120 100 L140 128"/>
-  <circle cx="120" cy="32" r="10" fill="#737373"/>
-  <path fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity="0.5"
-    d="M150 48 Q175 80 155 110"/>
-</svg>

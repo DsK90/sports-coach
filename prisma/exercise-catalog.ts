@@ -1,7 +1,6 @@
 /**
- * Katalog-Übungen + Medien (eigene SVG-Symbolbilder unter /public/catalog/exercises).
- * Es gibt keinen Hintergrund-Job: Bilder sind statische Dateien im Repo; `prisma/seed.ts` schreibt URLs in die DB.
- * Fremde Web-Bilder nur mit geklärter Lizenz + Attribution (siehe docs/MEDIA-ATTRIBUTION.md) — nicht automatisiert einbinden.
+ * Katalog-Übungen + Medien: aktuell einheitlicher Platzhalter unter /public/catalog/exercises.
+ * Stock-/Eigenbilder später mit geklärter Lizenz + Attribution (docs/MEDIA-ATTRIBUTION.md).
  */
 import type {
   EquipmentTag,
@@ -45,15 +44,19 @@ export type CatalogExercise = {
   media?: CatalogMedia[];
 };
 
-function ownSvg(path: string, alt: string): CatalogMedia {
+const CATALOG_EXERCISE_PLACEHOLDER = "/catalog/exercises/exercise-placeholder.svg";
+
+/** Einheitliches Platzhalter-Medium; erster Parameter bleibt aus Kompatibilität mit dem Katalog-Array ungenutzt. */
+function ownSvg(_pathUnused: string, alt: string): CatalogMedia {
+  void _pathUnused;
   return {
     kind: "IMAGE",
-    url: path,
+    url: CATALOG_EXERCISE_PLACEHOLDER,
     alt,
     sortOrder: 0,
     license: "CLEARED_NO_ATTRIBUTION_NEEDED",
     origin: "OWN_OR_LICENSE_FREE",
-    attributionSource: "Sports Coach (eigenes SVG-Symbolbild)",
+    attributionSource: "Sports Coach (Platzhalter, wird durch Stock-Bilder ersetzt)",
     attributionText: null,
   };
 }

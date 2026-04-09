@@ -150,19 +150,24 @@ function trimToTimeBudgetEntries(
       0,
     );
   }
+  const MIN_MAIN_KEEP = 4;
   const minBySegment: Record<PlanSegment, number> = {
     WARMUP: 1,
-    MAIN: 3,
+    MAIN: MIN_MAIN_KEEP,
     COOLDOWN: 1,
   };
   const segmentCount = (seg: PlanSegment) =>
     out.reduce((n, e) => n + (e.segment === seg ? 1 : 0), 0);
 
   while (out.length > minKeep && totalMin(out) > minutesBudget + 6) {
-    const mainIdxFromEnd = [...out]
-      .map((e, i) => ({ e, i }))
-      .reverse()
-      .find((x) => x.e.segment === "MAIN");
+    const mainCount = segmentCount("MAIN");
+    const mainIdxFromEnd =
+      mainCount > MIN_MAIN_KEEP
+        ? [...out]
+            .map((e, i) => ({ e, i }))
+            .reverse()
+            .find((x) => x.e.segment === "MAIN")
+        : undefined;
     if (mainIdxFromEnd) {
       out.splice(mainIdxFromEnd.i, 1);
       continue;
@@ -237,7 +242,8 @@ export async function ensureDailyPlan(userId: string) {
   const end = new Date(start);
   end.setDate(end.getDate() + 1);
 
-  const STRUCTURED_MIN_EXERCISES = 9;
+  /** Mindestens 1 Warmup + 4 Main + 1 Cooldown (nach Trim-Schutz). */
+  const STRUCTURED_MIN_EXERCISES = 6;
   const existing = await prisma.workoutPlan.findFirst({
     where: {
       userId,
@@ -326,15 +332,15 @@ export async function ensureDailyPlan(userId: string) {
   const mainPool = candidates.filter(isMainCandidate);
   const used = new Set<string>();
 
-  let warm = pickPhase(warmPool, recentMuscles, 2, 3, used);
-  if (warm.length < 2) {
+  let warm = pickPhase(warmPool, recentMuscles, 1, 3, used);
+  if (warm.length < 1) {
     const extra = candidates.filter(
       (e) => !used.has(e.id) && e.exerciseType === "MOBILITY",
     );
-    const fill = pickPhase(extra, recentMuscles, 2 - warm.length, 2 - warm.length, used);
+    const fill = pickPhase(extra, recentMuscles, 1 - warm.length, 1 - warm.length, used);
     warm = [...warm, ...fill];
   }
-  if (warm.length < 2) {
+  if (warm.length < 1) {
     warm = [
       ...warm,
       ...supplementWarmOrCoolExercises(
@@ -343,7 +349,7 @@ export async function ensureDailyPlan(userId: string) {
         available,
         recentMuscles,
         used,
-        2 - warm.length,
+        1 - warm.length,
       ),
     ];
   }
@@ -353,8 +359,10 @@ export async function ensureDailyPlan(userId: string) {
     warm = [...warm, m];
   }
 
-  let main = pickPhase(mainPool, recentMuscles, 5, 5, used);
-  if (main.length < 5) {
+  const MAIN_TARGET = 5;
+  const MAIN_MIN = 4;
+  let main = pickPhase(mainPool, recentMuscles, MAIN_TARGET, MAIN_TARGET, used);
+  if (main.length < MAIN_TARGET) {
     const fillerPool = candidates.filter(
       (e) =>
         !used.has(e.id) &&
@@ -363,31 +371,36 @@ export async function ensureDailyPlan(userId: string) {
           (e.exerciseType === "CARDIO" && HIGH_IMPACT_CARDIO_SLUGS.has(e.slug)) ||
           (e.exerciseType === "REHAB" && MAIN_REHAB_SLUGS.has(e.slug))),
     );
-    const need = 5 - main.length;
+    const need = MAIN_TARGET - main.length;
     const add = pickPhase(fillerPool, recentMuscles, need, need, used);
     main = [...main, ...add];
   }
-  if (main.length < 5) {
+  if (main.length < MAIN_TARGET) {
     const broad = candidates.filter((e) => !used.has(e.id));
-    const need = 5 - main.length;
+    const need = MAIN_TARGET - main.length;
+    main = [...main, ...pickPhase(broad, recentMuscles, need, need, used)];
+  }
+  if (main.length < MAIN_MIN) {
+    const broad = candidates.filter((e) => !used.has(e.id));
+    const need = MAIN_MIN - main.length;
     main = [...main, ...pickPhase(broad, recentMuscles, need, need, used)];
   }
 
   let cool = pickPhase(
     warmPool.filter((e) => !used.has(e.id)),
     recentMuscles,
-    2,
+    1,
     3,
     used,
   );
-  if (cool.length < 2) {
+  if (cool.length < 1) {
     const extra = candidates.filter(
       (e) => !used.has(e.id) && isWarmOrCoolCandidate(e),
     );
-    const fill = pickPhase(extra, recentMuscles, 2 - cool.length, 3 - cool.length, used);
+    const fill = pickPhase(extra, recentMuscles, 1 - cool.length, 3 - cool.length, used);
     cool = [...cool, ...fill];
   }
-  if (cool.length < 2) {
+  if (cool.length < 1) {
     cool = [
       ...cool,
       ...supplementWarmOrCoolExercises(
@@ -396,7 +409,7 @@ export async function ensureDailyPlan(userId: string) {
         available,
         recentMuscles,
         used,
-        2 - cool.length,
+        1 - cool.length,
       ),
     ];
   }

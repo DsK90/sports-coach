@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Armbeuge / Curl</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"
-    d="M88 112 Q100 72 132 56"/>
-  <circle cx="140" cy="52" r="10" fill="none" stroke="#737373" stroke-width="2"/>
-</svg>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Plank / Rumpf</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
-    d="M48 100 L192 100 M72 100 L72 124 M168 100 L168 124 M96 100 L120 76 L144 100"/>
-  <circle cx="120" cy="64" r="10" fill="#737373"/>
-</svg>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Burpee / Sprung</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"
-    d="M96 120 L120 56 L144 120 M108 88 L132 88"/>
-  <circle cx="120" cy="48" r="6" fill="#525252"/>
-</svg>

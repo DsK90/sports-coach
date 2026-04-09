@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Step-up</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <rect x="96" y="96" width="80" height="24" rx="4" fill="none" stroke="#a3a3a3" stroke-width="3"/>
-  <path fill="none" stroke="#737373" stroke-width="3" stroke-linecap="round"
-    d="M120 88 L120 56"/>
-  <circle cx="120" cy="48" r="8" fill="#525252"/>
-</svg>

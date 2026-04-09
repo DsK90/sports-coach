@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Sprunggelenk-Mobilisation</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"
-    d="M100 120 Q120 88 140 120 Q120 100 100 120"/>
-  <circle cx="120" cy="124" r="6" fill="#525252"/>
-</svg>

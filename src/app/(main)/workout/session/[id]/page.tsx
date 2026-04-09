@@ -15,24 +15,16 @@ import { WorkoutRunner } from "./WorkoutRunner";
 type Props = { params: Promise<{ id: string }> };
 
 function fallbackMediaForExercise(ex: Exercise) {
-  const urlByType: Record<Exercise["exerciseType"], string> = {
-    STRENGTH: "/catalog/exercises/full-body.svg",
-    MOBILITY: "/catalog/exercises/mobility.svg",
-    CARDIO: "/catalog/exercises/cardio.svg",
-    REHAB: "/catalog/exercises/rehab-shoulder.svg",
-    CORE: "/catalog/exercises/plank-core.svg",
-  };
+  const placeholder = "/catalog/exercises/exercise-placeholder.svg";
   return {
     kind: "IMAGE" as const,
-    url: rewriteCatalogMediaUrl(
-      urlByType[ex.exerciseType] ?? "/catalog/exercises/full-body.svg",
-    ),
+    url: rewriteCatalogMediaUrl(placeholder),
     alt: `Symbolbild ${ex.name}`,
     license: "CLEARED_NO_ATTRIBUTION_NEEDED" as const,
     origin: "OWN_OR_LICENSE_FREE" as const,
     attributionText: null,
     attributionAuthor: null,
-    attributionSource: "Sports Coach (eigenes SVG-Symbolbild)",
+    attributionSource: "Sports Coach (Platzhalter)",
     attributionLicenseType: null,
     attributionUsageHint: null,
     attributionOriginalUrl: null,

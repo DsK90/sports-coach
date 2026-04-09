@@ -36,7 +36,7 @@ export function ExerciseMediaDisplay({
   media,
   showOptionalAttributionFields = true,
 }: Props) {
-  const fallbackSvg = rewriteCatalogMediaUrl("/catalog/exercises/full-body.svg");
+  const fallbackSvg = rewriteCatalogMediaUrl("/catalog/exercises/exercise-placeholder.svg");
   const [imgSrc, setImgSrc] = useState(media.url);
 
   useEffect(() => {

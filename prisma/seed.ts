@@ -1,5 +1,5 @@
 /**
- * Katalog-Seed: Übungen + ExerciseMedia (eigene SVGs).
+ * Katalog-Seed: Übungen + ExerciseMedia (einheitlicher Platzhalter bis Stock-Bilder).
  * Lokal: `npm run db:seed` — Produktion: gebündeltes `seed.run.cjs` via Docker-Entrypoint.
  */
 import { PrismaClient } from "@prisma/client";

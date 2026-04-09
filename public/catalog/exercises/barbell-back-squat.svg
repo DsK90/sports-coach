@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
-  <title id="t">Symbolbild: Kniebeuge mit Langhantel</title>
-  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
-  <path fill="none" stroke="#737373" stroke-width="4" stroke-linecap="round"
-    d="M70 42 L170 42"/>
-  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
-    d="M120 42 L120 58 M120 58 L98 95 L88 128 M120 58 L142 95 L152 128"/>
-  <circle cx="120" cy="34" r="10" fill="#737373"/>
-</svg>
