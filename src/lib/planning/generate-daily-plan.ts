@@ -1,5 +1,12 @@
-import type { EquipmentTag, Exercise, MuscleGroup, PainZone } from "@prisma/client";
+import type { EquipmentTag, Exercise, MuscleGroup, PainZone, PlanSegment } from "@prisma/client";
 import prisma from "@/lib/prisma";
+import {
+  HIGH_IMPACT_CARDIO_SLUGS,
+  isMainCandidate,
+  isWarmOrCoolCandidate,
+  MAIN_REHAB_SLUGS,
+} from "@/lib/planning/plan-phases";
+import { clampSetsPerExercise } from "@/lib/training-preferences";
 
 function hasEquipment(
   required: EquipmentTag[],
@@ -21,34 +28,6 @@ function painConflict(zones: PainZone[], caution: PainZone[]): boolean {
   if (overlap.length === 0) return false;
   if (zones.length <= 1) return true;
   return overlap.length >= 2;
-}
-
-/** Cardio mit hoher Stoßbelastung → Hauptteil, nicht Warm-up/Cool-down. */
-const HIGH_IMPACT_CARDIO_SLUGS = new Set([
-  "jumping-jacks",
-  "jump-rope",
-  "mountain-climber",
-  "burpee",
-  "burpee-no-jump",
-  "skater-hops",
-]);
-
-/** Rehab-Züge, die als Kraft-/Hauptteil zählen (nicht nur Mobilisation). */
-const MAIN_REHAB_SLUGS = new Set(["band-face-pull", "band-pull-apart"]);
-
-function isWarmOrCoolCandidate(ex: Pick<Exercise, "exerciseType" | "slug">): boolean {
-  if (ex.exerciseType === "MOBILITY") return true;
-  if (ex.exerciseType === "CARDIO") return !HIGH_IMPACT_CARDIO_SLUGS.has(ex.slug);
-  if (ex.exerciseType === "REHAB") return !MAIN_REHAB_SLUGS.has(ex.slug);
-  return false;
-}
-
-function isMainCandidate(ex: Pick<Exercise, "exerciseType" | "slug">): boolean {
-  if (ex.exerciseType === "STRENGTH") return true;
-  if (ex.exerciseType === "CORE") return true;
-  if (ex.exerciseType === "CARDIO") return HIGH_IMPACT_CARDIO_SLUGS.has(ex.slug);
-  if (ex.exerciseType === "REHAB") return MAIN_REHAB_SLUGS.has(ex.slug);
-  return false;
 }
 
 /** Deterministischer Tie-Break statt Math.random (vermeidet unnötige Varianz bei SSR/Logs). */
@@ -94,24 +73,53 @@ function pickPhase(
   return out;
 }
 
-function estimateExerciseMinutes(ex: Exercise): number {
+function estimateExerciseMinutes(ex: Exercise, setCount: number): number {
   const perSet = ex.isTimeBased ? (ex.defaultDurationSec ?? 40) / 60 : 1.2;
-  const sets = ex.defaultSets;
-  const restMin = (ex.defaultRestSec * sets) / 60;
-  return sets * perSet + restMin + 2;
+  const restMin = (ex.defaultRestSec * setCount) / 60;
+  return setCount * perSet + restMin + 2;
 }
 
-function trimToTimeBudget(
-  exercises: Exercise[],
+type PlanEntry = { ex: Exercise; segment: PlanSegment };
+
+function trimToTimeBudgetEntries(
+  entries: PlanEntry[],
   minutesBudget: number,
   minKeep: number,
-): Exercise[] {
-  const out = [...exercises];
-  function totalMin(list: Exercise[]) {
-    return list.reduce((s, ex) => s + estimateExerciseMinutes(ex), 0);
+  setCount: number,
+): PlanEntry[] {
+  const out = [...entries];
+  function totalMin(list: PlanEntry[]) {
+    return list.reduce((s, e) => s + estimateExerciseMinutes(e.ex, setCount), 0);
   }
+  const minBySegment: Record<PlanSegment, number> = {
+    WARMUP: 1,
+    MAIN: 3,
+    COOLDOWN: 1,
+  };
+  const segmentCount = (seg: PlanSegment) =>
+    out.reduce((n, e) => n + (e.segment === seg ? 1 : 0), 0);
+
   while (out.length > minKeep && totalMin(out) > minutesBudget + 6) {
-    out.pop();
+    const mainIdxFromEnd = [...out]
+      .map((e, i) => ({ e, i }))
+      .reverse()
+      .find((x) => x.e.segment === "MAIN");
+    if (mainIdxFromEnd) {
+      out.splice(mainIdxFromEnd.i, 1);
+      continue;
+    }
+
+    const removableIdxFromEnd = [...out]
+      .map((e, i) => ({ e, i }))
+      .reverse()
+      .find((x) => segmentCount(x.e.segment) > minBySegment[x.e.segment]);
+    if (removableIdxFromEnd) {
+      out.splice(removableIdxFromEnd.i, 1);
+      continue;
+    }
+
+    // Nichts mehr kürzbar, ohne die Phasen-Struktur zu verlieren.
+    break;
   }
   return out;
 }
@@ -131,7 +139,19 @@ export async function ensureDailyPlan(userId: string) {
     },
     include: { exercises: { include: { exercise: true } } },
   });
-  if (existing && existing.exercises.length >= STRUCTURED_MIN_EXERCISES) {
+  const hasPhaseTags =
+    existing?.exercises.length &&
+    existing.exercises.every((e) => e.planSegment != null);
+  const hasWarmAndCool =
+    !!existing &&
+    existing.exercises.some((e) => e.planSegment === "WARMUP") &&
+    existing.exercises.some((e) => e.planSegment === "COOLDOWN");
+  if (
+    existing &&
+    existing.exercises.length >= STRUCTURED_MIN_EXERCISES &&
+    hasPhaseTags &&
+    hasWarmAndCool
+  ) {
     return existing;
   }
 
@@ -141,6 +161,8 @@ export async function ensureDailyPlan(userId: string) {
 
   const profile = await prisma.userProfile.findUnique({ where: { userId } });
   if (!profile) throw new Error("Profil fehlt");
+
+  const setsPerExercise = clampSetsPerExercise(profile.setsPerExercise);
 
   const equipmentRows = await prisma.userEquipment.findMany({
     where: { userId, confirmed: true },
@@ -228,19 +250,35 @@ export async function ensureDailyPlan(userId: string) {
     cool = [...cool, ...fill];
   }
 
-  let ordered: Exercise[] = [...warm, ...main, ...cool];
+  let orderedEntries: PlanEntry[] = [
+    ...warm.map((ex) => ({ ex, segment: "WARMUP" as const })),
+    ...main.map((ex) => ({ ex, segment: "MAIN" as const })),
+    ...cool.map((ex) => ({ ex, segment: "COOLDOWN" as const })),
+  ];
 
   const minutesBudget = profile.availableMinutes;
-  ordered = trimToTimeBudget(ordered, minutesBudget, 7);
+  orderedEntries = trimToTimeBudgetEntries(
+    orderedEntries,
+    minutesBudget,
+    7,
+    setsPerExercise,
+  );
 
-  if (ordered.length === 0 && candidates.length > 0) {
+  if (orderedEntries.length === 0 && candidates.length > 0) {
     const scored = candidates.map((ex) => ({
       ex,
       s: scoreExercise(ex, recentMuscles),
     }));
     scored.sort((a, b) => b.s - a.s);
-    ordered = scored.slice(0, 10).map((x) => x.ex);
-    ordered = trimToTimeBudget(ordered, minutesBudget, 4);
+    orderedEntries = scored
+      .slice(0, 10)
+      .map((x) => ({ ex: x.ex, segment: "MAIN" as const }));
+    orderedEntries = trimToTimeBudgetEntries(
+      orderedEntries,
+      minutesBudget,
+      4,
+      setsPerExercise,
+    );
   }
 
   const weekLabel = `KW ${start.toLocaleDateString("de-DE", { month: "short", day: "numeric" })}`;
@@ -253,13 +291,14 @@ export async function ensureDailyPlan(userId: string) {
       weekLabel,
       generator: "RULE_BASED",
       exercises: {
-        create: ordered.map((ex, idx) => ({
-          exerciseId: ex.id,
+        create: orderedEntries.map((e, idx) => ({
+          exerciseId: e.ex.id,
+          planSegment: e.segment,
           sortOrder: idx,
-          targetSets: ex.defaultSets,
-          targetReps: ex.isTimeBased ? null : ex.repMax ?? 12,
-          targetDurationSec: ex.isTimeBased ? ex.defaultDurationSec : null,
-          restSec: ex.defaultRestSec,
+          targetSets: setsPerExercise,
+          targetReps: e.ex.isTimeBased ? null : e.ex.repMax ?? 12,
+          targetDurationSec: e.ex.isTimeBased ? e.ex.defaultDurationSec : null,
+          restSec: e.ex.defaultRestSec,
         })),
       },
     },
@@ -272,7 +311,7 @@ export async function ensureDailyPlan(userId: string) {
       source: "RULE",
       decision: {
         reason: "daily_plan_phased",
-        exerciseIds: ordered.map((e) => e.id),
+        exerciseIds: orderedEntries.map((e) => e.ex.id),
         equipment: [...available],
         warm: warm.length,
         main: main.length,

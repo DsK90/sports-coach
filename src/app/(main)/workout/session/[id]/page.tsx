@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import type { Exercise } from "@prisma/client";
+import type { Exercise, PlanSegment } from "@prisma/client";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { exerciseForClientComponent } from "@/lib/exercise-client";
 import {
   pickFirstDisplayableMedia,
+  rewriteCatalogMediaUrl,
   toClientExerciseMedia,
 } from "@/lib/exercise-media";
 import { WorkoutRunner } from "./WorkoutRunner";
@@ -22,7 +23,9 @@ function fallbackMediaForExercise(ex: Exercise) {
   };
   return {
     kind: "IMAGE" as const,
-    url: urlByType[ex.exerciseType] ?? "/catalog/exercises/full-body.svg",
+    url: rewriteCatalogMediaUrl(
+      urlByType[ex.exerciseType] ?? "/catalog/exercises/full-body.svg",
+    ),
     alt: `Symbolbild ${ex.name}`,
     license: "CLEARED_NO_ATTRIBUTION_NEEDED" as const,
     origin: "OWN_OR_LICENSE_FREE" as const,
@@ -34,6 +37,14 @@ function fallbackMediaForExercise(ex: Exercise) {
     attributionOriginalUrl: null,
     attributionUrl: null,
   };
+}
+
+function inferLegacyPlanSegment(index: number, total: number): PlanSegment {
+  const warmCount = total >= 6 ? 2 : 1;
+  const coolCount = total >= 6 ? 2 : 1;
+  if (index < warmCount) return "WARMUP";
+  if (index >= Math.max(warmCount, total - coolCount)) return "COOLDOWN";
+  return "MAIN";
 }
 
 export default async function WorkoutSessionPage({ params }: Props) {
@@ -59,9 +70,9 @@ export default async function WorkoutSessionPage({ params }: Props) {
   });
   if (!ws) notFound();
 
-  const targets = ws.exercises
-    .filter((se) => se.exercise)
-    .map((se) => {
+  const filteredExercises = ws.exercises.filter((se) => se.exercise);
+  const totalItems = filteredExercises.length;
+  const targets = filteredExercises.map((se, idx) => {
       const ex = se.exercise!;
       const pe = ws.plan?.exercises.find(
         (p) => p.exerciseId === se.exerciseId && p.sortOrder === se.sortOrder,
@@ -82,6 +93,7 @@ export default async function WorkoutSessionPage({ params }: Props) {
         sessionExerciseId: se.id,
         exercise: exerciseForClientComponent(ex),
         displayMedia,
+        planSegment: pe?.planSegment ?? inferLegacyPlanSegment(idx, totalItems),
         targetSets,
         targetReps,
         targetDurationSec: pe?.targetDurationSec ?? ex.defaultDurationSec,

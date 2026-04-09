@@ -201,6 +201,8 @@ model UserProfile {
   primaryGoal           PrimaryGoal
   trainingLocation      TrainingLocation
   availableMinutes      Int
+  /// Standard-Sätze pro Übung für neue Tagespläne (1–12).
+  setsPerExercise       Int            @default(3)
   sessionsPerWeek       Int
   focusAreas            String? @db.Text
   problemAreas          String? @db.Text
@@ -452,6 +454,12 @@ enum PlanGenerator {
   HYBRID
 }
 
+enum PlanSegment {
+  WARMUP
+  MAIN
+  COOLDOWN
+}
+
 model WorkoutPlan {
   id          String        @id @default(cuid())
   userId      String
@@ -476,6 +484,8 @@ model WorkoutPlanExercise {
   plan        WorkoutPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
   exerciseId  String
   exercise    Exercise   @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  /// Phasenzuordnung beim Erzeugen des Tagesplans; ältere Zeilen können null sein.
+  planSegment PlanSegment?
   sortOrder   Int
   targetSets  Int
   targetReps  Int?

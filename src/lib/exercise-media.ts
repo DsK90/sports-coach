@@ -35,6 +35,17 @@ export function pickFirstDisplayableMedia(
 }
 
 /** Nur RSC→Client-sichere Felder (keine `Date`, keine internen Spalten wie `id` / `exerciseId`). */
+/**
+ * Liefert Katalog-SVGs über eine Route mit garantiertem `image/svg+xml` — vermeidet
+ * kaputte `<img>` bei Proxy/nosniff, wenn `/public/catalog` mit falschem MIME ausgeliefert wird.
+ */
+export function rewriteCatalogMediaUrl(url: string): string {
+  if (url.startsWith("/catalog/")) {
+    return `/api/catalog-media/${url.slice("/catalog/".length)}`;
+  }
+  return url;
+}
+
 export type ClientExerciseMediaDisplay = Pick<
   ExerciseMedia,
   | "kind"
@@ -57,7 +68,7 @@ export function toClientExerciseMedia(
   if (!m) return null;
   return {
     kind: m.kind,
-    url: m.url,
+    url: rewriteCatalogMediaUrl(m.url),
     alt: m.alt,
     license: m.license,
     origin: m.origin,

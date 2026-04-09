@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import type { Exercise } from "@prisma/client";
+import type { Exercise, PlanSegment } from "@prisma/client";
 import { ExerciseDetailModal } from "@/components/ExerciseDetailModal";
 import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
 import { MusicMiniController } from "@/components/music/music-mini-controller";
@@ -15,12 +15,25 @@ export type RunnerItem = {
   sessionExerciseId: string;
   exercise: Exercise;
   displayMedia: ClientExerciseMediaDisplay | null;
+  /** Aus Tagesplan; null bei älteren Plänen → UI behandelt als Hauptteil. */
+  planSegment: PlanSegment | null;
   targetSets: number;
   targetReps: number;
   targetDurationSec: number | null;
   restSec: number;
   isTimeBased: boolean;
 };
+
+const SEGMENT_ORDER: PlanSegment[] = ["WARMUP", "MAIN", "COOLDOWN"];
+const SEGMENT_LABEL: Record<PlanSegment, string> = {
+  WARMUP: "Aufwärmen",
+  MAIN: "Hauptteil",
+  COOLDOWN: "Ausklang",
+};
+
+function segmentFor(item: RunnerItem): PlanSegment {
+  return item.planSegment ?? "MAIN";
+}
 
 export function WorkoutRunner({
   sessionId,
@@ -169,40 +182,90 @@ export function WorkoutRunner({
         <p className="text-xs text-neutral-500">
           Wähle eine Übung zum Starten oder Fortfahren.
         </p>
-        <ul className="space-y-2">
-          {items.map((item, idx) => {
-            const isDone = idx < ix;
-            const isCurrent = idx === ix;
-            return (
-              <li key={item.sessionExerciseId}>
-                <button
-                  type="button"
-                  className={`w-full text-left rounded-xl border px-3 py-3 ${
-                    isCurrent
-                      ? "border-emerald-600/70 bg-emerald-950/20"
-                      : isDone
-                        ? "border-neutral-700 bg-neutral-900/40"
-                        : "border-neutral-800 bg-neutral-900/20"
-                  }`}
-                  onClick={() => {
-                    setIx(idx);
-                    setSetIndex(0);
-                    setRestLeft(0);
-                    setRoundStarted(false);
-                    setElapsedSec(0);
-                    setView("exercise");
-                  }}
-                >
-                  <p className="font-medium">{item.exercise.name}</p>
-                  <p className="text-xs text-neutral-500 mt-1">
-                    {isDone ? "Erledigt" : isCurrent ? "Aktuell" : "Ausstehend"} ·{" "}
-                    {item.targetSets} Sätze
-                  </p>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {(() => {
+          const indexed = items.map((item, idx) => ({ item, idx }));
+          const nonEmptySegments = SEGMENT_ORDER.filter((seg) =>
+            indexed.some(({ item }) => segmentFor(item) === seg),
+          );
+          const showSegmentTitles = nonEmptySegments.length > 1;
+          return (
+            <div className="space-y-5">
+              {SEGMENT_ORDER.map((seg) => {
+                const rows = indexed.filter(({ item }) => segmentFor(item) === seg);
+                if (rows.length === 0) return null;
+                return (
+                  <section
+                    key={seg}
+                    className={
+                      showSegmentTitles
+                        ? "rounded-xl border border-neutral-800/70 bg-neutral-900/25 p-3 space-y-2"
+                        : "space-y-2"
+                    }
+                  >
+                    {showSegmentTitles ? (
+                      <h2 className="text-[11px] font-semibold uppercase tracking-wider text-emerald-500/90 px-1">
+                        {SEGMENT_LABEL[seg]}
+                      </h2>
+                    ) : null}
+                    <ul className="space-y-2">
+                      {rows.map(({ item, idx }) => {
+                        const isDone = idx < ix;
+                        const isCurrent = idx === ix;
+                        const thumb =
+                          item.displayMedia && item.displayMedia.kind !== "VIDEO_LINK"
+                            ? item.displayMedia.url
+                            : null;
+                        return (
+                          <li key={item.sessionExerciseId}>
+                            <button
+                              type="button"
+                              className={`w-full text-left rounded-xl border px-3 py-3 flex gap-3 items-center ${
+                                isCurrent
+                                  ? "border-emerald-600/70 bg-emerald-950/20"
+                                  : isDone
+                                    ? "border-neutral-700 bg-neutral-900/40"
+                                    : "border-neutral-800 bg-neutral-900/20"
+                              }`}
+                              onClick={() => {
+                                setIx(idx);
+                                setSetIndex(0);
+                                setRestLeft(0);
+                                setRoundStarted(false);
+                                setElapsedSec(0);
+                                setView("exercise");
+                              }}
+                            >
+                              {thumb ? (
+                                // eslint-disable-next-line @next/next/no-img-element -- dynamische Katalog-/Lizenz-URLs
+                                <img
+                                  src={thumb}
+                                  alt=""
+                                  className="h-16 w-16 shrink-0 rounded-lg object-cover bg-neutral-950 border border-neutral-800/80"
+                                />
+                              ) : (
+                                <div
+                                  className="h-16 w-16 shrink-0 rounded-lg bg-neutral-950 border border-neutral-800/80"
+                                  aria-hidden
+                                />
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <p className="font-medium">{item.exercise.name}</p>
+                                <p className="text-xs text-neutral-500 mt-1">
+                                  {isDone ? "Erledigt" : isCurrent ? "Aktuell" : "Ausstehend"} ·{" "}
+                                  {item.targetSets} Sätze
+                                </p>
+                              </div>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          );
+        })()}
         <Link href="/dashboard" className="text-sm text-neutral-500 block text-center">
           Später weitermachen
         </Link>

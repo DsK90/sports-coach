@@ -1,9 +1,19 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import prisma from "@/lib/prisma";
+import { SetsPerExerciseForm } from "./SetsPerExerciseForm";
 
 export default async function SettingsPage() {
   const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+
   const aiOn = process.env.AI_ENABLED === "true";
+
+  const profile = await prisma.userProfile.findUnique({
+    where: { userId: session.user.id },
+    select: { setsPerExercise: true },
+  });
 
   return (
     <div className="space-y-8">
@@ -36,9 +46,20 @@ export default async function SettingsPage() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
-        <h2 className="text-sm font-medium text-neutral-300">Training & Musik</h2>
-        <p className="text-sm text-neutral-400">
+      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-4">
+        <h2 className="text-sm font-medium text-neutral-300">Training</h2>
+        {profile ? (
+          <SetsPerExerciseForm initialValue={profile.setsPerExercise} />
+        ) : (
+          <p className="text-sm text-neutral-500">
+            Bitte zuerst das{" "}
+            <Link href="/onboarding" className="text-emerald-400">
+              Onboarding
+            </Link>{" "}
+            abschließen.
+          </p>
+        )}
+        <p className="text-sm text-neutral-400 border-t border-neutral-800 pt-4">
           Musik wird nicht in der App gestreamt. Du kannst parallel Spotify, YouTube o. Ä. nutzen —
           der Workout-Screen bleibt fokussiert auf Sets und Timer.
         </p>

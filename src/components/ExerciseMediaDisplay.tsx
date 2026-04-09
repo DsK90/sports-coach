@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ExerciseMedia } from "@prisma/client";
+import { rewriteCatalogMediaUrl } from "@/lib/exercise-media";
 
 type MediaProps = Pick<
   ExerciseMedia,
@@ -35,6 +36,7 @@ export function ExerciseMediaDisplay({
   media,
   showOptionalAttributionFields = true,
 }: Props) {
+  const fallbackSvg = rewriteCatalogMediaUrl("/catalog/exercises/full-body.svg");
   const [imgSrc, setImgSrc] = useState(media.url);
 
   useEffect(() => {
@@ -71,8 +73,8 @@ export function ExerciseMediaDisplay({
         alt={media.alt ?? ""}
         className="w-full h-auto max-h-56 object-contain bg-neutral-950"
         onError={() => {
-          if (imgSrc !== "/catalog/exercises/full-body.svg") {
-            setImgSrc("/catalog/exercises/full-body.svg");
+          if (imgSrc !== fallbackSvg) {
+            setImgSrc(fallbackSvg);
           }
         }}
       />
