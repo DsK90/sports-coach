@@ -1,4 +1,3 @@
-import { revalidatePath } from "next/cache";
 import prisma from "@/lib/prisma";
 
 /** Erstellt eine IN_PROGRESS-Session inkl. Übungen aus dem Plan (für RSC, ohne Server-Action). */
@@ -33,6 +32,5 @@ export async function createWorkoutSessionFromPlan(opts: {
     return w;
   });
 
-  revalidatePath("/dashboard");
   return ws.id;
 }
