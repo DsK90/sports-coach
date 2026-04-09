@@ -38,19 +38,34 @@ export async function updateSetsPerExerciseAction(
     })
   ).map((p) => p.id);
 
+  const prefRows = await prisma.userExerciseSetsPreference.findMany({
+    where: { userId: session.user.id },
+    select: { exerciseId: true },
+  });
+  const skipExerciseIds = prefRows.map((r) => r.exerciseId);
+
+  const planExercisePatch =
+    planIds.length === 0
+      ? null
+      : skipExerciseIds.length === 0
+        ? prisma.workoutPlanExercise.updateMany({
+            where: { planId: { in: planIds } },
+            data: { targetSets: sets },
+          })
+        : prisma.workoutPlanExercise.updateMany({
+            where: {
+              planId: { in: planIds },
+              exerciseId: { notIn: skipExerciseIds },
+            },
+            data: { targetSets: sets },
+          });
+
   await prisma.$transaction([
     prisma.userProfile.update({
       where: { userId: session.user.id },
       data: { setsPerExercise: sets },
     }),
-    ...(planIds.length
-      ? [
-          prisma.workoutPlanExercise.updateMany({
-            where: { planId: { in: planIds } },
-            data: { targetSets: sets },
-          }),
-        ]
-      : []),
+    ...(planExercisePatch ? [planExercisePatch] : []),
   ]);
 
   revalidatePath("/settings");

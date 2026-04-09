@@ -9,6 +9,7 @@ import {
   rewriteCatalogMediaUrl,
   toClientExerciseMedia,
 } from "@/lib/exercise-media";
+import { clampSetsPerExercise } from "@/lib/training-preferences";
 import { WorkoutRunner } from "./WorkoutRunner";
 
 type Props = { params: Promise<{ id: string }> };
@@ -71,6 +72,32 @@ export default async function WorkoutSessionPage({ params }: Props) {
   if (!ws) notFound();
 
   const filteredExercises = ws.exercises.filter((se) => se.exercise);
+  const exerciseIds = [
+    ...new Set(filteredExercises.map((se) => se.exerciseId)),
+  ];
+  const [prefs, profileForSets] = await Promise.all([
+    prisma.userExerciseSetsPreference.findMany({
+      where: {
+        userId: session.user.id,
+        exerciseId: { in: exerciseIds },
+      },
+      select: { exerciseId: true, preferredSets: true },
+    }),
+    prisma.userProfile.findUnique({
+      where: { userId: session.user.id },
+      select: { setsPerExercise: true },
+    }),
+  ]);
+  const prefSetsMap = new Map(
+    prefs.map((p) => [
+      p.exerciseId,
+      clampSetsPerExercise(p.preferredSets),
+    ]),
+  );
+  const globalSets = profileForSets
+    ? clampSetsPerExercise(profileForSets.setsPerExercise)
+    : 3;
+
   const totalItems = filteredExercises.length;
   const targets = filteredExercises.map((se, idx) => {
       const ex = se.exercise!;
@@ -82,7 +109,11 @@ export default async function WorkoutSessionPage({ params }: Props) {
       ) ?? fallbackMediaForExercise(ex);
       const targetSets = Math.max(
         1,
-        pe?.targetSets ?? ex.defaultSets ?? 3,
+        prefSetsMap.get(se.exerciseId) ??
+          pe?.targetSets ??
+          globalSets ??
+          ex.defaultSets ??
+          3,
       );
       const targetReps = Math.max(
         1,
@@ -120,11 +151,5 @@ export default async function WorkoutSessionPage({ params }: Props) {
     );
   }
 
-  return (
-    <WorkoutRunner
-      sessionId={ws.id}
-      items={targets}
-      musicNote="Musik parallel über Spotify/Youtube im anderen Tab — hier nur Platzhalter."
-    />
-  );
+  return <WorkoutRunner sessionId={ws.id} items={targets} />;
 }

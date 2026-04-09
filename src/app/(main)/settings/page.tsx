@@ -59,10 +59,6 @@ export default async function SettingsPage() {
             abschließen.
           </p>
         )}
-        <p className="text-sm text-neutral-400 border-t border-neutral-800 pt-4">
-          Musik wird nicht in der App gestreamt. Du kannst parallel Spotify, YouTube o. Ä. nutzen —
-          der Workout-Screen bleibt fokussiert auf Sets und Timer.
-        </p>
       </section>
 
       <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">

@@ -141,11 +141,14 @@ function trimToTimeBudgetEntries(
   entries: PlanEntry[],
   minutesBudget: number,
   minKeep: number,
-  setCount: number,
+  getSetCount: (ex: Exercise) => number,
 ): PlanEntry[] {
   const out = [...entries];
   function totalMin(list: PlanEntry[]) {
-    return list.reduce((s, e) => s + estimateExerciseMinutes(e.ex, setCount), 0);
+    return list.reduce(
+      (s, e) => s + estimateExerciseMinutes(e.ex, getSetCount(e.ex)),
+      0,
+    );
   }
   const minBySegment: Record<PlanSegment, number> = {
     WARMUP: 1,
@@ -267,6 +270,19 @@ export async function ensureDailyPlan(userId: string) {
   if (!profile) throw new Error("Profil fehlt");
 
   const setsPerExercise = clampSetsPerExercise(profile.setsPerExercise);
+
+  const exercisePrefs = await prisma.userExerciseSetsPreference.findMany({
+    where: { userId },
+    select: { exerciseId: true, preferredSets: true },
+  });
+  const prefSetsMap = new Map(
+    exercisePrefs.map((p) => [
+      p.exerciseId,
+      clampSetsPerExercise(p.preferredSets),
+    ]),
+  );
+  const effectiveSetsForExercise = (ex: Exercise) =>
+    prefSetsMap.get(ex.id) ?? setsPerExercise;
 
   const equipmentRows = await prisma.userEquipment.findMany({
     where: { userId, confirmed: true },
@@ -401,7 +417,7 @@ export async function ensureDailyPlan(userId: string) {
     orderedEntries,
     minutesBudget,
     7,
-    setsPerExercise,
+    effectiveSetsForExercise,
   );
   orderedEntries = ensureWarmAndCoolAnchors(
     orderedEntries,
@@ -424,7 +440,7 @@ export async function ensureDailyPlan(userId: string) {
       orderedEntries,
       minutesBudget,
       4,
-      setsPerExercise,
+      effectiveSetsForExercise,
     );
     orderedEntries = ensureWarmAndCoolAnchors(
       orderedEntries,
@@ -449,7 +465,7 @@ export async function ensureDailyPlan(userId: string) {
           exerciseId: e.ex.id,
           planSegment: e.segment,
           sortOrder: idx,
-          targetSets: setsPerExercise,
+          targetSets: effectiveSetsForExercise(e.ex),
           targetReps: e.ex.isTimeBased ? null : e.ex.repMax ?? 12,
           targetDurationSec: e.ex.isTimeBased ? e.ex.defaultDurationSec : null,
           restSec: e.ex.defaultRestSec,

@@ -24,7 +24,7 @@ export function SetsPerExerciseForm({ initialValue }: { initialValue: number }) 
           if (r.error) setNotice(r.error);
           else
             setNotice(
-              "Gespeichert. Neue Tagespläne und der heutige Plan nutzen diese Sätze.",
+              "Gespeichert. Standard für neue Pläne und Übungen ohne eigene Sätze im Training.",
             );
         });
       }}
@@ -43,8 +43,8 @@ export function SetsPerExerciseForm({ initialValue }: { initialValue: number }) 
           className="rounded-lg bg-neutral-950 border border-neutral-700 px-3 py-2 text-neutral-100"
         />
         <span className="text-xs text-neutral-600">
-          Gilt für alle Übungen im Tagesplan ({SETS_PER_EXERCISE_MIN}–
-          {SETS_PER_EXERCISE_MAX}).
+          Standard, wenn du im Training keine Sätze pro Übung gespeichert hast ({SETS_PER_EXERCISE_MIN}–
+          {SETS_PER_EXERCISE_MAX}). Pro Übung kannst du im Workout-Screen eine eigene Anzahl setzen.
         </span>
       </label>
       <button

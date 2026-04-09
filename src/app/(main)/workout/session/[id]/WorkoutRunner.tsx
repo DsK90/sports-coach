@@ -9,7 +9,13 @@ import { MusicMiniController } from "@/components/music/music-mini-controller";
 import { MusicPlayer } from "@/components/music/music-player";
 import { useWorkoutCues } from "@/lib/audio/workout-cues";
 import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
+import { saveExercisePreferredSetsAction } from "@/actions/exercise-sets-preference";
 import { finishWorkoutSession, logWorkoutSet } from "@/actions/workout";
+import {
+  SETS_PER_EXERCISE_MAX,
+  SETS_PER_EXERCISE_MIN,
+  clampSetsPerExercise,
+} from "@/lib/training-preferences";
 
 export type RunnerItem = {
   sessionExerciseId: string;
@@ -38,11 +44,9 @@ function segmentFor(item: RunnerItem): PlanSegment {
 export function WorkoutRunner({
   sessionId,
   items,
-  musicNote,
 }: {
   sessionId: string;
   items: RunnerItem[];
-  musicNote: string;
 }) {
   const DEFAULT_REST_SEC = 60;
   const [view, setView] = useState<"overview" | "exercise">("overview");
@@ -56,10 +60,22 @@ export function WorkoutRunner({
   const [roundStarted, setRoundStarted] = useState(false);
   const [done, setDone] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [targetOverrides, setTargetOverrides] = useState<Record<string, number>>(
+    {},
+  );
+  const [setsDraft, setSetsDraft] = useState(
+    String(items[0]?.targetSets ?? 3),
+  );
+  const [setsSaving, setSetsSaving] = useState(false);
+  const [setsNotice, setSetsNotice] = useState<string | null>(null);
   const cues = useWorkoutCues();
 
   const cur = items[ix];
-  const totalSets = cur?.targetSets ?? 3;
+  const effectiveSets = (exerciseId: string, fallback: number) =>
+    targetOverrides[exerciseId] ?? fallback;
+  const totalSets = cur
+    ? effectiveSets(cur.exercise.id, cur.targetSets)
+    : 3;
 
   useEffect(() => {
     if (!cur) return;
@@ -70,6 +86,15 @@ export function WorkoutRunner({
     setRoundStarted(false);
     setDetailOpen(false);
   }, [cur]);
+
+  const curExerciseId = cur?.exercise.id;
+  const curTargetSets = cur?.targetSets;
+  useEffect(() => {
+    if (curExerciseId == null || curTargetSets == null) return;
+    const v = targetOverrides[curExerciseId] ?? curTargetSets;
+    setSetsDraft(String(v));
+    setSetsNotice(null);
+  }, [curExerciseId, curTargetSets, targetOverrides]);
 
   const advanceAfterSet = useCallback(async () => {
     if (!cur) return;
@@ -148,6 +173,31 @@ export function WorkoutRunner({
     if (restLeft <= 0) return;
     setRestLeft(0);
     setSetIndex((x) => x + 1);
+  }
+
+  async function savePreferredSetsForCurrentExercise() {
+    if (!cur) return;
+    const parsed = parseInt(setsDraft, 10);
+    const next = clampSetsPerExercise(
+      Number.isFinite(parsed) ? parsed : cur.targetSets,
+    );
+    setSetsSaving(true);
+    setSetsNotice(null);
+    const r = await saveExercisePreferredSetsAction(
+      sessionId,
+      cur.exercise.id,
+      next,
+    );
+    setSetsSaving(false);
+    if (r.error) {
+      setSetsNotice(r.error);
+      return;
+    }
+    setSetsNotice("Gespeichert.");
+    setTargetOverrides((o) => ({ ...o, [cur.exercise.id]: next }));
+    if (setIndex >= next) {
+      setSetIndex(Math.max(0, next - 1));
+    }
   }
 
   function fmt(sec: number) {
@@ -252,7 +302,7 @@ export function WorkoutRunner({
                                 <p className="font-medium">{item.exercise.name}</p>
                                 <p className="text-xs text-neutral-500 mt-1">
                                   {isDone ? "Erledigt" : isCurrent ? "Aktuell" : "Ausstehend"} ·{" "}
-                                  {item.targetSets} Sätze
+                                  {effectiveSets(item.exercise.id, item.targetSets)} Sätze
                                 </p>
                               </div>
                             </button>
@@ -315,6 +365,46 @@ export function WorkoutRunner({
       />
 
       {cur.displayMedia && <ExerciseMediaDisplay media={cur.displayMedia} />}
+
+      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
+        <p className="text-xs text-neutral-500">Sätze für diese Übung</p>
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="text-xs text-neutral-500 flex flex-col gap-1 min-w-[5rem]">
+            <span>Anzahl</span>
+            <input
+              type="number"
+              min={SETS_PER_EXERCISE_MIN}
+              max={SETS_PER_EXERCISE_MAX}
+              value={setsDraft}
+              onChange={(e) => setSetsDraft(e.target.value)}
+              className="rounded-lg bg-neutral-950 border border-neutral-700 px-3 py-2 text-neutral-100 w-20"
+            />
+          </label>
+          <button
+            type="button"
+            disabled={setsSaving || restLeft > 0}
+            onClick={() => void savePreferredSetsForCurrentExercise()}
+            className="rounded-xl bg-neutral-700 hover:bg-neutral-600 disabled:opacity-50 px-3 py-2 text-sm"
+          >
+            {setsSaving ? "Speichern…" : "Speichern"}
+          </button>
+        </div>
+        {setsNotice ? (
+          <p
+            className={`text-xs ${
+              setsNotice.startsWith("Gespeichert")
+                ? "text-emerald-500/90"
+                : "text-amber-400"
+            }`}
+          >
+            {setsNotice}
+          </p>
+        ) : (
+          <p className="text-xs text-neutral-600">
+            Wird für diese Übung dauerhaft gespeichert und in neuen Tagesplänen genutzt.
+          </p>
+        )}
+      </div>
 
       <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
         <p className="text-sm text-neutral-400">
@@ -392,10 +482,6 @@ export function WorkoutRunner({
           </>
         )}
       </div>
-
-      <p className="text-xs text-neutral-600 border-t border-neutral-800 pt-4">
-        {musicNote}
-      </p>
 
       <Link href="/dashboard" className="text-sm text-neutral-500 block text-center">
         Später weitermachen

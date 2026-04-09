@@ -38,6 +38,7 @@ model User {
   workspaceScratchpad     WorkspaceScratchpad?
   gamification            UserGamification?
   achievements            UserAchievement[]
+  exerciseSetsPreferences UserExerciseSetsPreference[]
 }
 
 /// XP & Level (Gamification).
@@ -368,6 +369,7 @@ model Exercise {
   alternativesFrom ExerciseAlternative[] @relation("ExerciseAltFrom")
   alternativesTo   ExerciseAlternative[] @relation("ExerciseAltTo")
   preferenceScores ExercisePreferenceScore[]
+  userSetsPreferences UserExerciseSetsPreference[]
 }
 
 model ExerciseAlternative {
@@ -607,4 +609,18 @@ model ExercisePreferenceScore {
   updatedAt  DateTime @updatedAt
 
   @@unique([userId, exerciseId])
+}
+
+/// Gespeicherte Sätzel pro Katalog-Übung (für künftige Pläne und Anzeige im Training).
+model UserExerciseSetsPreference {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId    String
+  exercise      Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  preferredSets Int
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, exerciseId])
+  @@index([userId])
 }
