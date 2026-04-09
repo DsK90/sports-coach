@@ -73,6 +73,62 @@ function pickPhase(
   return out;
 }
 
+/**
+ * Wenn der strenge Schmerzfilter alle Mobilisationen rauswirft, bleibt der Plan ohne Warmup/Cooldown.
+ * Dann mit gleichem Equipment nachfüllen: erst ohne Schmerzkonflikt, dann mit (sortiert).
+ */
+function supplementWarmOrCoolExercises(
+  all: Exercise[],
+  painZones: PainZone[],
+  available: Set<EquipmentTag>,
+  recentMuscles: Set<MuscleGroup>,
+  used: Set<string>,
+  need: number,
+): Exercise[] {
+  if (need <= 0) return [];
+  const scored = all
+    .filter(
+      (ex) =>
+        !used.has(ex.id) &&
+        hasEquipment(ex.equipment, available) &&
+        isWarmOrCoolCandidate(ex),
+    )
+    .map((ex) => ({
+      ex,
+      conflict: painConflict(painZones, ex.cautionPainZones),
+      s: scoreExercise(ex, recentMuscles),
+    }));
+  scored.sort(
+    (a, b) => Number(a.conflict) - Number(b.conflict) || b.s - a.s,
+  );
+  const out: Exercise[] = [];
+  for (const row of scored) {
+    if (out.length >= need) break;
+    used.add(row.ex.id);
+    out.push(row.ex);
+  }
+  return out;
+}
+
+/** Letzte Option: irgendeine MOBILITY mit passendem Equipment (ohne Duplikat). */
+function pickAnyMobilityForPhase(
+  all: Exercise[],
+  available: Set<EquipmentTag>,
+  used: Set<string>,
+): Exercise | null {
+  const mob = all.filter(
+    (ex) =>
+      !used.has(ex.id) &&
+      ex.exerciseType === "MOBILITY" &&
+      hasEquipment(ex.equipment, available),
+  );
+  if (mob.length === 0) return null;
+  mob.sort((a, b) => slugTieBreak(a.slug) - slugTieBreak(b.slug));
+  const ex = mob[0];
+  used.add(ex.id);
+  return ex;
+}
+
 function estimateExerciseMinutes(ex: Exercise, setCount: number): number {
   const perSet = ex.isTimeBased ? (ex.defaultDurationSec ?? 40) / 60 : 1.2;
   const restMin = (ex.defaultRestSec * setCount) / 60;
@@ -121,6 +177,54 @@ function trimToTimeBudgetEntries(
     // Nichts mehr kürzbar, ohne die Phasen-Struktur zu verlieren.
     break;
   }
+  return out;
+}
+
+/** Falls das Zeitbudget fast alles gestrichen hat: mindestens je eine Warmup-/Cooldown-Übung erzwingen. */
+function ensureWarmAndCoolAnchors(
+  entries: PlanEntry[],
+  all: Exercise[],
+  painZones: PainZone[],
+  available: Set<EquipmentTag>,
+  recentMuscles: Set<MuscleGroup>,
+): PlanEntry[] {
+  const used = new Set(entries.map((e) => e.ex.id));
+  let out = [...entries];
+
+  if (!out.some((e) => e.segment === "WARMUP")) {
+    const add = supplementWarmOrCoolExercises(
+      all,
+      painZones,
+      available,
+      recentMuscles,
+      used,
+      1,
+    );
+    if (add.length > 0) {
+      out = [{ ex: add[0], segment: "WARMUP" }, ...out];
+    } else {
+      const m = pickAnyMobilityForPhase(all, available, used);
+      if (m) out = [{ ex: m, segment: "WARMUP" }, ...out];
+    }
+  }
+
+  if (!out.some((e) => e.segment === "COOLDOWN")) {
+    const add = supplementWarmOrCoolExercises(
+      all,
+      painZones,
+      available,
+      recentMuscles,
+      used,
+      1,
+    );
+    if (add.length > 0) {
+      out = [...out, { ex: add[0], segment: "COOLDOWN" }];
+    } else {
+      const m = pickAnyMobilityForPhase(all, available, used);
+      if (m) out = [...out, { ex: m, segment: "COOLDOWN" }];
+    }
+  }
+
   return out;
 }
 
@@ -214,6 +318,24 @@ export async function ensureDailyPlan(userId: string) {
     const fill = pickPhase(extra, recentMuscles, 2 - warm.length, 2 - warm.length, used);
     warm = [...warm, ...fill];
   }
+  if (warm.length < 2) {
+    warm = [
+      ...warm,
+      ...supplementWarmOrCoolExercises(
+        all,
+        painZones,
+        available,
+        recentMuscles,
+        used,
+        2 - warm.length,
+      ),
+    ];
+  }
+  while (warm.length < 1) {
+    const m = pickAnyMobilityForPhase(all, available, used);
+    if (!m) break;
+    warm = [...warm, m];
+  }
 
   let main = pickPhase(mainPool, recentMuscles, 5, 5, used);
   if (main.length < 5) {
@@ -249,6 +371,24 @@ export async function ensureDailyPlan(userId: string) {
     const fill = pickPhase(extra, recentMuscles, 2 - cool.length, 3 - cool.length, used);
     cool = [...cool, ...fill];
   }
+  if (cool.length < 2) {
+    cool = [
+      ...cool,
+      ...supplementWarmOrCoolExercises(
+        all,
+        painZones,
+        available,
+        recentMuscles,
+        used,
+        2 - cool.length,
+      ),
+    ];
+  }
+  while (cool.length < 1) {
+    const m = pickAnyMobilityForPhase(all, available, used);
+    if (!m) break;
+    cool = [...cool, m];
+  }
 
   let orderedEntries: PlanEntry[] = [
     ...warm.map((ex) => ({ ex, segment: "WARMUP" as const })),
@@ -262,6 +402,13 @@ export async function ensureDailyPlan(userId: string) {
     minutesBudget,
     7,
     setsPerExercise,
+  );
+  orderedEntries = ensureWarmAndCoolAnchors(
+    orderedEntries,
+    all,
+    painZones,
+    available,
+    recentMuscles,
   );
 
   if (orderedEntries.length === 0 && candidates.length > 0) {
@@ -278,6 +425,13 @@ export async function ensureDailyPlan(userId: string) {
       minutesBudget,
       4,
       setsPerExercise,
+    );
+    orderedEntries = ensureWarmAndCoolAnchors(
+      orderedEntries,
+      all,
+      painZones,
+      available,
+      recentMuscles,
     );
   }
 
