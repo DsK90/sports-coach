@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Bodendrücken liegend</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <ellipse cx="120" cy="118" rx="70" ry="14" fill="#171717"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 95 L95 105 M120 95 L145 105 M85 100 L70 92 M155 100 L170 92"/>
+  <circle cx="120" cy="82" r="10" fill="#737373"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Untergriff Klimmzug</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#525252" stroke-width="4" stroke-linecap="round"
+    d="M55 32 L185 32"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 32 L120 55 M120 55 L112 95 M120 55 L128 95 M112 95 L108 125 M128 95 L132 125"/>
+  <circle cx="120" cy="44" r="10" fill="#737373"/>
+</svg>

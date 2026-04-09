@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Nordic Hamstring / Kniebeuge hinten</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#404040" stroke-width="3" stroke-linecap="round"
+    d="M48 120 L48 95 Q48 80 70 78"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M95 78 L120 95 L135 125 M95 78 L108 55 M95 78 L82 55"/>
+  <circle cx="108" cy="48" r="9" fill="#737373"/>
+</svg>

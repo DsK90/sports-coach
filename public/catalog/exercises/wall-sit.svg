@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Wandsitz</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#404040" stroke-width="4" d="M40 40 L40 130"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 38 L120 72 L95 100 L75 125 M120 72 L145 100 L165 125"/>
+  <circle cx="120" cy="30" r="10" fill="#737373"/>
+</svg>

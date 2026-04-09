@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Hängend Knie heben</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#525252" stroke-width="4" stroke-linecap="round"
+    d="M60 28 L180 28"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 28 L120 48 M120 48 L108 88 M120 48 L132 88 M108 88 L102 118 M132 88 L138 118"/>
+  <circle cx="120" cy="40" r="10" fill="#737373"/>
+</svg>

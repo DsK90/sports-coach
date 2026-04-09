@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Seitsitz / breiter Ausfallschritt</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 36 L120 70 L85 115 M120 70 L165 112 M120 70 L155 55"/>
+  <circle cx="120" cy="28" r="10" fill="#737373"/>
+</svg>

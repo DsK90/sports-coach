@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Thruster Kniebeuge + Drücken</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 52 L120 88 L100 120 M120 88 L140 120 M120 52 L95 38 M120 52 L145 38"/>
+  <circle cx="120" cy="44" r="10" fill="#737373"/>
+</svg>

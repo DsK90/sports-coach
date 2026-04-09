@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="t">
+  <title id="t">Symbolbild: Sprung / explosiv</title>
+  <rect width="240" height="160" rx="12" fill="#0a0a0a"/>
+  <path fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" opacity="0.35"
+    d="M60 120 L80 88 L100 120 M140 120 L160 88 L180 120"/>
+  <path fill="none" stroke="#525252" stroke-width="3" stroke-linecap="round"
+    d="M120 48 L108 78 L100 108 M120 48 L132 78 L140 108 M120 40 L120 48"/>
+  <circle cx="120" cy="32" r="10" fill="#737373"/>
+</svg>
