@@ -2,30 +2,17 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import type { Exercise, ExerciseMedia } from "@prisma/client";
+import type { Exercise } from "@prisma/client";
 import { ExerciseDetailModal } from "@/components/ExerciseDetailModal";
 import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
+import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
 import { useWorkoutAudio } from "@/hooks/use-workout-audio";
 import { finishWorkoutSession, logWorkoutSet } from "@/actions/workout";
 
 export type RunnerItem = {
   sessionExerciseId: string;
   exercise: Exercise;
-  displayMedia: Pick<
-    ExerciseMedia,
-    | "kind"
-    | "url"
-    | "alt"
-    | "license"
-    | "origin"
-    | "attributionText"
-    | "attributionAuthor"
-    | "attributionSource"
-    | "attributionLicenseType"
-    | "attributionUsageHint"
-    | "attributionOriginalUrl"
-    | "attributionUrl"
-  > | null;
+  displayMedia: ClientExerciseMediaDisplay | null;
   targetSets: number;
   targetReps: number;
   targetDurationSec: number | null;
@@ -105,6 +92,7 @@ export function WorkoutRunner({
   }, [cur?.isTimeBased, roundStarted, workLeft > 0]);
 
   async function runCountdown() {
+    if (!cur) return;
     await audio.unlock();
     for (let n = 3; n >= 1; n--) {
       audio.countdownTick();

@@ -34,6 +34,43 @@ export function pickFirstDisplayableMedia(
   return null;
 }
 
+/** Nur RSC→Client-sichere Felder (keine `Date`, keine internen Spalten wie `id` / `exerciseId`). */
+export type ClientExerciseMediaDisplay = Pick<
+  ExerciseMedia,
+  | "kind"
+  | "url"
+  | "alt"
+  | "license"
+  | "origin"
+  | "attributionText"
+  | "attributionAuthor"
+  | "attributionSource"
+  | "attributionLicenseType"
+  | "attributionUsageHint"
+  | "attributionOriginalUrl"
+  | "attributionUrl"
+>;
+
+export function toClientExerciseMedia(
+  m: ExerciseMedia | null | undefined,
+): ClientExerciseMediaDisplay | null {
+  if (!m) return null;
+  return {
+    kind: m.kind,
+    url: m.url,
+    alt: m.alt,
+    license: m.license,
+    origin: m.origin,
+    attributionText: m.attributionText,
+    attributionAuthor: m.attributionAuthor,
+    attributionSource: m.attributionSource,
+    attributionLicenseType: m.attributionLicenseType,
+    attributionUsageHint: m.attributionUsageHint,
+    attributionOriginalUrl: m.attributionOriginalUrl,
+    attributionUrl: m.attributionUrl,
+  };
+}
+
 /**
  * Katalog-Medien für die zentrale Credits-Seite: nur Einträge mit Namensnennung
  * (`CLEARED_ATTRIBUTION_REQUIRED`), die in der App überhaupt angezeigt werden dürfen.

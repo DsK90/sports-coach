@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import {
   exerciseMediaForCreditsRollup,
   exerciseMediaMayDisplay,
+  toClientExerciseMedia,
 } from "@/lib/exercise-media";
 import { ExerciseMediaAttribution } from "@/components/ExerciseMediaDisplay";
 import type { Exercise, ExerciseMedia, MediaKind } from "@prisma/client";
@@ -97,17 +98,21 @@ export default async function CreditsPage() {
             <li key={section.id}>
               <h2 className="text-base font-medium text-emerald-400/95 mb-3">{section.name}</h2>
               <ul className="space-y-3 list-none p-0 m-0">
-                {section.media.map((m) => (
-                  <li
-                    key={m.id}
-                    className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-3 py-2.5"
-                  >
-                    <p className="text-[10px] uppercase tracking-wide text-neutral-500 mb-1.5">
-                      {kindLabel(m.kind)}
-                    </p>
-                    <ExerciseMediaAttribution media={m} embedded />
-                  </li>
-                ))}
+                {section.media.map((m) => {
+                  const cm = toClientExerciseMedia(m);
+                  if (!cm) return null;
+                  return (
+                    <li
+                      key={m.id}
+                      className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-3 py-2.5"
+                    >
+                      <p className="text-[10px] uppercase tracking-wide text-neutral-500 mb-1.5">
+                        {kindLabel(m.kind)}
+                      </p>
+                      <ExerciseMediaAttribution media={cm} embedded />
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           ))}

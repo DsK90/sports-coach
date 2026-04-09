@@ -13,8 +13,10 @@ export default async function WorkoutStartPage({ searchParams }: Props) {
 
   const plan = await prisma.workoutPlan.findFirst({
     where: { id: planId, userId: session.user.id },
+    include: { exercises: true },
   });
   if (!plan) redirect("/dashboard");
+  if (plan.exercises.length === 0) redirect("/dashboard");
 
   const id = await startWorkoutFromPlan(plan.id);
   redirect(`/workout/session/${id}`);
