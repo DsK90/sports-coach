@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { startWorkoutFromPlan } from "@/actions/workout";
+import { createWorkoutSessionFromPlan } from "@/lib/workout-session-start";
 
 type Props = { searchParams: Promise<{ planId?: string }> };
 
@@ -18,6 +18,9 @@ export default async function WorkoutStartPage({ searchParams }: Props) {
   if (!plan) redirect("/dashboard");
   if (plan.exercises.length === 0) redirect("/dashboard");
 
-  const id = await startWorkoutFromPlan(plan.id);
+  const id = await createWorkoutSessionFromPlan({
+    userId: session.user.id,
+    planId: plan.id,
+  });
   redirect(`/workout/session/${id}`);
 }

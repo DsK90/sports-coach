@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import { exerciseForClientComponent } from "@/lib/exercise-client";
 import {
   pickFirstDisplayableMedia,
   toClientExerciseMedia,
@@ -33,25 +34,36 @@ export default async function WorkoutSessionPage({ params }: Props) {
   });
   if (!ws) notFound();
 
-  const targets = ws.exercises.map((se) => {
-    const pe = ws.plan?.exercises.find(
-      (p) => p.exerciseId === se.exerciseId && p.sortOrder === se.sortOrder,
-    );
-    const displayMedia = toClientExerciseMedia(
-      pickFirstDisplayableMedia(se.exercise.media),
-    );
-    const { media: _media, ...exerciseWithoutMedia } = se.exercise;
-    return {
-      sessionExerciseId: se.id,
-      exercise: exerciseWithoutMedia,
-      displayMedia,
-      targetSets: pe?.targetSets ?? se.exercise.defaultSets,
-      targetReps: pe?.targetReps ?? se.exercise.repMax ?? 12,
-      targetDurationSec: pe?.targetDurationSec ?? se.exercise.defaultDurationSec,
-      restSec: pe?.restSec ?? se.exercise.defaultRestSec,
-      isTimeBased: se.exercise.isTimeBased,
-    };
-  });
+  const targets = ws.exercises
+    .filter((se) => se.exercise)
+    .map((se) => {
+      const ex = se.exercise!;
+      const pe = ws.plan?.exercises.find(
+        (p) => p.exerciseId === se.exerciseId && p.sortOrder === se.sortOrder,
+      );
+      const displayMedia = toClientExerciseMedia(
+        pickFirstDisplayableMedia(ex.media),
+      );
+      const targetSets = Math.max(
+        1,
+        pe?.targetSets ?? ex.defaultSets ?? 3,
+      );
+      const targetReps = Math.max(
+        1,
+        pe?.targetReps ?? ex.repMax ?? 12,
+      );
+      const restSec = Math.max(0, pe?.restSec ?? ex.defaultRestSec ?? 60);
+      return {
+        sessionExerciseId: se.id,
+        exercise: exerciseForClientComponent(ex),
+        displayMedia,
+        targetSets,
+        targetReps,
+        targetDurationSec: pe?.targetDurationSec ?? ex.defaultDurationSec,
+        restSec,
+        isTimeBased: ex.isTimeBased,
+      };
+    });
 
   if (targets.length === 0) {
     return (

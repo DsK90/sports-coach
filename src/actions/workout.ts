@@ -4,38 +4,16 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { applyWorkoutCompletionRewardsTx } from "@/lib/gamification-award";
 import prisma from "@/lib/prisma";
+import { createWorkoutSessionFromPlan } from "@/lib/workout-session-start";
 import type { PainZone } from "@prisma/client";
 
 export async function startWorkoutFromPlan(planId: string) {
   const session = await auth();
   if (!session?.user?.id) throw new Error("Unauthorized");
-  const plan = await prisma.workoutPlan.findFirst({
-    where: { id: planId, userId: session.user.id },
-    include: { exercises: { orderBy: { sortOrder: "asc" } } },
+  return createWorkoutSessionFromPlan({
+    userId: session.user.id,
+    planId,
   });
-  if (!plan) throw new Error("Plan nicht gefunden");
-
-  const ws = await prisma.$transaction(async (tx) => {
-    const w = await tx.workoutSession.create({
-      data: {
-        userId: session.user.id,
-        planId: plan.id,
-        status: "IN_PROGRESS",
-      },
-    });
-    for (const pe of plan.exercises) {
-      await tx.workoutSessionExercise.create({
-        data: {
-          sessionId: w.id,
-          exerciseId: pe.exerciseId,
-          sortOrder: pe.sortOrder,
-        },
-      });
-    }
-    return w;
-  });
-  revalidatePath("/dashboard");
-  return ws.id;
 }
 
 export async function logWorkoutSet(opts: {
