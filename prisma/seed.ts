@@ -1,30 +1,21 @@
 /**
- * Katalog-Seed: Übungen + ExerciseMedia (einheitlicher Platzhalter bis Stock-Bilder).
+ * Katalog-Seed: Übungen (ohne ExerciseMedia — keine Übungsbilder in der App).
  * Lokal: `npm run db:seed` — Produktion: gebündeltes `seed.run.cjs` via Docker-Entrypoint.
  */
 import { PrismaClient } from "@prisma/client";
+import type { CatalogExercise } from "./exercise-catalog";
 import { CATALOG_EXERCISES } from "./exercise-catalog";
+import { BULK_CATALOG_EXERCISES } from "./exercise-catalog-bulk";
 
 const prisma = new PrismaClient();
 
-function exercisePayload(
-  e: (typeof CATALOG_EXERCISES)[number],
-): Omit<(typeof CATALOG_EXERCISES)[number], "media"> & {
-  contraindicationNote: null;
-  imageAttributionRequired: boolean;
-  imageAuthor: null;
-  imageSourceName: null;
-  imageSourceUrl: null;
-  imageLicense: null;
-  imageAttributionText: null;
-} {
-  const {
-    media: _m,
-    imageAttributionRequired,
-    ...rest
-  } = e as (typeof CATALOG_EXERCISES)[number] & {
-    imageAttributionRequired?: boolean;
-  };
+const ALL_CATALOG_EXERCISES: CatalogExercise[] = [
+  ...CATALOG_EXERCISES,
+  ...BULK_CATALOG_EXERCISES,
+];
+
+function exercisePayload(e: CatalogExercise) {
+  const { imageAttributionRequired, ...rest } = e;
   return {
     ...rest,
     contraindicationNote: null,
@@ -38,45 +29,16 @@ function exercisePayload(
 }
 
 async function main() {
-  for (const entry of CATALOG_EXERCISES) {
-    const { media } = entry;
+  await prisma.exerciseMedia.deleteMany({});
+  for (const entry of ALL_CATALOG_EXERCISES) {
     const data = exercisePayload(entry);
-    const row = await prisma.exercise.upsert({
+    await prisma.exercise.upsert({
       where: { slug: entry.slug },
       create: data,
       update: data,
     });
-
-    if (media?.length) {
-      await prisma.exerciseMedia.deleteMany({ where: { exerciseId: row.id } });
-      for (let i = 0; i < media.length; i++) {
-        const m = media[i];
-        await prisma.exerciseMedia.create({
-          data: {
-            exerciseId: row.id,
-            kind: m.kind,
-            url: m.url,
-            alt: m.alt,
-            sortOrder: m.sortOrder ?? i,
-            license: m.license,
-            origin: m.origin,
-            attributionText: m.attributionText ?? null,
-            attributionAuthor: null,
-            attributionSource: m.attributionSource,
-            attributionLicenseType: null,
-            attributionUsageHint: null,
-            attributionOriginalUrl: null,
-            attributionUrl: null,
-            provenanceRecordedAt: new Date(),
-            internalProvenanceNote: "Katalog-Seed (prisma/seed.ts)",
-          },
-        });
-      }
-    } else {
-      await prisma.exerciseMedia.deleteMany({ where: { exerciseId: row.id } });
-    }
   }
-  console.log(`Seeded ${CATALOG_EXERCISES.length} exercises (mit Medien wo gesetzt).`);
+  console.log(`Seeded ${ALL_CATALOG_EXERCISES.length} exercises (Medien entfernt).`);
 }
 
 async function run() {

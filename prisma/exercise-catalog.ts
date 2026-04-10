@@ -1,28 +1,13 @@
 /**
- * Katalog-Übungen + Medien: aktuell einheitlicher Platzhalter unter /public/catalog/exercises.
- * Stock-/Eigenbilder später mit geklärter Lizenz + Attribution (docs/MEDIA-ATTRIBUTION.md).
+ * Kern-Katalog-Übungen (ohne Medien — die Workout-UI zeigt keine Übungsbilder).
  */
 import type {
   EquipmentTag,
   ExerciseType,
-  MediaKind,
-  MediaLicense,
-  MediaOrigin,
   MuscleGroup,
   PainZone,
   TrainingLevel,
 } from "@prisma/client";
-
-export type CatalogMedia = {
-  kind: MediaKind;
-  url: string;
-  alt: string;
-  sortOrder: number;
-  license: MediaLicense;
-  origin: MediaOrigin;
-  attributionSource: string;
-  attributionText?: string | null;
-};
 
 export type CatalogExercise = {
   name: string;
@@ -41,29 +26,11 @@ export type CatalogExercise = {
   isTimeBased: boolean;
   defaultDurationSec?: number | null;
   imageAttributionRequired?: boolean;
-  media?: CatalogMedia[];
 };
-
-const CATALOG_EXERCISE_PLACEHOLDER = "/catalog/exercises/exercise-placeholder.svg";
-
-/** Einheitliches Platzhalter-Medium; erster Parameter bleibt aus Kompatibilität mit dem Katalog-Array ungenutzt. */
-function ownSvg(_pathUnused: string, alt: string): CatalogMedia {
-  void _pathUnused;
-  return {
-    kind: "IMAGE",
-    url: CATALOG_EXERCISE_PLACEHOLDER,
-    alt,
-    sortOrder: 0,
-    license: "CLEARED_NO_ATTRIBUTION_NEEDED",
-    origin: "OWN_OR_LICENSE_FREE",
-    attributionSource: "Sports Coach (Platzhalter, wird durch Stock-Bilder ersetzt)",
-    attributionText: null,
-  };
-}
 
 /** Übungen mit leerer caution — bleiben auch bei mehreren Schmerzzonen oft wählbar (Planner-Filter). */
 export const CATALOG_EXERCISES: CatalogExercise[] = [
-  // --- Bestehende Kernsätze (mit Bild) ---
+  // --- Kernsätze ---
   {
     name: "Liegestütze",
     slug: "push-ups",
@@ -80,7 +47,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild Liegestütz")],
   },
   {
     name: "Kniebeuge (Air Squat)",
@@ -98,7 +64,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Kniebeuge")],
   },
   {
     name: "Plank",
@@ -114,7 +79,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Plank")],
   },
   {
     name: "Kurzhantelrudern",
@@ -132,7 +96,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-pull.svg", "Symbolbild Rudern")],
   },
   {
     name: "Kurzhantel Schulterdrücken",
@@ -149,7 +112,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/overhead-press.svg", "Symbolbild Schulterdrücken")],
   },
   {
     name: "Rumänisches Kreuzheben (Kurzhanteln)",
@@ -167,7 +129,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-pull.svg", "Symbolbild Hüftbeuge")],
   },
   {
     name: "Langhantel Bankdrücken",
@@ -184,7 +145,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 4,
     defaultRestSec: 120,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild Drücken")],
   },
   {
     name: "Klimmzug",
@@ -201,7 +161,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 120,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-pull.svg", "Symbolbild Zug")],
   },
   {
     name: "Kettlebell Swing",
@@ -218,7 +177,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/full-body.svg", "Symbolbild Ganzkörper")],
   },
   {
     name: "Widerstandsband Face Pull",
@@ -235,7 +193,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Schulter-Rehab")],
   },
   {
     name: "Seitlicher Unterarmstütz",
@@ -251,7 +208,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Seitstütz")],
   },
   {
     name: "Ausfallschritt",
@@ -268,7 +224,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Ausfallschritt")],
   },
   {
     name: "Mobility Katze-Kuh",
@@ -284,7 +239,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 60,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Mobility")],
   },
   {
     name: "Seilspringen",
@@ -300,7 +254,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild Cardio")],
   },
   {
     name: "Beinheben liegend",
@@ -317,7 +270,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Rumpf")],
   },
 
   // --- Zusätzliche Übungen (v. a. caution leer → Planner findet immer Kandidaten) ---
@@ -337,7 +289,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 50,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-pull.svg", "Symbolbild Hüftbewegung")],
   },
   {
     name: "Bird Dog",
@@ -355,7 +306,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Rumpfstabilität")],
   },
   {
     name: "Dead Bug",
@@ -373,7 +323,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Dead Bug")],
   },
   {
     name: "Liegestütz an der Wand",
@@ -390,7 +339,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild Wand-Liegestütz")],
   },
   {
     name: "Wadenheben stehend",
@@ -407,7 +355,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 40,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/calves.svg", "Symbolbild Waden")],
   },
   {
     name: "Schulterblätter zusammen (squeeze)",
@@ -425,7 +372,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 35,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Schulterblatt")],
   },
   {
     name: "Trizeps-Dips am Stuhl",
@@ -443,7 +389,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild Dip")],
   },
   {
     name: "Diamant-Liegestütz",
@@ -460,7 +405,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild enge Liegestütz")],
   },
   {
     name: "Pike Push-up",
@@ -477,7 +421,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/overhead-press.svg", "Symbolbild Pike Push-up")],
   },
   {
     name: "Rudern mit Tisch (invers)",
@@ -495,7 +438,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-pull.svg", "Symbolbild Rudern")],
   },
   {
     name: "Bicycle Crunch",
@@ -512,7 +454,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 40,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Core")],
   },
   {
     name: "Reverse Crunch",
@@ -529,7 +470,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 40,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Core")],
   },
   {
     name: "Flutter Kicks",
@@ -546,7 +486,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 35,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Core")],
   },
   {
     name: "Hollow Hold",
@@ -563,7 +502,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 25,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Hollow Hold")],
   },
   {
     name: "Bear Crawl",
@@ -579,7 +517,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/full-body.svg", "Symbolbild Bear Crawl")],
   },
   {
     name: "Inchworm",
@@ -596,7 +533,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Inchworm")],
   },
   {
     name: "Mountain Climber",
@@ -613,7 +549,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild Mountain Climber")],
   },
   {
     name: "High Knees",
@@ -629,7 +564,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild High Knees")],
   },
   {
     name: "Butt Kicks",
@@ -645,7 +579,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild Butt Kicks")],
   },
   {
     name: "Jumping Jacks",
@@ -661,7 +594,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 35,
     isTimeBased: true,
     defaultDurationSec: 35,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild Jumping Jacks")],
   },
   {
     name: "Armkreisen",
@@ -677,7 +609,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 20,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Schulter")],
   },
   {
     name: "Torso-Twist stehend",
@@ -693,7 +624,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 25,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Torso")],
   },
   {
     name: "Wand-Engel (Wall Angels)",
@@ -711,7 +641,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 40,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Wall Angels")],
   },
   {
     name: "Hüftkreisen stehend",
@@ -727,7 +656,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 20,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Hüfte")],
   },
 
   // --- Erweiterter Katalog (~35): Warm-up/Cool-down + Kraft, eigene SVGs (MEDIA-ATTRIBUTION) ---
@@ -747,7 +675,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 25,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/neck-gentle.svg", "Symbolbild Nackenmobilisation")],
   },
   {
     name: "Sprunggelenk-Kreise",
@@ -763,7 +690,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 15,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/ankle-mob.svg", "Symbolbild Sprunggelenk")],
   },
   {
     name: "Handgelenk-Mobilisation",
@@ -779,7 +705,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 15,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Handgelenk / Arm")],
   },
   {
     name: "Dynamisches Beinpendeln",
@@ -795,7 +720,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 20,
     isTimeBased: true,
     defaultDurationSec: 35,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild dynamische Mobilisation")],
   },
   {
     name: "Walkout zum Plank",
@@ -813,7 +737,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Walkout")],
   },
   {
     name: "Thread the Needle",
@@ -831,7 +754,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 2,
     defaultRestSec: 30,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/thread-spine.svg", "Symbolbild Rotation Rücken")],
   },
   {
     name: "90/90 Hüftstretch",
@@ -848,7 +770,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/pigeon-hip.svg", "Symbolbild Hüftdehnung")],
   },
   {
     name: "Sitzende Oberschenkel-Dehnung",
@@ -864,7 +785,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 25,
     isTimeBased: true,
     defaultDurationSec: 50,
-    media: [ownSvg("/catalog/exercises/stretch-forward.svg", "Symbolbild vordere Kette")],
   },
   {
     name: "Stehender Quadrizeps-Stretch",
@@ -880,7 +800,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 20,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/stretch-forward.svg", "Symbolbild Oberschenkel vorne")],
   },
   {
     name: "Brustdehnung am Türrahmen",
@@ -897,7 +816,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 25,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/stretch-door.svg", "Symbolbild Dehnung Fixpunkt")],
   },
   {
     name: "Taubenpose (mild)",
@@ -914,7 +832,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 50,
-    media: [ownSvg("/catalog/exercises/pigeon-hip.svg", "Symbolbild Taube")],
   },
   {
     name: "Kindhaltung mit Atmung",
@@ -930,7 +847,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 60,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Rückenentspannung")],
   },
   {
     name: "Cobra leicht (Extension)",
@@ -947,7 +863,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 2,
     defaultRestSec: 35,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/superman-back.svg", "Symbolbild Rückenextension")],
   },
   {
     name: "Shadowboxing leicht",
@@ -963,7 +878,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 25,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/full-body.svg", "Symbolbild Ganzkörper locker")],
   },
   {
     name: "Band Pull-Apart",
@@ -981,7 +895,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 40,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/row-band.svg", "Symbolbild Bandzug")],
   },
   {
     name: "Rudern stehend mit Band",
@@ -998,7 +911,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 55,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/row-band.svg", "Symbolbild Band rudern")],
   },
   {
     name: "Bizeps-Curl mit Band",
@@ -1015,7 +927,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/curl-arm.svg", "Symbolbild Curl")],
   },
   {
     name: "Körpergewicht Good Morning",
@@ -1032,7 +943,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 55,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild Hüftbeuge")],
   },
   {
     name: "Sumo-Kniebeuge (Air)",
@@ -1049,7 +959,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild breite Kniebeuge")],
   },
   {
     name: "Seitlicher Ausfallschritt",
@@ -1066,7 +975,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Seitausfallschritt")],
   },
   {
     name: "Ausfallschritt Gehen",
@@ -1083,7 +991,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Ausfallschritt")],
   },
   {
     name: "Goblet-Kniebeuge",
@@ -1100,7 +1007,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Goblet")],
   },
   {
     name: "Farmer Walk",
@@ -1116,7 +1022,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 60,
     isTimeBased: true,
     defaultDurationSec: 40,
-    media: [ownSvg("/catalog/exercises/carry-load.svg", "Symbolbild Tragen")],
   },
   {
     name: "Hammercurls Kurzhantel",
@@ -1133,7 +1038,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 50,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/curl-arm.svg", "Symbolbild Hammercurl")],
   },
   {
     name: "Zottman-Curl",
@@ -1150,7 +1054,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 55,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/curl-arm.svg", "Symbolbild Zottman")],
   },
   {
     name: "Überkopf-Trizeps Kurzhantel",
@@ -1167,7 +1070,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 55,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/overhead-press.svg", "Symbolbild Trizeps über Kopf")],
   },
   {
     name: "Seitheben Kurzhantel",
@@ -1184,7 +1086,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/lateral-raise.svg", "Symbolbild Seitheben")],
   },
   {
     name: "Frontheben Kurzhantel",
@@ -1201,7 +1102,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/lateral-raise.svg", "Symbolbild Frontheben")],
   },
   {
     name: "Good Morning Langhantel (leicht)",
@@ -1218,7 +1118,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild Good Morning")],
   },
   {
     name: "Superman Hold",
@@ -1234,7 +1133,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 40,
     isTimeBased: true,
     defaultDurationSec: 20,
-    media: [ownSvg("/catalog/exercises/superman-back.svg", "Symbolbild Superman")],
   },
   {
     name: "Plank Shoulder Taps",
@@ -1251,7 +1149,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Plank Taps")],
   },
   {
     name: "Clamshell (Seitenlage)",
@@ -1268,7 +1165,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 35,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Hüft-Rehab")],
   },
   {
     name: "Step-ups",
@@ -1285,7 +1181,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/step-up.svg", "Symbolbild Step-up")],
   },
   {
     name: "Bulgarischer Split Squat",
@@ -1302,7 +1197,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Split Squat")],
   },
   {
     name: "Einbeiniges Kreuzheben (Körpergewicht)",
@@ -1319,7 +1213,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild einbeiniges Hinge")],
   },
   {
     name: "Burpee (ohne Sprung)",
@@ -1336,7 +1229,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/burpee-jump.svg", "Symbolbild Burpee")],
   },
   {
     name: "Skater Hops",
@@ -1353,7 +1245,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/cardio.svg", "Symbolbild seitliche Sprünge")],
   },
 
   // --- Erweiterung: weitere Übungen + eigene SVG-Symbolbilder (kein Web-Scraping) ---
@@ -1373,7 +1264,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/chin-up-grip.svg", "Symbolbild Chin-up")],
   },
   {
     name: "Latzug Simulation (Band oben)",
@@ -1391,7 +1281,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/row-band.svg", "Symbolbild Bandzug")],
   },
   {
     name: "Kurzhantel Floor Press",
@@ -1409,7 +1298,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/floor-press.svg", "Symbolbild Floor Press")],
   },
   {
     name: "Schräg-Liegestütz (Bank)",
@@ -1427,7 +1315,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/push-pattern.svg", "Symbolbild Liegestütz-Variante")],
   },
   {
     name: "Ausfallschritt zurück",
@@ -1445,7 +1332,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Ausfallschritt")],
   },
   {
     name: "Curtsy Lunge",
@@ -1463,7 +1349,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Curtsy")],
   },
   {
     name: "Wandsitz (Isometrie)",
@@ -1480,7 +1365,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 45,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/wall-sit.svg", "Symbolbild Wandsitz")],
   },
   {
     name: "Sprung-Kniebeuge",
@@ -1498,7 +1382,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/jump-explosive.svg", "Symbolbild Sprung-Kniebeuge")],
   },
   {
     name: "Pistol Squat (Bank / Box)",
@@ -1516,7 +1399,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/step-up.svg", "Symbolbild einbeinige Kniebeuge mit Box")],
   },
   {
     name: "Tuck Jump",
@@ -1534,7 +1416,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/jump-explosive.svg", "Symbolbild Tuck Jump")],
   },
   {
     name: "Suitcase Carry (eine Hand)",
@@ -1551,7 +1432,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 60,
     isTimeBased: true,
     defaultDurationSec: 30,
-    media: [ownSvg("/catalog/exercises/carry-load.svg", "Symbolbild einseitiges Tragen")],
   },
   {
     name: "Pallof Press (Band)",
@@ -1569,7 +1449,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rotation-chop.svg", "Symbolbild Pallof / Anti-Rotation")],
   },
   {
     name: "Woodchop mit Band (diagonal)",
@@ -1587,7 +1466,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rotation-chop.svg", "Symbolbild Woodchop")],
   },
   {
     name: "Hängendes Knieheben",
@@ -1605,7 +1483,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hang-knee-raise.svg", "Symbolbild Knieheben hängend")],
   },
   {
     name: "Cossack Squat",
@@ -1623,7 +1500,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/cossack-wide.svg", "Symbolbild Cossack Squat")],
   },
   {
     name: "Jefferson Curl (leicht, ohne Last)",
@@ -1641,7 +1517,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 2,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild Runden der Wirbelsäule")],
   },
   {
     name: "Nordic Hamstring (exzentrisch, angelehnt)",
@@ -1659,7 +1534,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/nordic-hamstring.svg", "Symbolbild Nordic Curl")],
   },
   {
     name: "Schienbeinheben an der Wand",
@@ -1677,7 +1551,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/tibialis-raise.svg", "Symbolbild Schienbein")],
   },
   {
     name: "Kniebeuge Langhantel (Back Squat)",
@@ -1695,7 +1568,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 4,
     defaultRestSec: 120,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/barbell-back-squat.svg", "Symbolbild Back Squat")],
   },
   {
     name: "Front Squat (Langhantel)",
@@ -1713,7 +1585,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 4,
     defaultRestSec: 120,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Front Squat")],
   },
   {
     name: "Rumänisches Kreuzheben Langhantel",
@@ -1731,7 +1602,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild RDL Langhantel")],
   },
   {
     name: "Hip Thrust Langhantel",
@@ -1749,7 +1619,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild Hip Thrust")],
   },
   {
     name: "Arnold Press (Kurzhanteln)",
@@ -1767,7 +1636,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/overhead-press.svg", "Symbolbild Arnold Press")],
   },
   {
     name: "Renegade Row",
@@ -1785,7 +1653,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/plank-core.svg", "Symbolbild Renegade Row")],
   },
   {
     name: "Kurzhantel Thruster",
@@ -1803,7 +1670,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/thruster-combo.svg", "Symbolbild Thruster")],
   },
   {
     name: "Turkish Get-Up (erste Hälfte bis Knie)",
@@ -1821,7 +1687,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 90,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/full-body.svg", "Symbolbild Get-Up Teil")],
   },
   {
     name: "Kettlebell Goblet Clean (leicht)",
@@ -1839,7 +1704,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Kettlebell Clean")],
   },
   {
     name: "Scap Pull-up (Schulterblattzug)",
@@ -1857,7 +1721,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rehab-shoulder.svg", "Symbolbild Schulterblattzug")],
   },
   {
     name: "Pause-Kniebeuge (Tempo)",
@@ -1875,7 +1738,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 75,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/squat-pattern.svg", "Symbolbild Pause-Kniebeuge")],
   },
   {
     name: "Side Steps mit Band (Monster Walk leicht)",
@@ -1893,7 +1755,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Seitsteps Band")],
   },
   {
     name: "Einbeiniger Glute Bridge",
@@ -1911,7 +1772,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/hinge-body.svg", "Symbolbild einbeinige Brücke")],
   },
   {
     name: "Y-T-W Raise (Boden)",
@@ -1929,7 +1789,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/superman-back.svg", "Symbolbild Y-T-W")],
   },
   {
     name: "Landmine Rotation (Langhantel in Ecke)",
@@ -1947,7 +1806,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/rotation-chop.svg", "Symbolbild Landmine Rotation")],
   },
   {
     name: "Kurzhantel Skullcrusher",
@@ -1965,7 +1823,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 60,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/curl-arm.svg", "Symbolbild Trizeps liegend")],
   },
   {
     name: "Kurzhantel Konzentrationscurl",
@@ -1983,7 +1840,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 3,
     defaultRestSec: 45,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/curl-arm.svg", "Symbolbild Konzentrationscurl")],
   },
   {
     name: "World’s Greatest Stretch (Mobility)",
@@ -2001,7 +1857,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 2,
     defaultRestSec: 30,
     isTimeBased: false,
-    media: [ownSvg("/catalog/exercises/mobility.svg", "Symbolbild Mobility Flow")],
   },
   {
     name: "Frog Stretch (Hüfte innen)",
@@ -2018,6 +1873,5 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultRestSec: 30,
     isTimeBased: true,
     defaultDurationSec: 45,
-    media: [ownSvg("/catalog/exercises/pigeon-hip.svg", "Symbolbild Frosch-Dehnung")],
   },
 ];

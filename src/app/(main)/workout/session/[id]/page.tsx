@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import type { Exercise, PlanSegment } from "@prisma/client";
+import type { PlanSegment } from "@prisma/client";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { exerciseForClientComponent } from "@/lib/exercise-client";
 import {
   pickFirstDisplayableMedia,
-  rewriteCatalogMediaUrl,
   toClientExerciseMedia,
 } from "@/lib/exercise-media";
 import { clampSetsPerExercise } from "@/lib/training-preferences";
@@ -14,29 +13,10 @@ import { WorkoutRunner } from "./WorkoutRunner";
 
 type Props = { params: Promise<{ id: string }> };
 
-function fallbackMediaForExercise(ex: Exercise) {
-  const placeholder = "/catalog/exercises/exercise-placeholder.svg";
-  return {
-    kind: "IMAGE" as const,
-    url: rewriteCatalogMediaUrl(placeholder),
-    alt: `Symbolbild ${ex.name}`,
-    license: "CLEARED_NO_ATTRIBUTION_NEEDED" as const,
-    origin: "OWN_OR_LICENSE_FREE" as const,
-    attributionText: null,
-    attributionAuthor: null,
-    attributionSource: "Sports Coach (Platzhalter)",
-    attributionLicenseType: null,
-    attributionUsageHint: null,
-    attributionOriginalUrl: null,
-    attributionUrl: null,
-  };
-}
-
 function inferLegacyPlanSegment(index: number, total: number): PlanSegment {
-  const warmCount = total >= 6 ? 2 : 1;
-  const coolCount = total >= 6 ? 2 : 1;
-  if (index < warmCount) return "WARMUP";
-  if (index >= Math.max(warmCount, total - coolCount)) return "COOLDOWN";
+  if (total <= 1) return "MAIN";
+  if (index === 0) return "WARMUP";
+  if (index === total - 1) return "COOLDOWN";
   return "MAIN";
 }
 
@@ -98,7 +78,7 @@ export default async function WorkoutSessionPage({ params }: Props) {
       );
       const displayMedia = toClientExerciseMedia(
         pickFirstDisplayableMedia(ex.media),
-      ) ?? fallbackMediaForExercise(ex);
+      );
       const targetSets = Math.max(
         1,
         prefSetsMap.get(se.exerciseId) ??

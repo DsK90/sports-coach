@@ -39,6 +39,35 @@ function slugTieBreak(slug: string): number {
   return ((h >>> 0) % 1000) / 10_000;
 }
 
+/** Tagesbezogener Seed (pro Nutzer), damit Warm-up/Cool-down 1 vs. 2 wechseln ohne Math.random. */
+function dayPlanSeed(userId: string, dayStart: Date): number {
+  let h = 0;
+  const key = `${userId}:${dayStart.toISOString().slice(0, 10)}`;
+  for (let i = 0; i < key.length; i++) {
+    h = (Math.imul(31, h) + key.charCodeAt(i)) | 0;
+  }
+  return h >>> 0;
+}
+
+function phasedPlanMatchesTargets(
+  exercises: { planSegment: PlanSegment | null }[],
+): boolean {
+  if (!exercises.length) return false;
+  if (exercises.some((e) => e.planSegment == null)) return false;
+  const w = exercises.filter((e) => e.planSegment === "WARMUP").length;
+  const m = exercises.filter((e) => e.planSegment === "MAIN").length;
+  const c = exercises.filter((e) => e.planSegment === "COOLDOWN").length;
+  return (
+    w >= 1 &&
+    w <= 2 &&
+    m >= 4 &&
+    m <= 5 &&
+    c >= 1 &&
+    c <= 2 &&
+    w + m + c === exercises.length
+  );
+}
+
 function scoreExercise(ex: Exercise, recentMuscles: Set<MuscleGroup>): number {
   let score = 0;
   for (const m of ex.primaryMuscles) {
@@ -50,7 +79,8 @@ function scoreExercise(ex: Exercise, recentMuscles: Set<MuscleGroup>): number {
 
 function phasePickCount(min: number, max: number, available: number): number {
   if (available <= 0) return 0;
-  return Math.min(available, Math.min(max, Math.max(min, available)));
+  const cap = Math.min(max, available);
+  return Math.min(available, Math.max(min, cap));
 }
 
 function pickPhase(
@@ -263,7 +293,8 @@ export async function ensureDailyPlan(userId: string) {
     existing &&
     existing.exercises.length >= STRUCTURED_MIN_EXERCISES &&
     hasPhaseTags &&
-    hasWarmAndCool
+    hasWarmAndCool &&
+    phasedPlanMatchesTargets(existing.exercises)
   ) {
     return existing;
   }
@@ -332,15 +363,20 @@ export async function ensureDailyPlan(userId: string) {
   const mainPool = candidates.filter(isMainCandidate);
   const used = new Set<string>();
 
-  let warm = pickPhase(warmPool, recentMuscles, 1, 3, used);
-  if (warm.length < 1) {
+  const seed = dayPlanSeed(userId, start);
+  const warmTarget = 1 + (seed % 2);
+  const coolTarget = 1 + ((seed >>> 3) % 2);
+
+  let warm = pickPhase(warmPool, recentMuscles, warmTarget, warmTarget, used);
+  if (warm.length < warmTarget) {
     const extra = candidates.filter(
       (e) => !used.has(e.id) && e.exerciseType === "MOBILITY",
     );
-    const fill = pickPhase(extra, recentMuscles, 1 - warm.length, 1 - warm.length, used);
+    const need = warmTarget - warm.length;
+    const fill = pickPhase(extra, recentMuscles, need, need, used);
     warm = [...warm, ...fill];
   }
-  if (warm.length < 1) {
+  if (warm.length < warmTarget) {
     warm = [
       ...warm,
       ...supplementWarmOrCoolExercises(
@@ -349,11 +385,11 @@ export async function ensureDailyPlan(userId: string) {
         available,
         recentMuscles,
         used,
-        1 - warm.length,
+        warmTarget - warm.length,
       ),
     ];
   }
-  while (warm.length < 1) {
+  while (warm.length < warmTarget) {
     const m = pickAnyMobilityForPhase(all, available, used);
     if (!m) break;
     warm = [...warm, m];
@@ -389,18 +425,24 @@ export async function ensureDailyPlan(userId: string) {
   let cool = pickPhase(
     warmPool.filter((e) => !used.has(e.id)),
     recentMuscles,
-    1,
-    3,
+    coolTarget,
+    coolTarget,
     used,
   );
-  if (cool.length < 1) {
+  if (cool.length < coolTarget) {
     const extra = candidates.filter(
       (e) => !used.has(e.id) && isWarmOrCoolCandidate(e),
     );
-    const fill = pickPhase(extra, recentMuscles, 1 - cool.length, 3 - cool.length, used);
+    const fill = pickPhase(
+      extra,
+      recentMuscles,
+      coolTarget - cool.length,
+      coolTarget - cool.length,
+      used,
+    );
     cool = [...cool, ...fill];
   }
-  if (cool.length < 1) {
+  if (cool.length < coolTarget) {
     cool = [
       ...cool,
       ...supplementWarmOrCoolExercises(
@@ -409,11 +451,11 @@ export async function ensureDailyPlan(userId: string) {
         available,
         recentMuscles,
         used,
-        1 - cool.length,
+        coolTarget - cool.length,
       ),
     ];
   }
-  while (cool.length < 1) {
+  while (cool.length < coolTarget) {
     const m = pickAnyMobilityForPhase(all, available, used);
     if (!m) break;
     cool = [...cool, m];
@@ -429,7 +471,7 @@ export async function ensureDailyPlan(userId: string) {
   orderedEntries = trimToTimeBudgetEntries(
     orderedEntries,
     minutesBudget,
-    7,
+    6,
     effectiveSetsForExercise,
   );
   orderedEntries = ensureWarmAndCoolAnchors(
@@ -497,8 +539,10 @@ export async function ensureDailyPlan(userId: string) {
         exerciseIds: orderedEntries.map((e) => e.ex.id),
         equipment: [...available],
         warm: warm.length,
+        warmTarget,
         main: main.length,
         cool: cool.length,
+        coolTarget,
       },
     },
   });
