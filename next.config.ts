@@ -18,6 +18,8 @@ function buildSecurityHeaders(): { key: string; value: string }[] {
         "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https: blob:",
+        // Lokaler Musik-Player nutzt object URLs (blob:) für <audio>
+        "media-src 'self' blob: data:",
         "font-src 'self' data:",
         "connect-src 'self' https: wss: ws:",
         "frame-ancestors 'self'",
