@@ -10,9 +10,15 @@ import type { PainZone } from "@prisma/client";
 export async function startWorkoutFromPlan(planId: string) {
   const session = await auth();
   if (!session?.user?.id) throw new Error("Unauthorized");
+  const profile = await prisma.userProfile.findUnique({
+    where: { userId: session.user.id },
+    include: { painZones: true },
+  });
+  const painZones = profile?.painZones.map((p) => p.zone) ?? [];
   const id = await createWorkoutSessionFromPlan({
     userId: session.user.id,
     planId,
+    painZones,
   });
   revalidatePath("/dashboard");
   return id;

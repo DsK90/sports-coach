@@ -8,7 +8,10 @@ import {
   pickFirstDisplayableMedia,
   toClientExerciseMedia,
 } from "@/lib/exercise-media";
-import { clampSetsPerExercise } from "@/lib/training-preferences";
+import {
+  clampRestBetweenSetsSec,
+  clampSetsPerExercise,
+} from "@/lib/training-preferences";
 import { WorkoutRunner } from "./WorkoutRunner";
 
 type Props = { params: Promise<{ id: string }> };
@@ -57,7 +60,7 @@ export default async function WorkoutSessionPage({ params }: Props) {
     }),
     prisma.userProfile.findUnique({
       where: { userId: session.user.id },
-      select: { setsPerExercise: true },
+      select: { setsPerExercise: true, restBetweenSetsSec: true },
     }),
   ]);
   const prefSetsMap = new Map(
@@ -123,5 +126,15 @@ export default async function WorkoutSessionPage({ params }: Props) {
     );
   }
 
-  return <WorkoutRunner sessionId={ws.id} items={targets} />;
+  const restBetweenSetsSec = clampRestBetweenSetsSec(
+    profileForSets?.restBetweenSetsSec ?? 60,
+  );
+
+  return (
+    <WorkoutRunner
+      sessionId={ws.id}
+      items={targets}
+      restBetweenSetsSec={restBetweenSetsSec}
+    />
+  );
 }

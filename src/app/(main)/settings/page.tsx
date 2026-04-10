@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+import { RestBetweenSetsForm } from "./RestBetweenSetsForm";
 import { SetsPerExerciseForm } from "./SetsPerExerciseForm";
 
 export default async function SettingsPage() {
@@ -12,7 +13,7 @@ export default async function SettingsPage() {
 
   const profile = await prisma.userProfile.findUnique({
     where: { userId: session.user.id },
-    select: { setsPerExercise: true },
+    select: { setsPerExercise: true, restBetweenSetsSec: true },
   });
 
   return (
@@ -49,7 +50,10 @@ export default async function SettingsPage() {
       <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-4">
         <h2 className="text-sm font-medium text-neutral-300">Training</h2>
         {profile ? (
-          <SetsPerExerciseForm initialValue={profile.setsPerExercise} />
+          <div className="space-y-6">
+            <SetsPerExerciseForm initialValue={profile.setsPerExercise} />
+            <RestBetweenSetsForm initialValue={profile.restBetweenSetsSec} />
+          </div>
         ) : (
           <p className="text-sm text-neutral-500">
             Bitte zuerst das{" "}
@@ -71,7 +75,7 @@ export default async function SettingsPage() {
       <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
         <h2 className="text-sm font-medium text-neutral-300">Arbeitsraum</h2>
         <p className="text-sm text-neutral-400">
-          Eigener Bereich mit Editor und optionalem KI-Assistenten für Notizen zum Projekt / Training.
+          Eigener Bereich mit Editor für Notizen zum Projekt oder Training.
         </p>
         <Link href="/workspace" className="text-sm text-emerald-400">
           Arbeitsraum öffnen →

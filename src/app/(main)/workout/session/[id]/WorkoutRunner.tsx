@@ -41,16 +41,35 @@ function segmentFor(item: RunnerItem): PlanSegment {
   return item.planSegment ?? "MAIN";
 }
 
+function DoneCheckIcon() {
+  return (
+    <svg
+      className="h-9 w-9 text-emerald-400"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
 export function WorkoutRunner({
   sessionId,
   items,
+  restBetweenSetsSec,
 }: {
   sessionId: string;
   items: RunnerItem[];
+  restBetweenSetsSec: number;
 }) {
-  const DEFAULT_REST_SEC = 60;
   const [view, setView] = useState<"overview" | "exercise">("overview");
   const [musicOpen, setMusicOpen] = useState(false);
+  const [overviewAutoResume, setOverviewAutoResume] = useState(false);
   const [ix, setIx] = useState(0);
   const [setIndex, setSetIndex] = useState(0);
   const [reps, setReps] = useState(String(items[0]?.targetReps ?? 12));
@@ -100,18 +119,28 @@ export function WorkoutRunner({
     if (!cur) return;
     setRoundStarted(false);
     if (setIndex + 1 < totalSets) {
-      setRestLeft(DEFAULT_REST_SEC);
+      setRestLeft(restBetweenSetsSec);
       return;
     }
     if (ix + 1 < items.length) {
       setIx((i) => i + 1);
       setSetIndex(0);
       setView("overview");
+      setOverviewAutoResume(true);
       return;
     }
     await finishWorkoutSession(sessionId, {});
     setDone(true);
-  }, [cur, setIndex, totalSets, ix, items.length, sessionId]);
+  }, [cur, setIndex, totalSets, ix, items.length, sessionId, restBetweenSetsSec]);
+
+  useEffect(() => {
+    if (!overviewAutoResume || view !== "overview") return;
+    const t = setTimeout(() => {
+      setView("exercise");
+      setOverviewAutoResume(false);
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [overviewAutoResume, view]);
 
   useEffect(() => {
     if (restLeft <= 0) return;
@@ -228,7 +257,9 @@ export function WorkoutRunner({
       <div className="space-y-4">
         <h1 className="text-xl font-semibold">Übersicht Übungen</h1>
         <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
-        {musicOpen ? <MusicPlayer /> : null}
+        {musicOpen ? (
+          <MusicPlayer onCollapse={() => setMusicOpen(false)} />
+        ) : null}
         <p className="text-xs text-neutral-500">
           Wähle eine Übung zum Starten oder Fortfahren.
         </p>
@@ -277,6 +308,7 @@ export function WorkoutRunner({
                                     : "border-neutral-800 bg-neutral-900/20"
                               }`}
                               onClick={() => {
+                                setOverviewAutoResume(false);
                                 setIx(idx);
                                 setSetIndex(0);
                                 setRestLeft(0);
@@ -285,7 +317,14 @@ export function WorkoutRunner({
                                 setView("exercise");
                               }}
                             >
-                              {thumb ? (
+                              {isDone ? (
+                                <div
+                                  className="h-16 w-16 shrink-0 rounded-lg bg-emerald-950/35 border border-emerald-700/45 flex items-center justify-center"
+                                  aria-label="Abgeschlossen"
+                                >
+                                  <DoneCheckIcon />
+                                </div>
+                              ) : thumb ? (
                                 // eslint-disable-next-line @next/next/no-img-element -- dynamische Katalog-/Lizenz-URLs
                                 <img
                                   src={thumb}
@@ -326,10 +365,15 @@ export function WorkoutRunner({
   return (
     <div className="space-y-6">
       <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
-      {musicOpen ? <MusicPlayer /> : null}
+      {musicOpen ? (
+        <MusicPlayer onCollapse={() => setMusicOpen(false)} />
+      ) : null}
       <button
         type="button"
-        onClick={() => setView("overview")}
+        onClick={() => {
+          setOverviewAutoResume(false);
+          setView("overview");
+        }}
         className="text-xs text-emerald-400 hover:text-emerald-300"
       >
         Zur Übersicht

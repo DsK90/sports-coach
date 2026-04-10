@@ -10,10 +10,5 @@ export default async function WorkspacePage() {
     where: { userId: session.user.id },
   });
 
-  const aiConfigured =
-    process.env.AI_ENABLED === "true" && !!process.env.OPENAI_API_KEY;
-
-  return (
-    <WorkspacePanel initialContent={pad?.content ?? ""} aiConfigured={aiConfigured} />
-  );
+  return <WorkspacePanel initialContent={pad?.content ?? ""} />;
 }

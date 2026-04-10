@@ -18,7 +18,7 @@ const REPEAT_LABEL: Record<RepeatMode, string> = {
   all: "Repeat: All",
 };
 
-export function MusicPlayer() {
+export function MusicPlayer({ onCollapse }: { onCollapse?: () => void }) {
   const {
     tracks,
     currentTrack,
@@ -44,6 +44,20 @@ export function MusicPlayer() {
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-3 space-y-3">
+      {onCollapse ? (
+        <div className="flex items-center justify-between gap-2 -mt-0.5">
+          <p className="text-[11px] font-medium text-neutral-500 uppercase tracking-wide">
+            Musik
+          </p>
+          <button
+            type="button"
+            onClick={onCollapse}
+            className="text-xs rounded-lg border border-neutral-600 px-2.5 py-1 text-neutral-300 hover:bg-neutral-800/80"
+          >
+            Einklappen
+          </button>
+        </div>
+      ) : null}
       <MusicPicker onImportFiles={importFiles} />
 
       {error ? <p className="text-xs text-rose-300">{error}</p> : null}

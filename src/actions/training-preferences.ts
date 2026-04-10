@@ -3,7 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { clampSetsPerExercise } from "@/lib/training-preferences";
+import {
+  clampRestBetweenSetsSec,
+  clampSetsPerExercise,
+} from "@/lib/training-preferences";
 
 function todayRange() {
   const start = new Date();
@@ -71,5 +74,29 @@ export async function updateSetsPerExerciseAction(
   revalidatePath("/settings");
   revalidatePath("/dashboard");
   revalidatePath("/workout/today");
+  return { ok: true };
+}
+
+export async function updateRestBetweenSetsSecAction(
+  raw: number,
+): Promise<{ ok?: true; error?: string }> {
+  const session = await auth();
+  if (!session?.user?.id) return { error: "Nicht angemeldet." };
+
+  const sec = clampRestBetweenSetsSec(raw);
+
+  const existing = await prisma.userProfile.findUnique({
+    where: { userId: session.user.id },
+    select: { id: true },
+  });
+  if (!existing) return { error: "Profil fehlt — bitte Onboarding abschließen." };
+
+  await prisma.userProfile.update({
+    where: { userId: session.user.id },
+    data: { restBetweenSetsSec: sec },
+  });
+
+  revalidatePath("/settings");
+  revalidatePath("/workout");
   return { ok: true };
 }

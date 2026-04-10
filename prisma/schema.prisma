@@ -204,6 +204,8 @@ model UserProfile {
   availableMinutes      Int
   /// Standard-Sätze pro Übung für neue Tagespläne (1–12).
   setsPerExercise       Int            @default(3)
+  /// Pause zwischen Sätzen im Training (Sekunden), wenn nicht aus Plan/Übung überschrieben.
+  restBetweenSetsSec    Int            @default(60)
   sessionsPerWeek       Int
   focusAreas            String? @db.Text
   problemAreas          String? @db.Text
