@@ -35,7 +35,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Liegestütze",
     slug: "push-ups",
     description:
-      "Oberkörper auf Zehenspitzen und Händen, Körper gestreckt, kontrolliert senken und drücken.",
+      "Starte im hohen Stütz mit Händen leicht breiter als Schulterbreite, Finger nach vorn, Kopf bis Ferse in einer Linie. Spanne Bauch, Gesäß und Beine an, ziehe die Schultern aktiv nach unten/hinten und senke den Körper als Einheit, bis die Brust fast den Boden berührt. Ellenbogen bleiben etwa 30-45 Grad am Körper (kein starkes Ausstellen). Drücke dich kraftvoll nach oben, ohne ins Hohlkreuz zu fallen oder die Hüfte anzuheben.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -52,7 +52,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Kniebeuge (Air Squat)",
     slug: "air-squat",
     description:
-      "Füße schulterbreit, Knie leicht nach außen, Hüfte zurück, kontrolliert in die Tiefe.",
+      "Stelle die Füße etwa hüft- bis schulterbreit auf, Zehen leicht nach außen, Gewicht über dem ganzen Fuß verteilt. Leite die Bewegung mit der Hüfte ein (wie auf einen Stuhl setzen), halte den Rücken neutral und den Brustkorb aktiv. Knie folgen der Zehenrichtung und kippen nicht nach innen. Gehe kontrolliert so tief, bis die Hüfte mindestens auf Kniehöhe ist, und drücke dich über Mittelfuß/Ferse mit aktivem Gesäß wieder nach oben.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -68,7 +68,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Plank",
     slug: "plank",
-    description: "Unterarmstütz, Körper gestreckt, Rumpf fest, ruhig atmen.",
+    description:
+      "Platziere die Ellenbogen direkt unter den Schultern, Unterarme parallel, Füße hüftbreit. Hebe die Knie vom Boden und bilde eine gerade Linie von Kopf bis Ferse. Ziehe den Bauchnabel leicht nach innen, spanne Gesäß und Oberschenkel an und halte das Becken neutral (weder durchhängen noch hochschieben). Blick zum Boden, Nacken lang, ruhig weiteratmen statt Luft anhalten.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -84,7 +85,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Kurzhantelrudern",
     slug: "dumbbell-row",
     description:
-      "Ein Arm auf Bank gestützt, Hantel straff zur Hüfte ziehen, Ellenbogen eng am Körper.",
+      "Stütze dich mit einer Hand und ggf. einem Knie auf einer Bank ab, Rücken bleibt flach und neutral, Rumpf aktiv. Die arbeitende Hand hält die Hantel mit gestrecktem Arm unter der Schulter. Ziehe den Ellenbogen dicht am Körper Richtung Hüfte, als würdest du die Schulterblätter nach hinten/unten in die Hosentasche ziehen. Oben kurz Spannung halten, dann die Hantel kontrolliert absenken, ohne den Oberkörper zu verdrehen oder Schwung zu nutzen.",
     difficulty: "LIGHT_INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["DUMBBELL", "BENCH"],
@@ -100,7 +101,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Kurzhantel Schulterdrücken",
     slug: "dumbbell-shoulder-press",
-    description: "Sitzend oder stehend, Hanteln kontrolliert über den Kopf drücken.",
+    description:
+      "Halte die Kurzhanteln auf Schulterhöhe, Ellenbogen leicht vor dem Körper, Handgelenke neutral. Spanne Bauch und Gesäß an, halte Rippen unten und Rücken neutral, damit kein Hohlkreuz entsteht. Drücke die Hanteln kontrolliert über den Kopf, bis die Arme fast gestreckt sind, ohne die Schultern zu den Ohren hochzuziehen. Senke die Hanteln langsam in die Startposition zurück und behalte die Körperspannung über die ganze Bewegung.",
     difficulty: "LIGHT_INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["DUMBBELL"],
@@ -117,7 +119,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Rumänisches Kreuzheben (Kurzhanteln)",
     slug: "romanian-deadlift-dumbbell",
     description:
-      "Leicht gebeugte Knie, Hüfte nach hinten, Hanteln nah am Bein entlangführen.",
+      "Stehe hüftbreit mit leicht gebeugten Knien, Hanteln nah vor den Oberschenkeln, Rücken neutral und Rumpf fest. Schiebe die Hüfte weit nach hinten (Hip Hinge), während die Hanteln dicht an den Beinen nach unten gleiten. Gehe nur so tief, wie du Rückenposition und Spannung halten kannst und eine deutliche Dehnung in den hinteren Oberschenkeln spürst. Drücke den Boden weg, führe die Hüfte nach vorn und richte dich mit aktivem Gesäß auf, ohne im oberen Rücken oder unteren Rücken zu überstrecken.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["DUMBBELL"],
@@ -133,7 +135,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Langhantel Bankdrücken",
     slug: "barbell-bench-press",
-    description: "Bankdrücken mit kontrollierter Bewegung, Füße stabil, Schulterblätter zurück.",
+    description:
+      "Lege dich stabil auf die Bank, Füße fest am Boden, Schulterblätter aktiv nach hinten/unten gezogen. Greife die Stange so, dass Unterarme in der unteren Position möglichst senkrecht stehen. Senke die Stange kontrolliert zur mittleren/unteren Brust, Ellenbogen etwa 30-45 Grad zum Oberkörper. Drücke die Stange anschließend nach oben und leicht zurück über die Schulterlinie, nutze dabei konstanten Beindruck für Stabilität, ohne Gesäß oder Schulterposition zu verlieren.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["BARBELL", "BENCH"],
@@ -149,7 +152,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Klimmzug",
     slug: "pull-up",
-    description: "Griff über Schulterbreit, Körper anheben bis Kinn über der Stange.",
+    description:
+      "Greife die Stange etwa schulterbreit im Obergriff und starte aus dem Hang mit aktiven Schultern (nicht passiv in den Schultern hängen). Spanne Bauch und Gesäß an, halte den Körper ruhig und vermeide Schwung/Kipping. Ziehe die Ellenbogen nach unten/hinten und führe die Brust zur Stange, bis das Kinn klar über der Stange ist. Senke dich kontrolliert wieder in die volle Streckung ab und behalte Spannung im Schultergürtel.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["PULLUP_BAR"],
@@ -165,7 +169,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Kettlebell Swing",
     slug: "kettlebell-swing",
-    description: "Hüftstoß, Kettlebell schwingt auf Brusthöhe, Arme nur als Haken.",
+    description:
+      "Stelle dich schulterbreit hin, greife die Kettlebell und ziehe sie mit einem Hike-Pass zwischen die Beine. Führe einen klaren Hip-Hinge aus (kein Squat), Schienbeine bleiben weitgehend senkrecht, Rücken neutral, Rumpf fest. Explodiere aus der Hüfte nach vorn und lasse die Kettlebell bis etwa Brusthöhe nach oben schwingen, Arme bleiben dabei locker als Verbindung. Oben kurzer \"Plank-Moment\" mit angespanntem Gesäß/Bauch, dann die Kettlebell kontrolliert zurück in den Hinge führen.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["KETTLEBELL"],
@@ -181,7 +186,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Widerstandsband Face Pull",
     slug: "band-face-pull",
-    description: "Band auf Brusthöhe, zum Gesicht ziehen, leichte Außenrotation.",
+    description:
+      "Fixiere das Band auf Augen- bis Stirnhöhe, stelle dich stabil hin und halte den Rumpf gespannt. Starte mit gestreckten Armen und neutralem Griff. Ziehe das Band zum oberen Gesicht, Ellenbogen hoch und seitlich, und rotiere die Hände am Ende leicht nach außen (Daumen nach hinten/oben), sodass eine \"W\"-Position entsteht. Schulterblätter aktiv zusammen und nach unten führen, kurz halten, dann kontrolliert in die Ausgangsposition zurückgehen, ohne dass das Band dich nach vorn zieht.",
     difficulty: "BEGINNER",
     exerciseType: "REHAB",
     equipment: ["RESISTANCE_BAND"],
@@ -197,7 +203,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Seitlicher Unterarmstütz",
     slug: "side-plank",
-    description: "Seitlich stützen, Hüfte hoch, Körper in einer Linie.",
+    description:
+      "Lege dich seitlich auf den Unterarm, Ellenbogen direkt unter der Schulter, Beine gestreckt und übereinander oder leicht versetzt für mehr Stabilität. Hebe die Hüfte an, bis Kopf, Schulter, Becken und Füße eine Linie bilden. Drücke den Unterarm aktiv in den Boden, halte die Schulter stabil und rotiere den Oberkörper nicht nach vorn. Gesäß und seitliche Bauchmuskulatur bleiben durchgehend angespannt, ohne dass die Hüfte absackt.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -212,7 +219,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Ausfallschritt",
     slug: "lunge",
-    description: "Schritt nach vorne, hinteres Knie senken, Oberkörper aufrecht.",
+    description:
+      "Starte aufrecht mit hüftbreitem Stand und aktivem Rumpf. Mache einen kontrollierten Schritt nach vorn, senke den Körper, bis beide Knie ungefähr 90 Grad erreichen und das hintere Knie knapp über dem Boden bleibt. Das vordere Knie zeigt in Zehenrichtung und bleibt stabil über dem Fuß, ohne nach innen zu kippen. Drücke dich über die vordere Ferse zurück in den Stand und wechsle die Seite.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -228,7 +236,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Mobility Katze-Kuh",
     slug: "cat-cow",
-    description: "Im Vierfüßlerstand Wirbelsäule rund und hohl durchbewegen.",
+    description:
+      "Gehe in den Vierfüßlerstand mit Händen unter den Schultern und Knien unter der Hüfte. Beim Einatmen führe die Wirbelsäule in die Streckung: Brustbein anheben, Becken leicht kippen, Bauch sanft sinken lassen (Kuh). Beim Ausatmen Wirbelsäule rund machen, Schambein Richtung Bauchnabel ziehen und Kinn leicht zur Brust nehmen (Katze). Bewege dich langsam Wirbel für Wirbel und nutze den Atem als Taktgeber.",
     difficulty: "BEGINNER",
     exerciseType: "MOBILITY",
     equipment: ["MAT"],
@@ -243,7 +252,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Seilspringen",
     slug: "jump-rope",
-    description: "Leicht auf den Fußballen, gleichmäßige Sprünge, locker in den Handgelenken.",
+    description:
+      "Springe klein und federnd auf dem Vorfuß/Mittelfuß, nur so hoch wie nötig, um das Seil zu passieren. Halte die Ellenbogen nah am Körper, Schultern entspannt und rotiere das Seil hauptsächlich aus den Handgelenken statt aus den Armen. Bewahre eine aufrechte Haltung mit leicht gespannter Körpermitte und Blick nach vorn. Lande leise mit leicht gebeugten Knien, um Gelenkbelastung zu reduzieren.",
     difficulty: "BEGINNER",
     exerciseType: "CARDIO",
     equipment: ["OTHER"],
@@ -258,7 +268,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Beinheben liegend",
     slug: "lying-leg-raises",
-    description: "Rückenlage, Beine gestreckt anheben, unteren Rücken möglichst flach halten.",
+    description:
+      "Lege dich in Rückenlage, Beine gestreckt, Hände neben den Körper oder unterstützend unter das Becken. Spanne den Bauch an und drücke den unteren Rücken aktiv in den Boden (leichte Beckenkippung nach hinten). Hebe beide Beine kontrolliert an, bis sie etwa senkrecht stehen, und senke sie langsam wieder ab, ohne den unteren Rücken vom Boden zu lösen. Stoppe kurz vor dem Boden, behalte Spannung und vermeide Schwung.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -277,7 +288,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Glute Bridge",
     slug: "glute-bridge",
     description:
-      "Rückenlage, Füße hüftbreit, Hüfte heben, Gesäß und hintere Oberschenkel anspannen.",
+      "Lege dich auf den Rücken, stelle die Füße hüftbreit auf und positioniere sie so, dass die Fersen gut Druck geben können. Kippe das Becken leicht nach hinten, damit der untere Rücken stabil bleibt, und spanne Bauch sowie Gesäß an. Drücke dich über die Fersen nach oben, bis Knie, Hüfte und Schultern eine Linie bilden. Oben kurz halten und das Gesäß maximal anspannen, dann kontrolliert absenken, ohne ins Hohlkreuz zu fallen.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -294,7 +305,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Bird Dog",
     slug: "bird-dog",
     description:
-      "Vierfüßlerstand, gegenläufig Arm und Bein strecken, Rumpf ruhig halten, wechseln.",
+      "Starte im Vierfüßlerstand mit neutralem Rücken, Hände unter Schultern, Knie unter Hüften. Spanne den Rumpf an und strecke einen Arm nach vorn sowie das gegenüberliegende Bein nach hinten, bis beide in Verlängerung des Körpers sind. Becken und Schultern bleiben parallel zum Boden, ohne seitliches Wegkippen oder Verdrehen. Halte kurz die Spannung, führe Arm und Bein kontrolliert zurück und wechsle dann die Seite.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -311,7 +322,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Dead Bug",
     slug: "dead-bug",
     description:
-      "Rückenlage, Knie 90°, Arme zur Decke — gegenüberliegendes Bein und Arm strecken, Rücken flach.",
+      "Lege dich auf den Rücken, hebe Arme senkrecht nach oben und bringe Hüfte/Knie in 90-Grad-Position. Drücke den unteren Rücken in den Boden und halte die Körpermitte aktiv. Strecke nun langsam einen Arm über Kopf und das gegenüberliegende Bein Richtung Boden, ohne dass der Rücken sich löst oder ins Hohlkreuz geht. Führe beide kontrolliert zurück, atme ruhig weiter und wechsle anschließend die Seite.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -327,7 +338,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Liegestütz an der Wand",
     slug: "wall-push-up",
-    description: "Hände an der Wand, schräger Körper, leichtere Variante für Einsteiger oder Handgelenk.",
+    description:
+      "Stelle dich etwa ein bis zwei Fußlängen vor eine Wand, Hände auf Brust-/Schulterhöhe etwas breiter als schulterbreit. Halte den Körper von Kopf bis Ferse in einer stabilen Linie und spanne Bauch sowie Gesäß an. Beuge die Ellenbogen in etwa 45 Grad zum Oberkörper, senke die Brust kontrolliert zur Wand und vermeide ein Durchhängen der Hüfte. Drücke dich gleichmäßig zurück in die Ausgangsposition.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -343,7 +355,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Wadenheben stehend",
     slug: "standing-calf-raise",
-    description: "Langsam hoch auf die Zehenspitzen, kurz halten, kontrolliert absenken.",
+    description:
+      "Stehe hüftbreit, idealerweise mit den Fußballen auf einer kleinen Erhöhung, damit die Fersen frei beweglich sind. Senke die Fersen zunächst kontrolliert für eine deutliche Dehnung der Wade ab. Drücke dich dann über die Fußballen so hoch wie möglich auf die Zehenspitzen und spanne die Waden oben aktiv an. Halte kurz die Spitzenposition und senke danach langsam zurück, ohne zu federn oder Schwung zu holen.",
     difficulty: "BEGINNER",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -360,7 +373,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Schulterblätter zusammen (squeeze)",
     slug: "scapular-squeeze",
     description:
-      "Arme seitlich gebeugt 90°, Ellbogen nach hinten ziehen, Schulterblätter zusammenführen.",
+      "Sitze oder stehe aufrecht mit leicht eingezogenem Kinn und entspannten Schultern. Beuge die Ellenbogen etwa 90 Grad und führe die Schulterblätter kontrolliert nach hinten und leicht nach unten, als würdest du sie in die Gesäßtaschen ziehen. Halte die Endposition kurz, ohne die Schultern hochzuziehen oder ins Hohlkreuz zu gehen. Löse die Spannung langsam und wiederhole die Bewegung sauber und ohne Schwung.",
     difficulty: "BEGINNER",
     exerciseType: "REHAB",
     equipment: ["NONE"],
@@ -377,7 +390,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Trizeps-Dips am Stuhl",
     slug: "chair-tricep-dip",
     description:
-      "Hände auf der Kante, Beine gestreckt oder angewinkelt, Ellbogen nach hinten, kontrolliert.",
+      "Setze dich auf die Kante eines stabilen Stuhls oder einer Bank, Hände dicht neben der Hüfte, Finger zeigen nach vorn. Schiebe das Gesäß vor die Kante und stütze das Körpergewicht über die Arme, Beine wahlweise angewinkelt (leichter) oder gestreckt (schwerer). Senke den Körper kontrolliert ab, bis die Ellenbogen etwa 90 Grad erreichen, Ellenbogen zeigen nach hinten und bleiben nah am Körper. Drücke dich kraftvoll zurück nach oben, ohne die Schultern zu den Ohren zu ziehen.",
     difficulty: "LIGHT_INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["BENCH"],
@@ -393,7 +406,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Diamant-Liegestütz",
     slug: "diamond-push-up",
-    description: "Hände eng unter der Brust, Ellbogen nah am Körper — Fokus Trizeps.",
+    description:
+      "Nimm eine stabile Liegestützposition ein und setze die Hände eng unter die Brust, sodass Daumen und Zeigefinger eine Diamantform bilden. Halte den Körper wie ein Brett in einer Linie von Kopf bis Ferse, Bauch und Gesäß angespannt. Senke dich kontrolliert ab, Ellenbogen bleiben nah am Oberkörper (ca. 30-45 Grad), bis die Brust die Hände fast erreicht. Drücke dich über die Handflächen wieder hoch und vermeide es, mit Nacken oder Hüfte auszuweichen.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -409,7 +423,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Pike Push-up",
     slug: "pike-push-up",
-    description: "Hüfte hoch, Schultern über den Händen — Schulterdrücken mit Körpergewicht.",
+    description:
+      "Starte aus dem Liegestütz und wandere mit den Füßen Richtung Hände, bis der Körper eine umgekehrte V-Position bildet. Hüfte bleibt hoch, Rumpf aktiv, Gewicht nach vorn verlagern, damit die Schultern über den Händen arbeiten. Beuge die Ellenbogen kontrolliert und senke den Kopf Richtung Boden zwischen die Hände, Ellenbogen ungefähr 45 Grad. Drücke dich wieder hoch, indem du den Boden aktiv wegdrückst und die Schultern stabil hältst.",
     difficulty: "INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -426,7 +441,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Rudern mit Tisch (invers)",
     slug: "inverted-row-table",
     description:
-      "Unter einem stabilen Tisch festhalten, Körper schräg ziehen — Rücken und Bizeps.",
+      "Lege dich unter einen stabilen Tisch und greife die Kante im Obergriff etwa schulterbreit. Spanne Bauch und Gesäß an, hebe den Körper in eine gerade Linie von Schultern bis Fersen. Ziehe die Brust zur Tischkante, indem du die Ellenbogen nach hinten führst und die Schulterblätter aktiv zusammenziehst. Senke dich langsam in die gestreckte Ausgangsposition zurück, ohne dass Hüfte oder Rücken absacken.",
     difficulty: "LIGHT_INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
@@ -442,7 +457,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Bicycle Crunch",
     slug: "bicycle-crunch",
-    description: "Rückenlage, langsamer Fahrradtritt mit Ellenbogen zum gegenüberliegenden Knie.",
+    description:
+      "Lege dich auf den Rücken, Hände leicht hinter den Kopf, Ellenbogen weit, Knie in 90-Grad-Position. Hebe die Schulterblätter leicht an und drücke den unteren Rücken in den Boden. Drehe den Oberkörper kontrolliert, sodass ein Ellenbogen Richtung gegenüberliegendes Knie kommt, während das andere Bein gestreckt nach vorn geführt wird. Wechsle langsam und gleichmäßig die Seite, ohne am Kopf zu ziehen oder mit Schwung zu arbeiten.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -458,7 +474,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Reverse Crunch",
     slug: "reverse-crunch",
-    description: "Rückenlage, Knie zur Brust rollen, Becken leicht anheben, kontrolliert.",
+    description:
+      "Lege dich in Rückenlage, Arme seitlich am Boden, Knie und Hüfte etwa 90 Grad gebeugt. Spanne den Bauch an und kippe das Becken leicht nach hinten, sodass der untere Rücken Kontakt zum Boden hält. Ziehe dann die Knie zur Brust und rolle das Becken kontrolliert an, bis das Steißbein leicht vom Boden abhebt. Senke das Becken langsam zurück, ohne die Beine zu schwingen oder den Rücken ins Hohlkreuz fallen zu lassen.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -474,7 +491,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Flutter Kicks",
     slug: "flutter-kicks",
-    description: "Rückenlage, leicht angehobene gestreckte Beine abwechselnd kleine Tritte.",
+    description:
+      "Lege dich auf den Rücken, Hände neben den Körper oder unterstützend unter das Becken. Hebe beide gestreckten Beine wenige Zentimeter an und drücke den unteren Rücken aktiv in den Boden. Führe kleine, schnelle Auf-und-ab-Bewegungen der Beine im Wechsel aus, die Bewegung bleibt kurz und kontrolliert. Atme ruhig weiter und reduziere die Tiefe sofort, wenn der Rücken den Bodenkontakt verliert.",
     difficulty: "BEGINNER",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -491,7 +509,7 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     name: "Hollow Hold",
     slug: "hollow-hold",
     description:
-      "Rückenlage, unterer Rücken flach, Arme über Kopf, Beine leicht angehoben — Spannung halten.",
+      "Lege dich auf den Rücken, strecke die Arme über Kopf und bringe den unteren Rücken durch aktive Bauchspannung fest auf den Boden. Hebe Schulterblätter und Beine leicht an, sodass eine gleichmäßige, gespannte Hohlposition entsteht. Rippen bleiben unten, Becken stabil, Nacken neutral und der Blick leicht nach oben/vorn. Halte die Position mit ruhiger Atmung; wenn der Rücken sich löst, Beine höher nehmen oder Knie leicht beugen.",
     difficulty: "INTERMEDIATE",
     exerciseType: "CORE",
     equipment: ["NONE"],
@@ -506,7 +524,8 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
   {
     name: "Bear Crawl",
     slug: "bear-crawl",
-    description: "Vierfüßlerstand mit leicht angehobenen Knien, langsam vor und zurück kriechen.",
+    description:
+      "Beginne im Vierfüßlerstand mit Händen unter den Schultern und Knien unter der Hüfte. Hebe die Knie ein bis zwei Zentimeter vom Boden ab und halte den Rücken neutral sowie den Bauch fest angespannt. Bewege dich in kleinen, kontrollierten Schritten vor oder zurück, jeweils mit diagonalem Muster (rechte Hand + linker Fuß, dann links + rechts). Hüfte bleibt tief und stabil, ohne starkes Seitkippen oder Hochziehen.",
     difficulty: "LIGHT_INTERMEDIATE",
     exerciseType: "STRENGTH",
     equipment: ["NONE"],
