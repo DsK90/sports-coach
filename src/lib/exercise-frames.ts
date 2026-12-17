@@ -5,43 +5,20 @@ import mapJson from "../../data/exercise-image-map.json";
 /**
  * Review map: data/exercise-image-map.json
  *
- * A frame is shown only when imagesIncluded is true, the row is a
- * high-confidence movement match, the file exists under
- * public/exercise-frames/<slug>/, and the license is CC-BY-SA 3.0/4.0,
- * CC-BY 4.0, or CC0. One frame is a still. Two frames are a start/end pair.
- * Anything else stays on the fallback. Photographs from free-exercise-db
- * are not in this map.
+ * Every frame is our own illustration under public/exercise-frames/<slug>/.
+ * A frame is shown only when imagesIncluded is true and the file exists.
+ * One frame is a still. Two frames are a start/end pair. An exercise
+ * without frames stays on the fallback.
  */
-export type ExerciseImageConfidence = "high" | "medium" | "low" | "unmapped";
-
-export type ExerciseImageSource = "everkinetic" | "wger";
-
-export const ALLOWED_FRAME_LICENSES = [
-  "CC-BY-SA-3.0",
-  "CC-BY-SA-4.0",
-  "CC-BY-4.0",
-  "CC0-1.0",
-] as const;
-
-export type AllowedFrameLicense = (typeof ALLOWED_FRAME_LICENSES)[number];
-
-export type ExerciseFrameAttribution = {
+export type ExerciseFrame = {
   file: string;
-  author: string;
-  license: AllowedFrameLicense;
-  licenseUrl: string;
-  sourceUrl: string;
-  ai: boolean;
   sha256: string;
 };
 
 export type ExerciseImageMapEntry = {
   slug: string;
   name: string;
-  source: ExerciseImageSource | null;
-  sourceId: string | null;
-  confidence: ExerciseImageConfidence;
-  frames: ExerciseFrameAttribution[];
+  frames: ExerciseFrame[];
 };
 
 export type ExerciseImageMapFile = {
@@ -50,92 +27,32 @@ export type ExerciseImageMapFile = {
 };
 
 export type ClearedFrames = {
-  frames: readonly ExerciseFrameAttribution[];
+  frames: readonly ExerciseFrame[];
   alt: string;
 };
 
-const CONFIDENCE: readonly ExerciseImageConfidence[] = [
-  "high",
-  "medium",
-  "low",
-  "unmapped",
-];
-
-const SOURCES: readonly ExerciseImageSource[] = ["everkinetic", "wger"];
-
 const SHA256 = /^[a-f0-9]{64}$/;
 
-function isConfidence(value: unknown): value is ExerciseImageConfidence {
-  return (
-    typeof value === "string" &&
-    (CONFIDENCE as readonly string[]).includes(value)
-  );
-}
-
-function isLicense(value: unknown): value is AllowedFrameLicense {
-  return (
-    typeof value === "string" &&
-    (ALLOWED_FRAME_LICENSES as readonly string[]).includes(value)
-  );
-}
-
-function isSource(value: unknown): value is ExerciseImageSource {
-  return (
-    typeof value === "string" &&
-    (SOURCES as readonly string[]).includes(value)
-  );
-}
-
-function httpsUrl(value: unknown, label: string): string {
-  if (typeof value !== "string" || !value.startsWith("https://")) {
-    throw new Error(`exercise image map: ${label} must be an https URL`);
-  }
-  return value;
-}
-
-function framePath(slug: string, value: unknown): string {
+function framePath(slug: string, value: unknown, index: number): string {
   if (typeof value !== "string") {
     throw new Error(`exercise image map: frame path missing for ${slug}`);
   }
-  const expected = new RegExp(
-    `^/exercise-frames/${slug}/[01]\\.(png|jpe?g|gif|webp)$`,
-  );
+  const expected = new RegExp(`^/exercise-frames/${slug}/${index}\\.webp$`);
   if (!expected.test(value)) {
     throw new Error(`exercise image map: bad frame path ${value}`);
   }
   return value;
 }
 
-function parseFrame(
-  slug: string,
-  value: unknown,
-  index: number,
-): ExerciseFrameAttribution {
+function parseFrame(slug: string, value: unknown, index: number): ExerciseFrame {
   if (!value || typeof value !== "object") {
     throw new Error(`exercise image map: bad frame ${slug}#${index}`);
   }
   const raw = value as Record<string, unknown>;
-  if (typeof raw.author !== "string") {
-    throw new Error(`exercise image map: author missing for ${slug}`);
-  }
-  if (!isLicense(raw.license)) {
-    throw new Error(`exercise image map: license not allowed for ${slug}`);
-  }
-  if (typeof raw.ai !== "boolean") {
-    throw new Error(`exercise image map: ai flag missing for ${slug}`);
-  }
   if (typeof raw.sha256 !== "string" || !SHA256.test(raw.sha256)) {
     throw new Error(`exercise image map: sha256 missing for ${slug}`);
   }
-  return {
-    file: framePath(slug, raw.file),
-    author: raw.author,
-    license: raw.license,
-    licenseUrl: httpsUrl(raw.licenseUrl, `${slug} licenseUrl`),
-    sourceUrl: httpsUrl(raw.sourceUrl, `${slug} sourceUrl`),
-    ai: raw.ai,
-    sha256: raw.sha256,
-  };
+  return { file: framePath(slug, raw.file, index), sha256: raw.sha256 };
 }
 
 function parseMap(value: unknown): ExerciseImageMapFile {
@@ -157,38 +74,13 @@ function parseMap(value: unknown): ExerciseImageMapFile {
     if (typeof item.slug !== "string" || typeof item.name !== "string") {
       throw new Error(`exercise image map: bad slug or name at ${index}`);
     }
-    if (!isConfidence(item.confidence)) {
-      throw new Error(`exercise image map: bad confidence at ${item.slug}`);
-    }
     if (!Array.isArray(item.frames) || item.frames.length > 2) {
       throw new Error(`exercise image map: frames must be 0-2 at ${item.slug}`);
     }
     const frames = item.frames.map((frame, frameIndex) =>
       parseFrame(item.slug as string, frame, frameIndex),
     );
-    const source = item.source === null ? null : item.source;
-    const sourceId = item.sourceId === null ? null : item.sourceId;
-    if (source !== null && !isSource(source)) {
-      throw new Error(`exercise image map: bad source at ${item.slug}`);
-    }
-    if (sourceId !== null && typeof sourceId !== "string") {
-      throw new Error(`exercise image map: bad sourceId at ${item.slug}`);
-    }
-    if (item.confidence === "high") {
-      if (!source || !sourceId || frames.length < 1) {
-        throw new Error(`exercise image map: high match incomplete at ${item.slug}`);
-      }
-    } else if (source || sourceId || frames.length > 0) {
-      throw new Error(`exercise image map: unmapped row has frames at ${item.slug}`);
-    }
-    return {
-      slug: item.slug,
-      name: item.name,
-      source,
-      sourceId,
-      confidence: item.confidence,
-      frames,
-    };
+    return { slug: item.slug, name: item.name, frames };
   });
   return { imagesIncluded: raw.imagesIncluded, exercises };
 }
@@ -213,7 +105,6 @@ export function clearedFramesForSlug(slug: string): ClearedFrames | null {
   if (!EXERCISE_IMAGE_MAP.imagesIncluded) return null;
   const entry = bySlug.get(slug);
   if (!entry) return null;
-  if (entry.confidence !== "high" || !entry.source || !entry.sourceId) return null;
   if (entry.frames.length < 1 || entry.frames.length > 2) return null;
   if (!entry.frames.every((frame) => localFrameOnDisk(frame.file))) return null;
   return { frames: entry.frames, alt: entry.name };

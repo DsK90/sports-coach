@@ -4,7 +4,7 @@
 
 ## Selbst gehostete Demonstrationsbilder
 
-Ein Teil der Katalog-Übungen hat ein Standbild oder ein Start-/Endpaar unter `public/exercise-frames/<slug>/`. Die Zuordnung steht in `data/exercise-image-map.json` und wird nur bei hoher Übereinstimmung von Bewegung und Gerät angezeigt. Lizenzen, Autoren und die vollständige Liste stehen in `THIRD_PARTY.md`. Diese Dateien laufen nicht über `ExerciseMedia`.
+Ein Teil der Katalog-Übungen hat ein Standbild oder ein Start-/Endpaar unter `public/exercise-frames/<slug>/`. Das sind eigene Illustrationen ohne Fremdlizenz, daher ohne Credit-Zeile. Die Zuordnung steht in `data/exercise-image-map.json`. Diese Dateien laufen nicht über `ExerciseMedia`.
 
 ## Regeln
 
