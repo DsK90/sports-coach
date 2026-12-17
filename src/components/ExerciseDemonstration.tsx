@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import type React from "react";
 import type { ClearedFrames } from "@/lib/exercise-frames";
 
 type Props = {
@@ -10,30 +9,10 @@ type Props = {
   name: string;
 };
 
-/** One full ping-pong loop takes about this long, whatever the pose count. */
-export const LOOP_MS = 2400;
-
-/**
- * Time each pose stays on screen. More poses get shorter steps so the
- * loop speed stays the same: 2 poses 700 ms, 3 poses 600 ms, 5 poses 300 ms.
- */
-export function frameMs(count: number): number {
-  const steps = pingPong(count).length;
-  if (steps < 2) return 0;
-  return Math.min(700, Math.max(300, Math.round(LOOP_MS / steps)));
-}
-
-/** Crossfade length: most of each step, so neighbouring poses blend smoothly. */
-export function fadeMs(count: number): number {
-  return Math.round(frameMs(count) * 0.8);
-}
-
-/** Ping-pong order: 0,1,2,1 for three frames, 0,1 for two. */
-export function pingPong(count: number): number[] {
-  if (count < 2) return [0];
-  const forward = Array.from({ length: count }, (_, i) => i);
-  return [...forward, ...forward.slice(1, -1).reverse()];
-}
+/** Each of the two poses stays fully visible about this long. */
+export const HOLD_MS = 1000;
+/** Length of the crossfade between the two poses. */
+export const FADE_MS = 900;
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -49,25 +28,24 @@ function usePrefersReducedMotion(): boolean {
 }
 
 /**
- * One self-hosted still, or a short pose sequence that crossfades in a
- * ping-pong loop. Tap pauses. Reduced motion shows the first frame only.
+ * One self-hosted still, or a calm two-pose loop: the first pose stays fully
+ * opaque underneath and only the second pose fades in and out on top, so the
+ * background never shows through. Both images stay mounted and are preloaded.
+ * Tap pauses. Reduced motion shows the first frame only.
  * No cleared frame means the fixed-ratio fallback — never a substitute picture.
  */
 export function ExerciseDemonstration({ frames, name }: Props) {
-  const list = frames?.frames ?? [];
+  const list = (frames?.frames ?? []).slice(0, 2);
   const reduced = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
-  const [step, setStep] = useState(0);
-  const sequence = pingPong(list.length);
+  const [showSecond, setShowSecond] = useState(false);
   const animate = list.length > 1 && !reduced && !paused;
 
   useEffect(() => {
     if (!animate) return;
-    const id = window.setInterval(() => {
-      setStep((s) => (s + 1) % sequence.length);
-    }, frameMs(list.length));
+    const id = window.setInterval(() => setShowSecond((v) => !v), HOLD_MS + FADE_MS);
     return () => window.clearInterval(id);
-  }, [animate, sequence.length, list.length]);
+  }, [animate]);
 
   if (!frames || list.length === 0) {
     return (
@@ -80,27 +58,24 @@ export function ExerciseDemonstration({ frames, name }: Props) {
     );
   }
 
-  const active = reduced ? 0 : sequence[step % sequence.length] ?? 0;
-  const stack = list.map((frame, index) => (
-    <Image
-      key={frame.file}
-      src={frame.file}
-      alt={index === 0 ? frames.alt : ""}
-      fill
-      sizes="(max-width: 768px) 100vw, 36rem"
-      className={`object-contain exercise-frame${index === active ? " is-active" : ""}`}
-      loading="lazy"
-    />
-  ));
-
   if (list.length === 1) {
     return (
       <figure className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/50">
-        <div className="relative aspect-[4/3] w-full bg-neutral-950">{stack}</div>
+        <div className="relative aspect-[4/3] w-full bg-neutral-950">
+          <Image
+            src={list[0].file}
+            alt={frames.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, 36rem"
+            className="object-contain exercise-frame is-base"
+            loading="lazy"
+          />
+        </div>
       </figure>
     );
   }
 
+  const secondVisible = !reduced && showSecond;
   return (
     <figure className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/50">
       <button
@@ -110,9 +85,23 @@ export function ExerciseDemonstration({ frames, name }: Props) {
         aria-label={paused ? "Animation fortsetzen" : "Animation anhalten"}
         className="exercise-sequence relative block aspect-[4/3] w-full cursor-pointer bg-neutral-950"
         data-frames={list.length}
-        style={{ "--frame-fade": `${fadeMs(list.length)}ms` } as React.CSSProperties}
       >
-        {stack}
+        <Image
+          src={list[0].file}
+          alt={frames.alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 36rem"
+          className="object-contain exercise-frame is-base"
+          loading="eager"
+        />
+        <Image
+          src={list[1].file}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 100vw, 36rem"
+          className={`object-contain exercise-frame is-top${secondVisible ? " is-active" : ""}`}
+          loading="eager"
+        />
       </button>
     </figure>
   );

@@ -28,10 +28,20 @@ body {
 /* Demonstration pose sequence: only the active frame is visible; neighbours crossfade. */
 .exercise-frame {
   opacity: 0;
-  transition: opacity var(--frame-fade, 320ms) ease-in-out;
 }
 
-.exercise-frame.is-active {
+/* Base pose (or a still) is always fully opaque. */
+.exercise-frame.is-base {
+  opacity: 1;
+}
+
+/* Only the top pose fades, over the fully opaque base pose: no background dip. */
+.exercise-frame.is-top {
+  opacity: 0;
+  transition: opacity 900ms ease-in-out;
+}
+
+.exercise-frame.is-top.is-active {
   opacity: 1;
 }
 

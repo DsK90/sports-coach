@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import mapJson from "../../data/exercise-image-map.json";
+import pairsJson from "../../data/exercise-loop-pairs.json";
 
 /**
  * Review map: data/exercise-image-map.json
@@ -88,6 +89,12 @@ function parseMap(value: unknown): ExerciseImageMapFile {
 
 export const EXERCISE_IMAGE_MAP: ExerciseImageMapFile = parseMap(mapJson);
 
+/**
+ * Two-pose loops: for each animated exercise the pair of existing frames
+ * (start/end of the movement) whose figure is most consistent. null = show a still.
+ */
+const LOOP_PAIRS = pairsJson as unknown as Record<string, [number, number] | null>;
+
 const bySlug = new Map(
   EXERCISE_IMAGE_MAP.exercises.map((entry) => [entry.slug, entry]),
 );
@@ -108,5 +115,12 @@ export function clearedFramesForSlug(slug: string): ClearedFrames | null {
   if (!entry) return null;
   if (entry.frames.length < 1 || entry.frames.length > 7) return null;
   if (!entry.frames.every((frame) => localFrameOnDisk(frame.file))) return null;
-  return { frames: entry.frames, alt: entry.name };
+  if (entry.frames.length < 2) return { frames: entry.frames, alt: entry.name };
+  const pair = LOOP_PAIRS[slug];
+  if (!pair) return { frames: entry.frames.slice(0, 1), alt: entry.name };
+  const [a, b] = pair;
+  if (!entry.frames[a] || !entry.frames[b] || a === b) {
+    return { frames: entry.frames.slice(0, 1), alt: entry.name };
+  }
+  return { frames: [entry.frames[a], entry.frames[b]], alt: entry.name };
 }
