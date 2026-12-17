@@ -60,6 +60,10 @@
         {
           "file": "/exercise-frames/plank/0.webp",
           "sha256": "658749684b2364938be50f59013862f9851e323e781d7db19cc70891e3123650"
+        },
+        {
+          "file": "/exercise-frames/plank/1.webp",
+          "sha256": "993b63e95c95c2d8d1d38f39b296f34c5f5066a974e14862d5a21fa88b13efd0"
         }
       ]
     },
@@ -178,6 +182,10 @@
         {
           "file": "/exercise-frames/pull-up/1.webp",
           "sha256": "d16295779058e0a4944a6e037ed6d691f8ac8463e179f683de48c5afe60fa9d1"
+        },
+        {
+          "file": "/exercise-frames/pull-up/2.webp",
+          "sha256": "e79d71789a20f4f8ceccd15195018437509d68a690e75d193a32395956846e8d"
         }
       ]
     },
@@ -244,6 +252,10 @@
         {
           "file": "/exercise-frames/side-plank/1.webp",
           "sha256": "1669c431d27f0237803392e7956fcee1f91b90bdb95d720093d83b9539a59939"
+        },
+        {
+          "file": "/exercise-frames/side-plank/2.webp",
+          "sha256": "e88a088020550adcd8fe2e486acc964db472282051402f595dbf51b040c9cb16"
         }
       ]
     },
@@ -482,6 +494,10 @@
         {
           "file": "/exercise-frames/chair-tricep-dip/0.webp",
           "sha256": "1e7c5a0fe6b3386cc6afefecd599699119c62eaef16f47b8521ed2d3d6e93029"
+        },
+        {
+          "file": "/exercise-frames/chair-tricep-dip/1.webp",
+          "sha256": "1ca0a9c77969d6963ae7ef9273272f389526ffede3ce1df92937aa458b3e709a"
         }
       ]
     },
@@ -632,6 +648,10 @@
         {
           "file": "/exercise-frames/hollow-hold/0.webp",
           "sha256": "23aebff76e66bef33387b98f0a7bbb76194fec4425f1684ebee65778f0109343"
+        },
+        {
+          "file": "/exercise-frames/hollow-hold/1.webp",
+          "sha256": "426d0e24c3965ca15a978ed0a80c1ed2b7899c48ca98b6769748a724b90ecd5b"
         }
       ]
     },
@@ -782,6 +802,10 @@
         {
           "file": "/exercise-frames/arm-circles/0.webp",
           "sha256": "e63f5bbc581cead49affc1f82c97b0f8ea35e20ec7806371b889960c8a3029ee"
+        },
+        {
+          "file": "/exercise-frames/arm-circles/1.webp",
+          "sha256": "3b4bfa53af0ff57b1ef934e8beaeed8fb41c88bef43d9a9cbc1fa9019e1e06f2"
         }
       ]
     },
@@ -844,6 +868,10 @@
         {
           "file": "/exercise-frames/standing-hip-circles/0.webp",
           "sha256": "2855b8aaff11e05564774c009149b87b67194e4cfa1267c0e95757ed25f3d425"
+        },
+        {
+          "file": "/exercise-frames/standing-hip-circles/1.webp",
+          "sha256": "00bbcd0943be5b0a603bc9debbe15ffec5e95417c775451691aba5266a91edf0"
         }
       ]
     },
@@ -880,6 +908,10 @@
         {
           "file": "/exercise-frames/ankle-circles-mobility/0.webp",
           "sha256": "8f198b1f30debfd860d4223f1c4cae83c2c44b611349993cac457ee201caa5ff"
+        },
+        {
+          "file": "/exercise-frames/ankle-circles-mobility/1.webp",
+          "sha256": "fcd0b198348b71c296895de3461e5d89f900cdc61727028f1226da056ffa5c0b"
         }
       ]
     },
@@ -890,6 +922,10 @@
         {
           "file": "/exercise-frames/wrist-circles-mobility/0.webp",
           "sha256": "88db4da7187046b31120c3d89c3858c56d2b24bfac2dba1e2821aa1eab84bee5"
+        },
+        {
+          "file": "/exercise-frames/wrist-circles-mobility/1.webp",
+          "sha256": "a7a3f06fc7409c17a758231ff09a1ccd713dfbac8e320980f38c6e03bd33f7eb"
         }
       ]
     },
@@ -944,6 +980,10 @@
         {
           "file": "/exercise-frames/ninety-ninety-hip-stretch/0.webp",
           "sha256": "6f8985f8e22c163001b19c2683890ccc5c7ec812ce211539f6ef79b690d64ad2"
+        },
+        {
+          "file": "/exercise-frames/ninety-ninety-hip-stretch/1.webp",
+          "sha256": "881c41fccdcf64f1503fa765706d92db374d25efa945356669ce21895ef79bb4"
         }
       ]
     },
@@ -954,6 +994,10 @@
         {
           "file": "/exercise-frames/seated-hamstring-stretch/0.webp",
           "sha256": "eb4f9e332bdcc4a5498c966d7677828963471a6d54558cbb62973a50ccfea2cc"
+        },
+        {
+          "file": "/exercise-frames/seated-hamstring-stretch/1.webp",
+          "sha256": "cb1d83f6ef82d0c98402782359954e5903cc70a5517aa1e005a8cf2d940687e6"
         }
       ]
     },
@@ -964,6 +1008,10 @@
         {
           "file": "/exercise-frames/standing-quad-stretch/0.webp",
           "sha256": "78e5b7907a46c3424ae32a19f8ede019bb37e644c98aeea4bd99ccca5c314d86"
+        },
+        {
+          "file": "/exercise-frames/standing-quad-stretch/1.webp",
+          "sha256": "285f85b56de413cd6d06dde25153bf9a326c237124a5fe18b7e79d6cbb9a8beb"
         }
       ]
     },
@@ -974,6 +1022,10 @@
         {
           "file": "/exercise-frames/door-frame-chest-stretch/0.webp",
           "sha256": "f0643461069e13d026e68c1f442adda0b6e0034056efda09f7aa1c46ab7d1597"
+        },
+        {
+          "file": "/exercise-frames/door-frame-chest-stretch/1.webp",
+          "sha256": "db8b34f17fb038c19e3738591e9a429312dfeaa0a2cff0652b2581d2b94c0dcd"
         }
       ]
     },
@@ -984,6 +1036,10 @@
         {
           "file": "/exercise-frames/pigeon-pose-stretch/0.webp",
           "sha256": "a9c18a89349c6a34098ff085b70ac650eafcf2c790c5492ba0b82c8f834b0ab5"
+        },
+        {
+          "file": "/exercise-frames/pigeon-pose-stretch/1.webp",
+          "sha256": "6a41a6b639006cd7e5174d7a4ec78331777cf77c4b7b6b175ac6eadcef096181"
         }
       ]
     },
@@ -994,6 +1050,10 @@
         {
           "file": "/exercise-frames/child-pose-breathing/0.webp",
           "sha256": "51f6ec55b30a6f2a9a0081cc3d81edea3e6d318fcc2499786e6047343ed731c5"
+        },
+        {
+          "file": "/exercise-frames/child-pose-breathing/1.webp",
+          "sha256": "f6ce97b5b83548c49da17368caec1f2608f027c18381185984ea092c07adda97"
         }
       ]
     },
@@ -1256,6 +1316,10 @@
         {
           "file": "/exercise-frames/farmer-carry-dumbbell/0.webp",
           "sha256": "003510d3849682976c34d09f6961c432222e7a7a9c749fd201df49c99f828b72"
+        },
+        {
+          "file": "/exercise-frames/farmer-carry-dumbbell/1.webp",
+          "sha256": "f650347a601353121c7d22b265de94bd702e8e8ac6000d03b96be87b9c6f771c"
         }
       ]
     },
@@ -1758,6 +1822,10 @@
         {
           "file": "/exercise-frames/wall-sit/0.webp",
           "sha256": "794018fd632dd67355a79755793a2f62f91170d6053705d65987a8884279033f"
+        },
+        {
+          "file": "/exercise-frames/wall-sit/1.webp",
+          "sha256": "2492eb899e47a3d4e66c6c75d0447d35f38efce211283aaf4009f7d2478008fa"
         }
       ]
     },
@@ -1830,6 +1898,10 @@
         {
           "file": "/exercise-frames/suitcase-carry-dumbbell/0.webp",
           "sha256": "6e3f96aa34e306ac6c54d4ec00c97489c2f137a499a1a39f7b16bf5b44c68033"
+        },
+        {
+          "file": "/exercise-frames/suitcase-carry-dumbbell/1.webp",
+          "sha256": "6dfacf376a931d18bfe2a47a9c417f9c3fdbe8a3a9838da4756391c25e51e8c1"
         }
       ]
     },
@@ -2220,6 +2292,10 @@
         {
           "file": "/exercise-frames/scap-pull-up/0.webp",
           "sha256": "6982ad2db944d8090b5200e391022921ed9d7e0cf3a9587c2c586a009b4f0357"
+        },
+        {
+          "file": "/exercise-frames/scap-pull-up/1.webp",
+          "sha256": "6918bcf029283efd9521ab66a26deca239313e2c65266ca9890cb612a58fdbad"
         }
       ]
     },
@@ -2444,6 +2520,10 @@
         {
           "file": "/exercise-frames/bulk-shoulder-circles-forward/0.webp",
           "sha256": "2dbe0e4edabda8ae2a9e86ad13ac9d105cfc58c4a10de448fa8c0ec71f256bbd"
+        },
+        {
+          "file": "/exercise-frames/bulk-shoulder-circles-forward/1.webp",
+          "sha256": "759d311e1ff1050e727e68c04179f40f1953ed2b62e85adc5a425e966d09eb3c"
         }
       ]
     },
@@ -2454,6 +2534,10 @@
         {
           "file": "/exercise-frames/bulk-shoulder-circles-backward/0.webp",
           "sha256": "2dbe0e4edabda8ae2a9e86ad13ac9d105cfc58c4a10de448fa8c0ec71f256bbd"
+        },
+        {
+          "file": "/exercise-frames/bulk-shoulder-circles-backward/1.webp",
+          "sha256": "266b49b2edd85ec7cc1451beebd2032396501a23145adced4904cd6fc50d7e10"
         }
       ]
     },
@@ -2464,6 +2548,10 @@
         {
           "file": "/exercise-frames/bulk-arm-circles-large/0.webp",
           "sha256": "e63f5bbc581cead49affc1f82c97b0f8ea35e20ec7806371b889960c8a3029ee"
+        },
+        {
+          "file": "/exercise-frames/bulk-arm-circles-large/1.webp",
+          "sha256": "4a9e8157256203e54087ea28a57a169d7143dd5c77d7e1affb1c7cd39151fb83"
         }
       ]
     },
@@ -2474,6 +2562,10 @@
         {
           "file": "/exercise-frames/bulk-elbow-circles-mobility/0.webp",
           "sha256": "b350cc3cbb96199110c0747e7fc92e50196ecdcbc9d3486913e2c3a4fec657a1"
+        },
+        {
+          "file": "/exercise-frames/bulk-elbow-circles-mobility/1.webp",
+          "sha256": "e15ed7765b936adde1132818253c6cacbc9ae5913102b93b6efa50cd026b0172"
         }
       ]
     },
@@ -2484,6 +2576,10 @@
         {
           "file": "/exercise-frames/bulk-wrist-flow-mobility/0.webp",
           "sha256": "88db4da7187046b31120c3d89c3858c56d2b24bfac2dba1e2821aa1eab84bee5"
+        },
+        {
+          "file": "/exercise-frames/bulk-wrist-flow-mobility/1.webp",
+          "sha256": "5cdfa67b164573e8dae623d38820b8922ef251c47a8c540a434d0b461bcda184"
         }
       ]
     },
@@ -2494,6 +2590,10 @@
         {
           "file": "/exercise-frames/bulk-hip-circles-standing/0.webp",
           "sha256": "2855b8aaff11e05564774c009149b87b67194e4cfa1267c0e95757ed25f3d425"
+        },
+        {
+          "file": "/exercise-frames/bulk-hip-circles-standing/1.webp",
+          "sha256": "fe66ff49d37ed398d433a3463a65e28f5856066166a7b35a092ab9c07a25a4e5"
         }
       ]
     },
@@ -2522,6 +2622,10 @@
         {
           "file": "/exercise-frames/bulk-t-spine-wall-cat-cow/0.webp",
           "sha256": "28931503ff67121ece5b06d950eae99741b667e5dd8acf84e0a97edbb9eaf2ec"
+        },
+        {
+          "file": "/exercise-frames/bulk-t-spine-wall-cat-cow/1.webp",
+          "sha256": "6fcf12162f947fa49eee588630935e3d606c066fa3090bedf8066301a646f98d"
         }
       ]
     },
@@ -2716,6 +2820,10 @@
         {
           "file": "/exercise-frames/bulk-forearm-extensor-stretch/0.webp",
           "sha256": "64305da8f628ebcf09b45e4e441cf369cc28cf3348231b12dfb6c74d27856f05"
+        },
+        {
+          "file": "/exercise-frames/bulk-forearm-extensor-stretch/1.webp",
+          "sha256": "6285667288799926128cbce52e66b711ccae316f8daa34c7a2a4b8181d0ac083"
         }
       ]
     },
@@ -2726,6 +2834,10 @@
         {
           "file": "/exercise-frames/bulk-forearm-flexor-stretch/0.webp",
           "sha256": "0390efab04270eb420de67f6c3ecc108c4ab26741a9d0d3cebeae254134cf5bd"
+        },
+        {
+          "file": "/exercise-frames/bulk-forearm-flexor-stretch/1.webp",
+          "sha256": "bd049a43feeed61849bbff9d8e651ef55548b3b0182ff5aed767bf53481e7707"
         }
       ]
     },
@@ -2736,6 +2848,10 @@
         {
           "file": "/exercise-frames/bulk-ankle-circles-bulk/0.webp",
           "sha256": "8f198b1f30debfd860d4223f1c4cae83c2c44b611349993cac457ee201caa5ff"
+        },
+        {
+          "file": "/exercise-frames/bulk-ankle-circles-bulk/1.webp",
+          "sha256": "0e9ebddc7b9d2027d281916664680c52ce053710fd7935d1508dccf44dd1347e"
         }
       ]
     },
@@ -3712,6 +3828,10 @@
         {
           "file": "/exercise-frames/bulk-db-fly-flat/1.webp",
           "sha256": "1c7f2f55930dbe1fd183a4d32a20a8cbcdb79a2dbcb971e1c82b603337cfa08f"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-fly-flat/2.webp",
+          "sha256": "ba93cd04b2850de2aab28a406908d456195b54603d1979a5cd030ab895d04e87"
         }
       ]
     },
@@ -4156,6 +4276,10 @@
         {
           "file": "/exercise-frames/bulk-db-farmer-walk-db/0.webp",
           "sha256": "003510d3849682976c34d09f6961c432222e7a7a9c749fd201df49c99f828b72"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-farmer-walk-db/1.webp",
+          "sha256": "815198ce7bbcd638fb531caa3f1601da7204ee1d391bb110d3e843afba0d2370"
         }
       ]
     },
@@ -4166,6 +4290,10 @@
         {
           "file": "/exercise-frames/bulk-db-suitcase-carry-db/0.webp",
           "sha256": "6e3f96aa34e306ac6c54d4ec00c97489c2f137a499a1a39f7b16bf5b44c68033"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-suitcase-carry-db/1.webp",
+          "sha256": "204e54ebca44788bcfe96a4fb605f3928c3fc0217601214c7493afa7ba2f02d4"
         }
       ]
     },
@@ -5674,6 +5802,10 @@
         {
           "file": "/exercise-frames/bulk-bw-handstand-wall-hold/0.webp",
           "sha256": "c76a3b5447adfa469524f7034b5b7501856c1e75420da677420db6940ce326fd"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-handstand-wall-hold/1.webp",
+          "sha256": "cf86bbd135d9b22d082ac4662a0521d3bfa54c697877f1a945c2559b34675fb4"
         }
       ]
     },
@@ -5914,6 +6046,10 @@
         {
           "file": "/exercise-frames/bulk-mach-back-extension-bench/0.webp",
           "sha256": "3c25931e40491413cf21887f2a979dd250ff825a8732755eeebe907fe9a8b4ef"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-back-extension-bench/1.webp",
+          "sha256": "816283732da8d7541671d3f284c2bccc4e2499207c56545300431f69aa90b2a1"
         }
       ]
     },
@@ -5924,6 +6060,10 @@
         {
           "file": "/exercise-frames/bulk-mach-ab-crunch-machine/0.webp",
           "sha256": "f5f978011d6c75a888961f29471824a9ed9aef84b421578ba5e39f3bd67dc1bc"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-ab-crunch-machine/1.webp",
+          "sha256": "1177b908c10d1a5fe768e42c7381e0cd4957942366538648544506721ca564aa"
         }
       ]
     },
@@ -6014,6 +6154,10 @@
         {
           "file": "/exercise-frames/bulk-core-hollow-rock/0.webp",
           "sha256": "23aebff76e66bef33387b98f0a7bbb76194fec4425f1684ebee65778f0109343"
+        },
+        {
+          "file": "/exercise-frames/bulk-core-hollow-rock/1.webp",
+          "sha256": "5ebbdecbd33b90b2c26b46b8f9786434b801434774070593858b82d6f96c6a0d"
         }
       ]
     },
@@ -6060,6 +6204,10 @@
         {
           "file": "/exercise-frames/bulk-core-pallof-iso-bw/0.webp",
           "sha256": "65f26afb840f795f0ed35623f6f49e0974ff26b3519841cabdcbdd82a5482ae5"
+        },
+        {
+          "file": "/exercise-frames/bulk-core-pallof-iso-bw/1.webp",
+          "sha256": "6ffaaca5c85b4d43600ca644c719d5745f8933ef3f60c77e10021d9c4740740e"
         }
       ]
     },
@@ -6088,6 +6236,10 @@
         {
           "file": "/exercise-frames/bulk-core-superman-w/1.webp",
           "sha256": "ed93b4c28567820050cf2ded6f5e4e30a2b130b8fb9ad19585be66cb4bf90e2f"
+        },
+        {
+          "file": "/exercise-frames/bulk-core-superman-w/2.webp",
+          "sha256": "1b5bfd740465923bc1301cbbca64b128932193da57449d0b33d14298d286a28c"
         }
       ]
     },

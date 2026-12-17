@@ -98,8 +98,10 @@ describe("exercise image map", () => {
     assert.doesNotMatch(fallback, /<img/i);
     assert.doesNotMatch(fallback, /free-exercise-db|yuhonas/i);
 
-    const still = clearedFramesForSlug("plank");
-    assert.ok(still);
+    const plank = clearedFramesForSlug("plank");
+    assert.ok(plank);
+    // Every illustrated exercise now has two poses; exercise the still path with one frame.
+    const still = { ...plank, frames: plank.frames.slice(0, 1) };
     assert.equal(still.frames.length, 1);
     const stillMarkup = renderToStaticMarkup(
       React.createElement(ExerciseDemonstration, {

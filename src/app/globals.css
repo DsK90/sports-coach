@@ -35,19 +35,43 @@ body {
   opacity: 1;
 }
 
-/* Only the top pose fades, over the fully opaque base pose: no background dip. */
+/* Only the top pose fades, over the fully opaque base pose: no background dip.
+   Cycle: fade in 0.9 s, hold 1 s, fade out 0.9 s, hold 1 s. Starts immediately. */
 .exercise-frame.is-top {
   opacity: 0;
-  transition: opacity 900ms ease-in-out;
+  animation: exercise-top-loop 3800ms linear infinite;
 }
 
-.exercise-frame.is-top.is-active {
-  opacity: 1;
+@keyframes exercise-top-loop {
+  0% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  23.684% {
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  50% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  73.684% {
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.exercise-sequence.is-paused .exercise-frame.is-top {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .exercise-frame {
     transition: none;
+    animation: none;
   }
 }
 

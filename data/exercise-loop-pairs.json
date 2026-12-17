@@ -3,6 +3,14 @@
   1,
   3
  ],
+ "ankle-circles-mobility": [
+  0,
+  1
+ ],
+ "arm-circles": [
+  0,
+  1
+ ],
  "arnold-press-dumbbell": [
   0,
   3
@@ -78,6 +86,14 @@
  "bulk-air-squat-tempo-warmup": [
   1,
   3
+ ],
+ "bulk-ankle-circles-bulk": [
+  0,
+  1
+ ],
+ "bulk-arm-circles-large": [
+  0,
+  1
  ],
  "bulk-band-chest-press-band": [
   1,
@@ -279,6 +295,10 @@
   0,
   1
  ],
+ "bulk-bw-handstand-wall-hold": [
+  0,
+  1
+ ],
  "bulk-bw-hanging-leg-raise": [
   0,
   3
@@ -415,6 +435,14 @@
   2,
   4
  ],
+ "bulk-core-hollow-rock": [
+  0,
+  1
+ ],
+ "bulk-core-pallof-iso-bw": [
+  0,
+  1
+ ],
  "bulk-core-plank-reach": [
   0,
   1
@@ -427,7 +455,10 @@
   0,
   1
  ],
- "bulk-core-superman-w": null,
+ "bulk-core-superman-w": [
+  0,
+  2
+ ],
  "bulk-core-v-ups": [
   0,
   3
@@ -448,7 +479,14 @@
   2,
   4
  ],
- "bulk-db-fly-flat": null,
+ "bulk-db-farmer-walk-db": [
+  0,
+  1
+ ],
+ "bulk-db-fly-flat": [
+  0,
+  2
+ ],
  "bulk-db-fly-incline": [
   0,
   3
@@ -525,6 +563,10 @@
   2,
   4
  ],
+ "bulk-db-suitcase-carry-db": [
+  0,
+  1
+ ],
  "bulk-db-thruster-db": [
   0,
   4
@@ -533,7 +575,23 @@
   0,
   4
  ],
+ "bulk-elbow-circles-mobility": [
+  0,
+  1
+ ],
+ "bulk-forearm-extensor-stretch": [
+  0,
+  1
+ ],
+ "bulk-forearm-flexor-stretch": [
+  0,
+  1
+ ],
  "bulk-heel-toe-walk": [
+  0,
+  1
+ ],
+ "bulk-hip-circles-standing": [
   0,
   1
  ],
@@ -605,6 +663,10 @@
   1,
   3
  ],
+ "bulk-mach-ab-crunch-machine": [
+  0,
+  1
+ ],
  "bulk-mach-abductor-machine": [
   0,
   2
@@ -612,6 +674,10 @@
  "bulk-mach-adductor-machine": [
   1,
   2
+ ],
+ "bulk-mach-back-extension-bench": [
+  0,
+  1
  ],
  "bulk-mach-chest-press-machine": [
   0,
@@ -661,6 +727,14 @@
   0,
   3
  ],
+ "bulk-shoulder-circles-backward": [
+  0,
+  1
+ ],
+ "bulk-shoulder-circles-forward": [
+  0,
+  1
+ ],
  "bulk-side-bend-standing": [
   1,
   4
@@ -681,9 +755,17 @@
   0,
   1
  ],
+ "bulk-t-spine-wall-cat-cow": [
+  0,
+  1
+ ],
  "bulk-thoracic-extension-chair": [
   0,
   4
+ ],
+ "bulk-wrist-flow-mobility": [
+  0,
+  1
  ],
  "burpee-no-jump": [
   0,
@@ -696,6 +778,14 @@
  "cat-cow": [
   0,
   4
+ ],
+ "chair-tricep-dip": [
+  0,
+  1
+ ],
+ "child-pose-breathing": [
+  0,
+  1
  ],
  "chin-tuck-neck": [
   0,
@@ -724,6 +814,10 @@
  "diamond-push-up": [
   0,
   4
+ ],
+ "door-frame-chest-stretch": [
+  0,
+  1
  ],
  "dumbbell-concentration-curl": [
   0,
@@ -773,6 +867,10 @@
   0,
   1
  ],
+ "farmer-carry-dumbbell": [
+  0,
+  1
+ ],
  "flutter-kicks": [
   1,
   2
@@ -792,6 +890,10 @@
  "high-knees": [
   0,
   4
+ ],
+ "hollow-hold": [
+  0,
+  1
  ],
  "inchworm": [
   0,
@@ -853,6 +955,10 @@
   0,
   1
  ],
+ "ninety-ninety-hip-stretch": [
+  0,
+  1
+ ],
  "nordic-hamstring-eccentric": [
   0,
   2
@@ -865,6 +971,10 @@
   1,
   3
  ],
+ "pigeon-pose-stretch": [
+  0,
+  1
+ ],
  "pike-push-up": [
   0,
   2
@@ -873,11 +983,18 @@
   0,
   4
  ],
+ "plank": [
+  0,
+  1
+ ],
  "plank-shoulder-tap": [
   0,
   2
  ],
- "pull-up": null,
+ "pull-up": [
+  0,
+  2
+ ],
  "push-ups": [
   0,
   4
@@ -902,7 +1019,15 @@
   1,
   2
  ],
+ "scap-pull-up": [
+  0,
+  1
+ ],
  "scapular-squeeze": [
+  0,
+  1
+ ],
+ "seated-hamstring-stretch": [
   0,
   1
  ],
@@ -914,7 +1039,10 @@
   2,
   3
  ],
- "side-plank": null,
+ "side-plank": [
+  0,
+  2
+ ],
  "single-leg-glute-bridge": [
   0,
   3
@@ -931,11 +1059,23 @@
   0,
   1
  ],
+ "standing-hip-circles": [
+  0,
+  1
+ ],
+ "standing-quad-stretch": [
+  0,
+  1
+ ],
  "standing-torso-twist": [
   0,
   1
  ],
  "step-up-bench": [
+  0,
+  1
+ ],
+ "suitcase-carry-dumbbell": [
   0,
   1
  ],
@@ -975,9 +1115,17 @@
   2,
   3
  ],
+ "wall-sit": [
+  0,
+  1
+ ],
  "worlds-greatest-stretch": [
   0,
   4
+ ],
+ "wrist-circles-mobility": [
+  0,
+  1
  ],
  "ytw-raise-floor": [
   1,
