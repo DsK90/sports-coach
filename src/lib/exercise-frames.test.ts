@@ -7,7 +7,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BULK_CATALOG_EXERCISES } from "../../prisma/exercise-catalog-bulk";
 import { CATALOG_EXERCISES } from "../../prisma/exercise-catalog";
-import { ExerciseDemonstration } from "../components/ExerciseDemonstration";
+import { ExerciseDemonstration, pingPong } from "../components/ExerciseDemonstration";
 import { clearedFramesForSlug, EXERCISE_IMAGE_MAP } from "./exercise-frames";
 
 const FRAMES_ROOT = path.join(process.cwd(), "public", "exercise-frames");
@@ -45,7 +45,7 @@ describe("exercise image map", () => {
         continue;
       }
       withFrames += 1;
-      assert.ok(row.frames.length === 1 || row.frames.length === 2);
+      assert.ok(row.frames.length >= 1 && row.frames.length <= 7);
       const cleared = clearedFramesForSlug(row.slug);
       assert.ok(cleared);
       assert.equal(cleared.alt, row.name);
@@ -62,7 +62,7 @@ describe("exercise image map", () => {
       });
     }
 
-    assert.equal(withFrames, 269);
+    assert.equal(withFrames, 281);
 
     const onDisk: string[] = [];
     for (const slug of readdirSync(FRAMES_ROOT)) {
@@ -73,7 +73,14 @@ describe("exercise image map", () => {
     assert.deepEqual(onDisk.sort(), [...referenced].sort());
   });
 
-  it("renders a fallback, a still, and a two-frame crossfade without credits", () => {
+  it("plays sequences as a ping-pong loop", () => {
+    assert.deepEqual(pingPong(1), [0]);
+    assert.deepEqual(pingPong(2), [0, 1]);
+    assert.deepEqual(pingPong(3), [0, 1, 2, 1]);
+    assert.deepEqual(pingPong(5), [0, 1, 2, 3, 4, 3, 2, 1]);
+  });
+
+  it("renders a fallback, a still, and a pose-sequence crossfade without credits", () => {
     const fallback = renderToStaticMarkup(
       React.createElement(ExerciseDemonstration, {
         frames: null,
@@ -98,24 +105,26 @@ describe("exercise image map", () => {
     assert.equal(stillMarkup.match(/<img/g)?.length, 1);
     assert.match(stillMarkup, /alt="Plank"/);
     assert.match(stillMarkup, /loading="lazy"/);
-    assert.doesNotMatch(stillMarkup, /exercise-frame-b/);
+    assert.doesNotMatch(stillMarkup, /<button/);
     assert.doesNotMatch(stillMarkup, /KI-generiert|figcaption|Quelle|CC-BY/);
 
-    const pair = clearedFramesForSlug("push-ups");
-    assert.ok(pair);
-    assert.equal(pair.frames.length, 2);
+    const seq = clearedFramesForSlug("push-ups");
+    assert.ok(seq);
+    assert.equal(seq.frames.length, 3);
     const animated = renderToStaticMarkup(
       React.createElement(ExerciseDemonstration, {
-        frames: pair,
+        frames: seq,
         name: "Liegestütze",
       }),
     );
     assert.match(animated, /alt="Liegestütze"/);
-    assert.match(animated, /alt=""/);
+    assert.equal(animated.match(/alt=""/g)?.length, 2);
     assert.match(animated, /loading="lazy"/);
-    assert.match(animated, /exercise-frame-b/);
+    assert.equal(animated.match(/is-active/g)?.length, 1);
+    assert.match(animated, /data-frames="3"/);
+    assert.match(animated, /aria-pressed="false"/);
     assert.match(animated, /aspect-\[4\/3\]/);
-    assert.equal(animated.match(/<img/g)?.length, 2);
+    assert.equal(animated.match(/<img/g)?.length, 3);
     assert.doesNotMatch(animated, /KI-generiert|figcaption|Quelle|CC-BY|Bild 1:/);
   });
 });

@@ -7,8 +7,9 @@ import mapJson from "../../data/exercise-image-map.json";
  *
  * Every frame is our own illustration under public/exercise-frames/<slug>/.
  * A frame is shown only when imagesIncluded is true and the file exists.
- * One frame is a still. Two frames are a start/end pair. An exercise
- * without frames stays on the fallback.
+ * One frame is a still. Two to seven frames are a pose sequence that the
+ * UI plays as a ping-pong crossfade. An exercise without frames stays on
+ * the fallback.
  */
 export type ExerciseFrame = {
   file: string;
@@ -74,8 +75,8 @@ function parseMap(value: unknown): ExerciseImageMapFile {
     if (typeof item.slug !== "string" || typeof item.name !== "string") {
       throw new Error(`exercise image map: bad slug or name at ${index}`);
     }
-    if (!Array.isArray(item.frames) || item.frames.length > 2) {
-      throw new Error(`exercise image map: frames must be 0-2 at ${item.slug}`);
+    if (!Array.isArray(item.frames) || item.frames.length > 7) {
+      throw new Error(`exercise image map: frames must be 0-7 at ${item.slug}`);
     }
     const frames = item.frames.map((frame, frameIndex) =>
       parseFrame(item.slug as string, frame, frameIndex),
@@ -105,7 +106,7 @@ export function clearedFramesForSlug(slug: string): ClearedFrames | null {
   if (!EXERCISE_IMAGE_MAP.imagesIncluded) return null;
   const entry = bySlug.get(slug);
   if (!entry) return null;
-  if (entry.frames.length < 1 || entry.frames.length > 2) return null;
+  if (entry.frames.length < 1 || entry.frames.length > 7) return null;
   if (!entry.frames.every((frame) => localFrameOnDisk(frame.file))) return null;
   return { frames: entry.frames, alt: entry.name };
 }
