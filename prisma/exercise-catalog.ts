@@ -758,23 +758,6 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     isTimeBased: false,
   },
   {
-    name: "Thread the Needle",
-    slug: "thread-the-needle",
-    description:
-      "Vierfüßlerstand, eine Hand unter dem Körper durchfädeln, Schulter drehen — langsam, dann Seitenwechsel.",
-    difficulty: "BEGINNER",
-    exerciseType: "MOBILITY",
-    equipment: ["MAT"],
-    primaryMuscles: ["BACK", "SHOULDERS"],
-    secondaryMuscles: ["CORE_ABS"],
-    cautionPainZones: ["SHOULDER", "NECK"],
-    repMin: 6,
-    repMax: 10,
-    defaultSets: 2,
-    defaultRestSec: 30,
-    isTimeBased: false,
-  },
-  {
     name: "90/90 Hüftstretch",
     slug: "ninety-ninety-hip-stretch",
     description:
@@ -1876,21 +1859,5 @@ export const CATALOG_EXERCISES: CatalogExercise[] = [
     defaultSets: 2,
     defaultRestSec: 30,
     isTimeBased: false,
-  },
-  {
-    name: "Frog Stretch (Hüfte innen)",
-    slug: "frog-stretch-hip",
-    description:
-      "Knien breit, Füße nach außen, Becken zwischen den Armen nach hinten — nur im schmerzfreien Bereich.",
-    difficulty: "BEGINNER",
-    exerciseType: "MOBILITY",
-    equipment: ["MAT"],
-    primaryMuscles: ["HAMSTRINGS", "GLUTES"],
-    secondaryMuscles: ["QUADS", "CALVES"],
-    cautionPainZones: ["KNEE", "HIP", "LOWER_BACK"],
-    defaultSets: 2,
-    defaultRestSec: 30,
-    isTimeBased: true,
-    defaultDurationSec: 45,
   },
 ];

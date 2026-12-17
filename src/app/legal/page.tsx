@@ -99,6 +99,9 @@ export default function LegalPage() {
           Einschränkung, Widerspruch und Datenübertragbarkeit sowie Beschwerde bei einer
           Aufsichtsbehörde.
         </p>
+        <p>
+          Zur Reichweitenmessung nutzen wir die selbst gehostete Analysesoftware Umami auf einem Server in der EU. Umami setzt keine Cookies und speichert keine personenbezogenen Daten; IP-Adressen werden nicht gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse an einer datensparsamen Statistik (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
         <p className="text-neutral-500 text-xs">
           Verantwortliche Stelle siehe Impressum. Für eine vollständige Datenschutzerklärung ist
           der Betreiber verantwortlich — diese Kurzfassung ersetzt sie nicht.

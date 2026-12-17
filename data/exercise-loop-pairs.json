@@ -1,0 +1,1134 @@
+{
+ "air-squat": [
+  1,
+  3
+ ],
+ "ankle-circles-mobility": [
+  0,
+  1
+ ],
+ "arm-circles": [
+  0,
+  1
+ ],
+ "arnold-press-dumbbell": [
+  0,
+  3
+ ],
+ "band-bicep-curl": [
+  0,
+  3
+ ],
+ "band-face-pull": [
+  1,
+  4
+ ],
+ "band-lat-pulldown": [
+  0,
+  4
+ ],
+ "band-pull-apart": [
+  2,
+  4
+ ],
+ "band-row-standing": [
+  1,
+  4
+ ],
+ "band-woodchop-diagonal": [
+  0,
+  2
+ ],
+ "barbell-back-squat": [
+  0,
+  1
+ ],
+ "barbell-bench-press": [
+  2,
+  3
+ ],
+ "barbell-front-squat": [
+  1,
+  4
+ ],
+ "barbell-good-morning-light": [
+  0,
+  3
+ ],
+ "barbell-hip-thrust": [
+  1,
+  3
+ ],
+ "bear-crawl": [
+  1,
+  4
+ ],
+ "bicycle-crunch": [
+  0,
+  1
+ ],
+ "bird-dog": [
+  2,
+  4
+ ],
+ "bodyweight-good-morning": [
+  3,
+  4
+ ],
+ "bulgarian-split-squat": [
+  2,
+  4
+ ],
+ "bulk-adductor-lean-side": [
+  1,
+  4
+ ],
+ "bulk-air-squat-tempo-warmup": [
+  1,
+  3
+ ],
+ "bulk-ankle-circles-bulk": [
+  0,
+  1
+ ],
+ "bulk-arm-circles-large": [
+  0,
+  1
+ ],
+ "bulk-band-chest-press-band": [
+  1,
+  2
+ ],
+ "bulk-band-curl-band-stand": [
+  0,
+  3
+ ],
+ "bulk-band-dead-bug-band": [
+  0,
+  1
+ ],
+ "bulk-band-face-pull-band": [
+  1,
+  4
+ ],
+ "bulk-band-gm-band": [
+  0,
+  2
+ ],
+ "bulk-band-kickback-glute-band": [
+  1,
+  3
+ ],
+ "bulk-band-lateral-band": [
+  1,
+  4
+ ],
+ "bulk-band-monster-walk-band": [
+  3,
+  4
+ ],
+ "bulk-band-oh-tricep-band": [
+  2,
+  4
+ ],
+ "bulk-band-pallof-kneel-band": [
+  0,
+  1
+ ],
+ "bulk-band-row-band-double": [
+  1,
+  4
+ ],
+ "bulk-band-squat-band": [
+  0,
+  3
+ ],
+ "bulk-bb-anderson-squat": [
+  3,
+  4
+ ],
+ "bulk-bb-behind-neck-press-light": [
+  0,
+  4
+ ],
+ "bulk-bb-bent-over-row": [
+  0,
+  4
+ ],
+ "bulk-bb-box-squat": [
+  0,
+  2
+ ],
+ "bulk-bb-calf-seated": [
+  0,
+  1
+ ],
+ "bulk-bb-calf-standing": [
+  0,
+  1
+ ],
+ "bulk-bb-close-grip-bench": [
+  0,
+  3
+ ],
+ "bulk-bb-curl": [
+  0,
+  2
+ ],
+ "bulk-bb-curl-wide": [
+  0,
+  3
+ ],
+ "bulk-bb-deadlift-sumo": [
+  0,
+  4
+ ],
+ "bulk-bb-decline-bench": [
+  0,
+  3
+ ],
+ "bulk-bb-front-squat": [
+  1,
+  4
+ ],
+ "bulk-bb-glute-bridge": [
+  2,
+  3
+ ],
+ "bulk-bb-high-bar-squat": [
+  0,
+  1
+ ],
+ "bulk-bb-hip-thrust": [
+  1,
+  3
+ ],
+ "bulk-bb-incline-bench": [
+  0,
+  2
+ ],
+ "bulk-bb-jm-press": [
+  0,
+  3
+ ],
+ "bulk-bb-landmine-press-single": [
+  2,
+  3
+ ],
+ "bulk-bb-landmine-row": [
+  0,
+  3
+ ],
+ "bulk-bb-low-bar-squat": [
+  2,
+  4
+ ],
+ "bulk-bb-overhead-press-seated": [
+  0,
+  3
+ ],
+ "bulk-bb-overhead-press-standing": [
+  0,
+  4
+ ],
+ "bulk-bb-overhead-squat": [
+  0,
+  1
+ ],
+ "bulk-bb-pause-bench": [
+  2,
+  3
+ ],
+ "bulk-bb-pin-squat": [
+  0,
+  3
+ ],
+ "bulk-bb-rack-pull-partial": [
+  0,
+  4
+ ],
+ "bulk-bb-rdl-classic": [
+  0,
+  4
+ ],
+ "bulk-bb-shrug": [
+  0,
+  1
+ ],
+ "bulk-bb-skull-lying": [
+  0,
+  1
+ ],
+ "bulk-bb-t-bar-row": [
+  0,
+  3
+ ],
+ "bulk-bb-underhand-row": [
+  0,
+  3
+ ],
+ "bulk-bb-upright-row": [
+  0,
+  2
+ ],
+ "bulk-bb-yates-row": [
+  0,
+  3
+ ],
+ "bulk-bb-zercher-squat": [
+  0,
+  1
+ ],
+ "bulk-boxer-shuffle": [
+  2,
+  3
+ ],
+ "bulk-bw-chin-up-close": [
+  1,
+  3
+ ],
+ "bulk-bw-cossack-deep-bw": [
+  1,
+  3
+ ],
+ "bulk-bw-crow-prep-bw": [
+  0,
+  1
+ ],
+ "bulk-bw-handstand-wall-hold": [
+  0,
+  1
+ ],
+ "bulk-bw-hanging-leg-raise": [
+  0,
+  3
+ ],
+ "bulk-bw-inverted-row-low": [
+  0,
+  1
+ ],
+ "bulk-bw-nordic-assisted-bw": [
+  0,
+  2
+ ],
+ "bulk-bw-parallel-bar-dip": [
+  1,
+  3
+ ],
+ "bulk-bw-pull-up-neutral": [
+  0,
+  3
+ ],
+ "bulk-bw-pull-up-typewriter": [
+  0,
+  2
+ ],
+ "bulk-bw-pull-up-wide": [
+  1,
+  4
+ ],
+ "bulk-bw-push-up-archer": [
+  0,
+  1
+ ],
+ "bulk-bw-push-up-wide": [
+  0,
+  4
+ ],
+ "bulk-bw-shrimp-squat-assisted": [
+  0,
+  3
+ ],
+ "bulk-bw-single-calf-bw": [
+  0,
+  1
+ ],
+ "bulk-cab-crossover-high": [
+  0,
+  3
+ ],
+ "bulk-cab-crossover-low": [
+  1,
+  2
+ ],
+ "bulk-cab-curl-high-cable": [
+  0,
+  1
+ ],
+ "bulk-cab-curl-low-cable": [
+  0,
+  2
+ ],
+ "bulk-cab-face-pull-cable": [
+  1,
+  4
+ ],
+ "bulk-cab-glute-kickback-cable": [
+  0,
+  4
+ ],
+ "bulk-cab-goblet-cable-squat": [
+  0,
+  3
+ ],
+ "bulk-cab-hip-abduction-cable": [
+  0,
+  4
+ ],
+ "bulk-cab-lat-pulldown-close": [
+  1,
+  4
+ ],
+ "bulk-cab-lat-pulldown-wide": [
+  0,
+  4
+ ],
+ "bulk-cab-lunge-cable": [
+  0,
+  1
+ ],
+ "bulk-cab-oh-tricep-cable": [
+  2,
+  4
+ ],
+ "bulk-cab-pallof-cable": [
+  2,
+  3
+ ],
+ "bulk-cab-rope-pushdown": [
+  1,
+  4
+ ],
+ "bulk-cab-rotation-stand-cable": [
+  0,
+  1
+ ],
+ "bulk-cab-seated-row-close": [
+  0,
+  1
+ ],
+ "bulk-cab-straight-arm-pulldown": [
+  2,
+  3
+ ],
+ "bulk-cab-woodchop-down": [
+  1,
+  3
+ ],
+ "bulk-cab-woodchop-up": [
+  1,
+  3
+ ],
+ "bulk-calf-pump-slow": [
+  0,
+  1
+ ],
+ "bulk-core-bear-tap": [
+  0,
+  1
+ ],
+ "bulk-core-bird-dog-pause": [
+  2,
+  4
+ ],
+ "bulk-core-dead-bug-slow": [
+  2,
+  4
+ ],
+ "bulk-core-hollow-rock": [
+  0,
+  1
+ ],
+ "bulk-core-pallof-iso-bw": [
+  0,
+  1
+ ],
+ "bulk-core-plank-reach": [
+  0,
+  1
+ ],
+ "bulk-core-russian-twist-bw": [
+  0,
+  1
+ ],
+ "bulk-core-side-plank-clam": [
+  0,
+  1
+ ],
+ "bulk-core-superman-w": [
+  0,
+  2
+ ],
+ "bulk-core-v-ups": [
+  0,
+  3
+ ],
+ "bulk-db-arnold-press-db": [
+  0,
+  3
+ ],
+ "bulk-db-bss-db": [
+  0,
+  2
+ ],
+ "bulk-db-concentration-curl-db": [
+  0,
+  3
+ ],
+ "bulk-db-devil-press-db": [
+  2,
+  4
+ ],
+ "bulk-db-farmer-walk-db": [
+  0,
+  1
+ ],
+ "bulk-db-fly-flat": [
+  0,
+  2
+ ],
+ "bulk-db-fly-incline": [
+  0,
+  3
+ ],
+ "bulk-db-front-raise-alt-db": [
+  2,
+  3
+ ],
+ "bulk-db-goblet-squat-db": [
+  0,
+  4
+ ],
+ "bulk-db-hammer-curl-db": [
+  0,
+  3
+ ],
+ "bulk-db-incline-press": [
+  0,
+  2
+ ],
+ "bulk-db-kickback-tricep-db": [
+  1,
+  3
+ ],
+ "bulk-db-lateral-raise-lean-db": [
+  1,
+  2
+ ],
+ "bulk-db-man-maker-db": [
+  0,
+  3
+ ],
+ "bulk-db-oh-tricep-single-db": [
+  1,
+  2
+ ],
+ "bulk-db-one-arm-row": [
+  0,
+  4
+ ],
+ "bulk-db-preacher-curl-single-db": [
+  0,
+  2
+ ],
+ "bulk-db-pullover": [
+  0,
+  3
+ ],
+ "bulk-db-rdl-db": [
+  1,
+  2
+ ],
+ "bulk-db-rear-delt-fly-db": [
+  0,
+  1
+ ],
+ "bulk-db-renegade-row-db": [
+  1,
+  2
+ ],
+ "bulk-db-shrug-db": [
+  0,
+  1
+ ],
+ "bulk-db-single-db-swing": [
+  2,
+  4
+ ],
+ "bulk-db-single-leg-calf-db": [
+  0,
+  1
+ ],
+ "bulk-db-sldl-db": [
+  2,
+  4
+ ],
+ "bulk-db-suitcase-carry-db": [
+  0,
+  1
+ ],
+ "bulk-db-thruster-db": [
+  0,
+  4
+ ],
+ "bulk-db-walking-lunge-db": [
+  0,
+  4
+ ],
+ "bulk-elbow-circles-mobility": [
+  0,
+  1
+ ],
+ "bulk-forearm-extensor-stretch": [
+  0,
+  1
+ ],
+ "bulk-forearm-flexor-stretch": [
+  0,
+  1
+ ],
+ "bulk-heel-toe-walk": [
+  0,
+  1
+ ],
+ "bulk-hip-circles-standing": [
+  0,
+  1
+ ],
+ "bulk-hip-pendulum-hold": [
+  0,
+  1
+ ],
+ "bulk-jump-rope-easy-bulk": [
+  1,
+  4
+ ],
+ "bulk-kb-around-body-kb": [
+  3,
+  4
+ ],
+ "bulk-kb-bent-row-kb": [
+  0,
+  4
+ ],
+ "bulk-kb-clean-kb": [
+  0,
+  4
+ ],
+ "bulk-kb-figure-eight-kb": [
+  0,
+  3
+ ],
+ "bulk-kb-front-squat-double-kb": [
+  0,
+  4
+ ],
+ "bulk-kb-goblet-march-kb": [
+  0,
+  4
+ ],
+ "bulk-kb-goblet-squat-kb": [
+  1,
+  3
+ ],
+ "bulk-kb-gorilla-row-kb": [
+  0,
+  3
+ ],
+ "bulk-kb-halos-kb": [
+  0,
+  1
+ ],
+ "bulk-kb-military-press-kb": [
+  2,
+  3
+ ],
+ "bulk-kb-push-press-kb": [
+  0,
+  4
+ ],
+ "bulk-kb-snatch-single-kb": [
+  0,
+  1
+ ],
+ "bulk-kb-sumo-deadlift-kb": [
+  0,
+  1
+ ],
+ "bulk-kb-tgu-segment-kb": [
+  0,
+  3
+ ],
+ "bulk-kb-windmill-kb": [
+  1,
+  3
+ ],
+ "bulk-mach-ab-crunch-machine": [
+  0,
+  1
+ ],
+ "bulk-mach-abductor-machine": [
+  0,
+  2
+ ],
+ "bulk-mach-adductor-machine": [
+  1,
+  2
+ ],
+ "bulk-mach-back-extension-bench": [
+  0,
+  1
+ ],
+ "bulk-mach-chest-press-machine": [
+  0,
+  2
+ ],
+ "bulk-mach-hack-squat": [
+  0,
+  1
+ ],
+ "bulk-mach-lat-machine": [
+  0,
+  4
+ ],
+ "bulk-mach-leg-extension": [
+  0,
+  1
+ ],
+ "bulk-mach-leg-press": [
+  0,
+  1
+ ],
+ "bulk-mach-lying-leg-curl": [
+  0,
+  2
+ ],
+ "bulk-mach-pec-deck": [
+  0,
+  1
+ ],
+ "bulk-mach-row-machine": [
+  0,
+  1
+ ],
+ "bulk-mach-shoulder-press-machine": [
+  0,
+  1
+ ],
+ "bulk-march-in-place": [
+  0,
+  1
+ ],
+ "bulk-quadruped-rock": [
+  1,
+  4
+ ],
+ "bulk-scap-wall-y-slide": [
+  0,
+  3
+ ],
+ "bulk-shoulder-circles-backward": [
+  0,
+  1
+ ],
+ "bulk-shoulder-circles-forward": [
+  0,
+  1
+ ],
+ "bulk-side-bend-standing": [
+  1,
+  4
+ ],
+ "bulk-side-shuffle-light": [
+  2,
+  4
+ ],
+ "bulk-step-touch-cardio": [
+  0,
+  4
+ ],
+ "bulk-stick-rotation-warmup": [
+  0,
+  1
+ ],
+ "bulk-t-spine-twist-standing": [
+  0,
+  1
+ ],
+ "bulk-t-spine-wall-cat-cow": [
+  0,
+  1
+ ],
+ "bulk-thoracic-extension-chair": [
+  0,
+  4
+ ],
+ "bulk-wrist-flow-mobility": [
+  0,
+  1
+ ],
+ "burpee-no-jump": [
+  0,
+  2
+ ],
+ "butt-kicks": [
+  0,
+  2
+ ],
+ "cat-cow": [
+  0,
+  4
+ ],
+ "chair-tricep-dip": [
+  0,
+  1
+ ],
+ "child-pose-breathing": [
+  0,
+  1
+ ],
+ "chin-tuck-neck": [
+  0,
+  4
+ ],
+ "chin-up": [
+  1,
+  3
+ ],
+ "cobra-spine-mobility": [
+  0,
+  4
+ ],
+ "cossack-squat-bodyweight": [
+  1,
+  3
+ ],
+ "curtsy-lunge": [
+  0,
+  2
+ ],
+ "dead-bug": [
+  2,
+  4
+ ],
+ "diamond-push-up": [
+  0,
+  4
+ ],
+ "door-frame-chest-stretch": [
+  0,
+  1
+ ],
+ "dumbbell-concentration-curl": [
+  0,
+  3
+ ],
+ "dumbbell-floor-press": [
+  2,
+  4
+ ],
+ "dumbbell-front-raise": [
+  1,
+  2
+ ],
+ "dumbbell-hammer-curl": [
+  0,
+  3
+ ],
+ "dumbbell-lateral-raise": [
+  0,
+  3
+ ],
+ "dumbbell-overhead-tricep": [
+  0,
+  3
+ ],
+ "dumbbell-row": [
+  0,
+  4
+ ],
+ "dumbbell-shoulder-press": [
+  2,
+  4
+ ],
+ "dumbbell-skullcrusher": [
+  0,
+  1
+ ],
+ "dumbbell-thruster": [
+  0,
+  4
+ ],
+ "dumbbell-zottman-curl": [
+  5,
+  6
+ ],
+ "dynamic-leg-swing": [
+  0,
+  1
+ ],
+ "farmer-carry-dumbbell": [
+  0,
+  1
+ ],
+ "flutter-kicks": [
+  1,
+  2
+ ],
+ "glute-bridge": [
+  0,
+  4
+ ],
+ "goblet-squat-dumbbell": [
+  0,
+  4
+ ],
+ "hanging-knee-raise": [
+  0,
+  1
+ ],
+ "high-knees": [
+  0,
+  4
+ ],
+ "hollow-hold": [
+  0,
+  1
+ ],
+ "inchworm": [
+  0,
+  4
+ ],
+ "incline-push-up-bench": [
+  1,
+  2
+ ],
+ "inverted-row-table": [
+  1,
+  2
+ ],
+ "jefferson-curl-bodyweight": [
+  0,
+  1
+ ],
+ "jump-rope": [
+  1,
+  4
+ ],
+ "jump-squat": [
+  0,
+  2
+ ],
+ "jumping-jacks": [
+  1,
+  4
+ ],
+ "kettlebell-goblet-clean": [
+  0,
+  1
+ ],
+ "kettlebell-swing": [
+  0,
+  2
+ ],
+ "landmine-rotation-barbell": [
+  0,
+  3
+ ],
+ "lateral-band-walk": [
+  3,
+  4
+ ],
+ "lateral-lunge-bodyweight": [
+  1,
+  2
+ ],
+ "lunge": [
+  1,
+  2
+ ],
+ "lying-leg-raises": [
+  0,
+  1
+ ],
+ "mountain-climber": [
+  0,
+  1
+ ],
+ "ninety-ninety-hip-stretch": [
+  0,
+  1
+ ],
+ "nordic-hamstring-eccentric": [
+  0,
+  2
+ ],
+ "pallof-press-band": [
+  2,
+  4
+ ],
+ "pause-squat-bodyweight": [
+  1,
+  3
+ ],
+ "pigeon-pose-stretch": [
+  0,
+  1
+ ],
+ "pike-push-up": [
+  0,
+  2
+ ],
+ "pistol-squat-assisted-box": [
+  0,
+  4
+ ],
+ "plank": [
+  0,
+  1
+ ],
+ "plank-shoulder-tap": [
+  0,
+  2
+ ],
+ "pull-up": [
+  0,
+  2
+ ],
+ "push-ups": [
+  0,
+  4
+ ],
+ "renegade-row-dumbbell": [
+  1,
+  2
+ ],
+ "reverse-crunch": [
+  0,
+  1
+ ],
+ "reverse-lunge": [
+  1,
+  2
+ ],
+ "romanian-deadlift-barbell": [
+  0,
+  4
+ ],
+ "romanian-deadlift-dumbbell": [
+  1,
+  2
+ ],
+ "scap-pull-up": [
+  0,
+  1
+ ],
+ "scapular-squeeze": [
+  0,
+  1
+ ],
+ "seated-hamstring-stretch": [
+  0,
+  1
+ ],
+ "shadow-boxing-light": [
+  0,
+  4
+ ],
+ "side-lying-clamshell": [
+  2,
+  3
+ ],
+ "side-plank": [
+  0,
+  2
+ ],
+ "single-leg-glute-bridge": [
+  0,
+  3
+ ],
+ "single-leg-rdl-bodyweight": [
+  1,
+  4
+ ],
+ "skater-hops": [
+  0,
+  2
+ ],
+ "standing-calf-raise": [
+  0,
+  1
+ ],
+ "standing-hip-circles": [
+  0,
+  1
+ ],
+ "standing-quad-stretch": [
+  0,
+  1
+ ],
+ "standing-torso-twist": [
+  0,
+  1
+ ],
+ "step-up-bench": [
+  0,
+  1
+ ],
+ "suitcase-carry-dumbbell": [
+  0,
+  1
+ ],
+ "sumo-air-squat": [
+  0,
+  4
+ ],
+ "superman-hold-static": [
+  0,
+  2
+ ],
+ "tibialis-wall-raise": [
+  1,
+  4
+ ],
+ "tuck-jump": [
+  1,
+  2
+ ],
+ "turkish-getup-half-kettlebell": [
+  0,
+  3
+ ],
+ "walking-lunge": [
+  1,
+  2
+ ],
+ "walkout-to-plank-mobility": [
+  0,
+  4
+ ],
+ "wall-angels": [
+  1,
+  4
+ ],
+ "wall-push-up": [
+  2,
+  3
+ ],
+ "wall-sit": [
+  0,
+  1
+ ],
+ "worlds-greatest-stretch": [
+  0,
+  4
+ ],
+ "wrist-circles-mobility": [
+  0,
+  1
+ ],
+ "ytw-raise-floor": [
+  1,
+  4
+ ]
+}

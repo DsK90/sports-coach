@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Exercise, PlanSegment } from "@prisma/client";
 import { ExerciseDemonstration } from "@/components/ExerciseDemonstration";
@@ -9,6 +9,12 @@ import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
 import { MusicMiniController } from "@/components/music/music-mini-controller";
 import { MusicPlayer } from "@/components/music/music-player";
 import { useWorkoutCues } from "@/lib/audio/workout-cues";
+import {
+  exerciseIndexFromSearch,
+  isExerciseEntry,
+  urlWithExercise,
+  withExerciseMarker,
+} from "@/lib/workout-view-history";
 import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
 import type { ClearedFrames } from "@/lib/exercise-frames";
 import { saveExercisePreferredSetsAction } from "@/actions/exercise-sets-preference";
@@ -143,6 +149,74 @@ export function WorkoutRunner({
   const [setsSaving, setSetsSaving] = useState(false);
   const [setsNotice, setSetsNotice] = useState<string | null>(null);
   const cues = useWorkoutCues();
+  const itemCount = items.length;
+
+  const currentUrl = (index: number | null) =>
+    urlWithExercise(window.location.pathname, window.location.search, window.location.hash, index);
+
+  /** Open the exercise view; adds one history entry unless we are already on one. */
+  const pushExerciseHistory = useCallback((index: number) => {
+    if (typeof window === "undefined") return;
+    if (isExerciseEntry(window.history.state)) {
+      window.history.replaceState(window.history.state, "", currentUrl(index));
+    } else {
+      window.history.pushState(withExerciseMarker(window.history.state, true), "", currentUrl(index));
+    }
+  }, []);
+
+  /** Switch exercise while staying in the detail view: no extra history entry. */
+  const replaceExerciseHistory = useCallback((index: number) => {
+    if (typeof window === "undefined") return;
+    if (isExerciseEntry(window.history.state)) {
+      window.history.replaceState(window.history.state, "", currentUrl(index));
+    }
+  }, []);
+
+  /** Leave the exercise view for the overview, keeping history in sync. */
+  const leaveExerciseHistory = useCallback(() => {
+    if (typeof window === "undefined") return;
+    if (isExerciseEntry(window.history.state)) {
+      // Pops our own entry; the popstate handler switches to the overview.
+      window.history.back();
+    } else if (exerciseIndexFromSearch(window.location.search, itemCount) != null) {
+      window.history.replaceState(withExerciseMarker(window.history.state, false), "", currentUrl(null));
+      setView("overview");
+    } else {
+      setView("overview");
+    }
+  }, [itemCount]);
+
+  // Back swipe / browser Back: exercise view -> overview (never out of the workout).
+  useEffect(() => {
+    const onPop = () => {
+      const idx = exerciseIndexFromSearch(window.location.search, itemCount);
+      if (idx != null && isExerciseEntry(window.history.state)) {
+        setOverviewAutoResume(false);
+        setIx(idx);
+        setView("exercise");
+      } else {
+        setOverviewAutoResume(false);
+        setView("overview");
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [itemCount]);
+
+  // Reload / direct link with ?exercise=N: show that exercise with one entry above the overview.
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (restoredRef.current) return;
+    restoredRef.current = true;
+    const idx = exerciseIndexFromSearch(window.location.search, itemCount);
+    if (idx == null) return;
+    setIx(idx);
+    setView("exercise");
+    if (!isExerciseEntry(window.history.state)) {
+      window.history.replaceState(withExerciseMarker(window.history.state, false), "", currentUrl(null));
+      window.history.pushState(withExerciseMarker(window.history.state, true), "", currentUrl(idx));
+    }
+  }, [itemCount]);
 
   const cur = items[ix];
   const effectiveSets = (exerciseId: string, fallback: number) =>
@@ -180,22 +254,23 @@ export function WorkoutRunner({
     if (ix + 1 < items.length) {
       setIx((i) => i + 1);
       setSetIndex(0);
-      setView("overview");
+      leaveExerciseHistory();
       setOverviewAutoResume(true);
       return;
     }
     await finishWorkoutSession(sessionId, {});
     setDone(true);
-  }, [cur, setIndex, totalSets, ix, items.length, sessionId, restBetweenSetsSec]);
+  }, [cur, setIndex, totalSets, ix, items.length, sessionId, restBetweenSetsSec, leaveExerciseHistory]);
 
   useEffect(() => {
     if (!overviewAutoResume || view !== "overview") return;
     const t = setTimeout(() => {
       setView("exercise");
+      pushExerciseHistory(ix);
       setOverviewAutoResume(false);
     }, 2000);
     return () => clearTimeout(t);
-  }, [overviewAutoResume, view]);
+  }, [overviewAutoResume, view, ix, pushExerciseHistory]);
 
   useEffect(() => {
     if (restLeft <= 0) return;
@@ -378,6 +453,7 @@ export function WorkoutRunner({
                                 setRoundStarted(false);
                                 setElapsedSec(0);
                                 setView("exercise");
+                                pushExerciseHistory(idx);
                               }}
                             >
                               {isDone ? (
@@ -441,7 +517,7 @@ export function WorkoutRunner({
             type="button"
             onClick={() => {
               setOverviewAutoResume(false);
-              setView("overview");
+              leaveExerciseHistory();
             }}
             className="shrink-0 rounded-full px-2 py-1 text-sm text-neutral-300 hover:text-white"
           >
