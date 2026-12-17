@@ -1,5 +1,7 @@
 /**
- * Katalog-Seed: Übungen (ohne ExerciseMedia — keine Übungsbilder in der App).
+ * Katalog-Seed: Übungen. ExerciseMedia wird geleert.
+ * Demonstrationsbilder liegen als Dateien unter public/exercise-frames/ (siehe THIRD_PARTY.md), nicht in der Datenbank.
+ * free-exercise-db-Fotos werden nicht geseedet.
  * Lokal: `npm run db:seed` — Produktion: gebündeltes `seed.run.cjs` via Docker-Entrypoint.
  */
 import { PrismaClient } from "@prisma/client";

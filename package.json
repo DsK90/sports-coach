@@ -10,6 +10,8 @@
     "start": "next start -p 3087 --hostname 0.0.0.0",
     "start:localhost": "next start -p 3087",
     "lint": "eslint",
+    "test": "tsx --test src/lib/exercise-frames.test.ts",
+    "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",

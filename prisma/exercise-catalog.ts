@@ -1,5 +1,5 @@
 /**
- * Kern-Katalog-Übungen (ohne Medien — die Workout-UI zeigt keine Übungsbilder).
+ * Kern-Katalog-Übungen. Bilder nur über data/exercise-image-map.json, und nur wenn die Datei freigegeben ist.
  */
 import type {
   EquipmentTag,

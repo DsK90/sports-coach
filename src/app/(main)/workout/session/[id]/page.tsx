@@ -8,6 +8,7 @@ import {
   pickFirstDisplayableMedia,
   toClientExerciseMedia,
 } from "@/lib/exercise-media";
+import { clearedFramesForSlug } from "@/lib/exercise-frames";
 import {
   clampRestBetweenSetsSec,
   clampSetsPerExercise,
@@ -99,6 +100,7 @@ export default async function WorkoutSessionPage({ params }: Props) {
         sessionExerciseId: se.id,
         exercise: exerciseForClientComponent(ex),
         displayMedia,
+        demonstration: clearedFramesForSlug(ex.slug),
         planSegment: pe?.planSegment ?? inferLegacyPlanSegment(idx, totalItems),
         targetSets,
         targetReps,
