@@ -1,5 +1,6 @@
 /**
- * Zusätzlicher Übungskatalog (ohne Medien). Generiert durch scripts/generate-bulk-catalog.mjs
+ * Zusätzlicher Übungskatalog. Generiert durch scripts/generate-bulk-catalog.mjs
+ * Bilder nur über data/exercise-image-map.json, und nur wenn die Datei freigegeben ist.
  */
 import type { CatalogExercise } from "./exercise-catalog";
 

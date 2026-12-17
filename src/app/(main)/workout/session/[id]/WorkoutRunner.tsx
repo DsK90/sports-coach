@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { Exercise, PlanSegment } from "@prisma/client";
+import { ExerciseDemonstration } from "@/components/ExerciseDemonstration";
 import { ExerciseDetailModal } from "@/components/ExerciseDetailModal";
 import { ExerciseMediaDisplay } from "@/components/ExerciseMediaDisplay";
 import { MusicMiniController } from "@/components/music/music-mini-controller";
 import { MusicPlayer } from "@/components/music/music-player";
 import { useWorkoutCues } from "@/lib/audio/workout-cues";
 import type { ClientExerciseMediaDisplay } from "@/lib/exercise-media";
+import type { ClearedFrames } from "@/lib/exercise-frames";
 import { saveExercisePreferredSetsAction } from "@/actions/exercise-sets-preference";
 import { finishWorkoutSession, logWorkoutSet } from "@/actions/workout";
 import {
@@ -21,6 +23,8 @@ export type RunnerItem = {
   sessionExerciseId: string;
   exercise: Exercise;
   displayMedia: ClientExerciseMediaDisplay | null;
+  /** Local two-frame demonstration, or null when no cleared image exists. */
+  demonstration: ClearedFrames | null;
   /** Aus Tagesplan; null bei älteren Plänen → UI behandelt als Hauptteil. */
   planSegment: PlanSegment | null;
   targetSets: number;
@@ -295,7 +299,7 @@ export function WorkoutRunner({
                         const thumb =
                           item.displayMedia && item.displayMedia.kind !== "VIDEO_LINK"
                             ? item.displayMedia.url
-                            : null;
+                            : (item.demonstration?.urls[0] ?? null);
                         return (
                           <li key={item.sessionExerciseId}>
                             <button
@@ -332,10 +336,11 @@ export function WorkoutRunner({
                                   className="h-16 w-16 shrink-0 rounded-lg object-cover bg-neutral-950 border border-neutral-800/80"
                                 />
                               ) : (
-                                <div
-                                  className="h-16 w-16 shrink-0 rounded-lg bg-neutral-950 border border-neutral-800/80"
-                                  aria-hidden
-                                />
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-neutral-800/80 bg-neutral-950 px-1 text-center">
+                                  <span className="text-[10px] leading-tight text-neutral-500">
+                                    Kein Bild
+                                  </span>
+                                </div>
                               )}
                               <div className="min-w-0 flex-1">
                                 <p className="font-medium">{item.exercise.name}</p>
@@ -408,7 +413,11 @@ export function WorkoutRunner({
         onClose={() => setDetailOpen(false)}
       />
 
-      {cur.displayMedia && <ExerciseMediaDisplay media={cur.displayMedia} />}
+      {cur.displayMedia ? (
+        <ExerciseMediaDisplay media={cur.displayMedia} />
+      ) : (
+        <ExerciseDemonstration frames={cur.demonstration} name={cur.exercise.name} />
+      )}
 
       <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
         <p className="text-xs text-neutral-500">Sätze für diese Übung</p>

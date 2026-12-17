@@ -114,6 +114,8 @@ Eigener Bereich mit **Editor** (Notizen werden pro Nutzer in `WorkspaceScratchpa
 
 Katalog-Bilder/GIFs/Videos: **`docs/MEDIA-ATTRIBUTION.md`**. Kurz: bei unklarer Lizenz **keine Anzeige**; wenn Namensnennung nötig ist, **`attributionText` in der DB pflicht** — die App rendert sonst kein Medium. Credits unter dem Medium im **Workout**, im **Detail-Modal** („Attribution / Credits“ / „Herkunft“, nur Text) und gesammelt unter **Navigation → Credits** (`/credits`).
 
+Demonstrationsfotos aus [free-exercise-db](https://github.com/yuhonas/free-exercise-db) werden nicht ausgeliefert. Die Übungs-JSON steht unter der Unlicense; die Fotos sind nicht für uneingeschränkte kommerzielle Nutzung freigegeben. Jede Katalog-Übung bleibt ohne Bild, mit festem Platzhalter im Workout. Zuordnung und Begründung: **`data/exercise-image-map.json`**, Lizenznotiz: **`THIRD_PARTY.md`**.
+
 ## Deployment auf eigenem Server (Kurz)
 
 - Node 22 LTS, `npm ci`, `npm run db:migrate:deploy` (Produktion: **kein** `db push`), `npm run build`, `npm run start` (Port 3087).  

@@ -1,0 +1,2963 @@
+{
+  "imagesIncluded": false,
+  "source": {
+    "name": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "dataLicense": "Unlicense",
+    "imagesDecision": "Not used. The repository LICENSE file is the Unlicense and dedicates the software the authors could license. It does not clear the exercise photographs for commercial use. The project README says not to assume those images are public domain (issue 13). Maintainer comment on issue 2: they do not know where the images came from or whether they are royalty-free. Upstream wrkout/exercises.json CONTRIBUTING.md states the two frames per exercise were scraped from the internet, that the compiler does not own the copyright, and advises against commercial projects. Some frames have been identified as likely ExRx.net material, whose terms prohibit copying. No exercise is mapped to a source id, because a source id would point at a photograph this app must not show."
+  },
+  "exercises": [
+    {
+      "slug": "push-ups",
+      "name": "Liegestütze",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "air-squat",
+      "name": "Kniebeuge (Air Squat)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "plank",
+      "name": "Plank",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-row",
+      "name": "Kurzhantelrudern",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-shoulder-press",
+      "name": "Kurzhantel Schulterdrücken",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "romanian-deadlift-dumbbell",
+      "name": "Rumänisches Kreuzheben (Kurzhanteln)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "barbell-bench-press",
+      "name": "Langhantel Bankdrücken",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pull-up",
+      "name": "Klimmzug",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "kettlebell-swing",
+      "name": "Kettlebell Swing",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-face-pull",
+      "name": "Widerstandsband Face Pull",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "side-plank",
+      "name": "Seitlicher Unterarmstütz",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "lunge",
+      "name": "Ausfallschritt",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "cat-cow",
+      "name": "Mobility Katze-Kuh",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "jump-rope",
+      "name": "Seilspringen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "lying-leg-raises",
+      "name": "Beinheben liegend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "glute-bridge",
+      "name": "Glute Bridge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bird-dog",
+      "name": "Bird Dog",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dead-bug",
+      "name": "Dead Bug",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "wall-push-up",
+      "name": "Liegestütz an der Wand",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "standing-calf-raise",
+      "name": "Wadenheben stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "scapular-squeeze",
+      "name": "Schulterblätter zusammen (squeeze)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "chair-tricep-dip",
+      "name": "Trizeps-Dips am Stuhl",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "diamond-push-up",
+      "name": "Diamant-Liegestütz",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pike-push-up",
+      "name": "Pike Push-up",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "inverted-row-table",
+      "name": "Rudern mit Tisch (invers)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bicycle-crunch",
+      "name": "Bicycle Crunch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "flutter-kicks",
+      "name": "Flutter Kicks",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "hollow-hold",
+      "name": "Hollow Hold",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bear-crawl",
+      "name": "Bear Crawl",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "inchworm",
+      "name": "Inchworm",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "mountain-climber",
+      "name": "Mountain Climber",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "high-knees",
+      "name": "High Knees",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "butt-kicks",
+      "name": "Butt Kicks",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "jumping-jacks",
+      "name": "Jumping Jacks",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "arm-circles",
+      "name": "Armkreisen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "standing-torso-twist",
+      "name": "Torso-Twist stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "wall-angels",
+      "name": "Wand-Engel (Wall Angels)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "standing-hip-circles",
+      "name": "Hüftkreisen stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "chin-tuck-neck",
+      "name": "Kinnzug / Nacken-Retraktion",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "ankle-circles-mobility",
+      "name": "Sprunggelenk-Kreise",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "wrist-circles-mobility",
+      "name": "Handgelenk-Mobilisation",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dynamic-leg-swing",
+      "name": "Dynamisches Beinpendeln",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "walkout-to-plank-mobility",
+      "name": "Walkout zum Plank",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "thread-the-needle",
+      "name": "Thread the Needle",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "ninety-ninety-hip-stretch",
+      "name": "90/90 Hüftstretch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "seated-hamstring-stretch",
+      "name": "Sitzende Oberschenkel-Dehnung",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "standing-quad-stretch",
+      "name": "Stehender Quadrizeps-Stretch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "door-frame-chest-stretch",
+      "name": "Brustdehnung am Türrahmen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pigeon-pose-stretch",
+      "name": "Taubenpose (mild)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "child-pose-breathing",
+      "name": "Kindhaltung mit Atmung",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "cobra-spine-mobility",
+      "name": "Cobra leicht (Extension)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "shadow-boxing-light",
+      "name": "Shadowboxing leicht",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-pull-apart",
+      "name": "Band Pull-Apart",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-row-standing",
+      "name": "Rudern stehend mit Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-bicep-curl",
+      "name": "Bizeps-Curl mit Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bodyweight-good-morning",
+      "name": "Körpergewicht Good Morning",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "sumo-air-squat",
+      "name": "Sumo-Kniebeuge (Air)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "lateral-lunge-bodyweight",
+      "name": "Seitlicher Ausfallschritt",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "walking-lunge",
+      "name": "Ausfallschritt Gehen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "goblet-squat-dumbbell",
+      "name": "Goblet-Kniebeuge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "farmer-carry-dumbbell",
+      "name": "Farmer Walk",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-hammer-curl",
+      "name": "Hammercurls Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-zottman-curl",
+      "name": "Zottman-Curl",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-overhead-tricep",
+      "name": "Überkopf-Trizeps Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-lateral-raise",
+      "name": "Seitheben Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-front-raise",
+      "name": "Frontheben Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "barbell-good-morning-light",
+      "name": "Good Morning Langhantel (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "superman-hold-static",
+      "name": "Superman Hold",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "plank-shoulder-tap",
+      "name": "Plank Shoulder Taps",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "side-lying-clamshell",
+      "name": "Clamshell (Seitenlage)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "step-up-bench",
+      "name": "Step-ups",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulgarian-split-squat",
+      "name": "Bulgarischer Split Squat",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "single-leg-rdl-bodyweight",
+      "name": "Einbeiniges Kreuzheben (Körpergewicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "burpee-no-jump",
+      "name": "Burpee (ohne Sprung)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "skater-hops",
+      "name": "Skater Hops",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "chin-up",
+      "name": "Klimmzug Untergriff (Chin-up)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-lat-pulldown",
+      "name": "Latzug Simulation (Band oben)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-floor-press",
+      "name": "Kurzhantel Floor Press",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "incline-push-up-bench",
+      "name": "Schräg-Liegestütz (Bank)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "reverse-lunge",
+      "name": "Ausfallschritt zurück",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "curtsy-lunge",
+      "name": "Curtsy Lunge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "wall-sit",
+      "name": "Wandsitz (Isometrie)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "jump-squat",
+      "name": "Sprung-Kniebeuge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pistol-squat-assisted-box",
+      "name": "Pistol Squat (Bank / Box)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "tuck-jump",
+      "name": "Tuck Jump",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "suitcase-carry-dumbbell",
+      "name": "Suitcase Carry (eine Hand)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pallof-press-band",
+      "name": "Pallof Press (Band)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "band-woodchop-diagonal",
+      "name": "Woodchop mit Band (diagonal)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "hanging-knee-raise",
+      "name": "Hängendes Knieheben",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "cossack-squat-bodyweight",
+      "name": "Cossack Squat",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "jefferson-curl-bodyweight",
+      "name": "Jefferson Curl (leicht, ohne Last)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "nordic-hamstring-eccentric",
+      "name": "Nordic Hamstring (exzentrisch, angelehnt)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "tibialis-wall-raise",
+      "name": "Schienbeinheben an der Wand",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "barbell-back-squat",
+      "name": "Kniebeuge Langhantel (Back Squat)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "barbell-front-squat",
+      "name": "Front Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "romanian-deadlift-barbell",
+      "name": "Rumänisches Kreuzheben Langhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "barbell-hip-thrust",
+      "name": "Hip Thrust Langhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "arnold-press-dumbbell",
+      "name": "Arnold Press (Kurzhanteln)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "renegade-row-dumbbell",
+      "name": "Renegade Row",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-thruster",
+      "name": "Kurzhantel Thruster",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "turkish-getup-half-kettlebell",
+      "name": "Turkish Get-Up (erste Hälfte bis Knie)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "kettlebell-goblet-clean",
+      "name": "Kettlebell Goblet Clean (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "scap-pull-up",
+      "name": "Scap Pull-up (Schulterblattzug)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "pause-squat-bodyweight",
+      "name": "Pause-Kniebeuge (Tempo)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "lateral-band-walk",
+      "name": "Side Steps mit Band (Monster Walk leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "single-leg-glute-bridge",
+      "name": "Einbeiniger Glute Bridge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "ytw-raise-floor",
+      "name": "Y-T-W Raise (Boden)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "landmine-rotation-barbell",
+      "name": "Landmine Rotation (Langhantel in Ecke)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-skullcrusher",
+      "name": "Kurzhantel Skullcrusher",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "dumbbell-concentration-curl",
+      "name": "Kurzhantel Konzentrationscurl",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "worlds-greatest-stretch",
+      "name": "World’s Greatest Stretch (Mobility)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "frog-stretch-hip",
+      "name": "Frog Stretch (Hüfte innen)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-march-in-place",
+      "name": "Laufen auf der Stelle",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-shoulder-circles-forward",
+      "name": "Schulterkreisen vorwärts",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-shoulder-circles-backward",
+      "name": "Schulterkreisen rückwärts",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-arm-circles-large",
+      "name": "Armkreisen groß",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-elbow-circles-mobility",
+      "name": "Ellenbogen-Kreisen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-wrist-flow-mobility",
+      "name": "Handgelenk-Flow",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-hip-circles-standing",
+      "name": "Hüftkreisen stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-hip-pendulum-hold",
+      "name": "Einbein-Hüftpendel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-t-spine-wall-cat-cow",
+      "name": "T-Spine an der Wand",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-t-spine-twist-standing",
+      "name": "Thoracic Rotation stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-calf-pump-slow",
+      "name": "Waden-Pumpen (langsam)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-heel-toe-walk",
+      "name": "Fersen-Zehen-Gang",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-side-bend-standing",
+      "name": "Side Bend stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-quadruped-rock",
+      "name": "Quadruped Rocking",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-thoracic-extension-chair",
+      "name": "Brustwirbelsäule über Stuhl",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-adductor-lean-side",
+      "name": "Adduktoren Side Lean",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-scap-wall-y-slide",
+      "name": "Schulterblatt Wand-Y",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-forearm-extensor-stretch",
+      "name": "Unterarm Strecker-Dehnung",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-forearm-flexor-stretch",
+      "name": "Unterarm Beuger-Dehnung",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-ankle-circles-bulk",
+      "name": "Knöchelkreisen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-air-squat-tempo-warmup",
+      "name": "Kniebeugen ohne Gewicht (Tempo)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-stick-rotation-warmup",
+      "name": "Rumpf-Rotation mit Stock",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-side-shuffle-light",
+      "name": "Side Step Shuffle (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-boxer-shuffle",
+      "name": "Boxer Shuffle",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-jump-rope-easy-bulk",
+      "name": "Seilspringen (langsam)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-step-touch-cardio",
+      "name": "Step-Touch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-incline-bench",
+      "name": "Schrägbankdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-decline-bench",
+      "name": "Negativbankdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-close-grip-bench",
+      "name": "Enges Bankdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pause-bench",
+      "name": "Pause-Bankdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-jm-press",
+      "name": "JM Press (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-skull-lying",
+      "name": "Skullcrusher liegend (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-overhead-press-standing",
+      "name": "Stehendes Schulterdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-overhead-press-seated",
+      "name": "Sitzendes Schulterdrücken (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-behind-neck-press-light",
+      "name": "Schulterdrücken Hinterkopf (leicht) (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-curl",
+      "name": "Bizepscurl (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-curl-wide",
+      "name": "Bizepscurl breit (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-curl-narrow",
+      "name": "Bizepscurl eng (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-bent-over-row",
+      "name": "Vorgebeugtes Rudern (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-underhand-row",
+      "name": "Rudern Untergriff (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-yates-row",
+      "name": "Yates-Rudern (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-t-bar-row",
+      "name": "T-Bar Rudern (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-deadlift-sumo",
+      "name": "Kreuzheben Sumo (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-rdl-classic",
+      "name": "Rumänisches Kreuzheben (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-rack-pull-partial",
+      "name": "Rack Pull (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-front-squat",
+      "name": "Front Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-high-bar-squat",
+      "name": "High-Bar Back Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-low-bar-squat",
+      "name": "Low-Bar Back Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-box-squat",
+      "name": "Box Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pin-squat",
+      "name": "Pin Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-anderson-squat",
+      "name": "Anderson Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-overhead-squat",
+      "name": "Overhead Squat (leicht) (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-zercher-squat",
+      "name": "Zercher Squat (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-hip-thrust",
+      "name": "Hip Thrust (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-glute-bridge",
+      "name": "Glute Bridge geladen (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-landmine-press-single",
+      "name": "Landmine Drücken einarmig (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-landmine-row",
+      "name": "Landmine Rudern (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-calf-standing",
+      "name": "Wadenheben stehend (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-calf-seated",
+      "name": "Wadenheben sitzend (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-shrug",
+      "name": "Shrugs (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-upright-row",
+      "name": "Upright Row (Langhantel)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-incline-press",
+      "name": "Kurzhantel Schrägbankdrücken",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-fly-flat",
+      "name": "Kurzhantel Fliegende",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-fly-incline",
+      "name": "Kurzhantel Schrägfliegen",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-pullover",
+      "name": "Kurzhantel Pullover",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-one-arm-row",
+      "name": "Kurzhantel Einarmiges Rudern",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-goblet-squat-db",
+      "name": "Kurzhantel Kniebeuge Goblet",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-walking-lunge-db",
+      "name": "Kurzhantel Ausfallschritt gehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-bss-db",
+      "name": "Kurzhantel Bulgarian Split Squat",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-rdl-db",
+      "name": "Kurzhantel Rumänisches Kreuzheben",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-sldl-db",
+      "name": "Kurzhantel Stiff Leg Deadlift",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-arnold-press-db",
+      "name": "Kurzhantel Schulterdrücken Arnold",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-neutral-press-db",
+      "name": "Kurzhantel Schulterdrücken neutral",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-lateral-raise-lean-db",
+      "name": "Kurzhantel Seitheben leicht angestellt",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-front-raise-alt-db",
+      "name": "Kurzhantel Frontheben abwechselnd",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-rear-delt-fly-db",
+      "name": "Kurzhantel Rear Delt Fly gebückt",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-shrug-db",
+      "name": "Kurzhantel Shrugs Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-hammer-curl-db",
+      "name": "Kurzhantel Hammercurls",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-concentration-curl-db",
+      "name": "Kurzhantel Konzentrationscurls",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-preacher-curl-single-db",
+      "name": "Kurzhantel Preacher Curl einarmig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-kickback-tricep-db",
+      "name": "Kurzhantel Trizeps Kickback",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-oh-tricep-single-db",
+      "name": "Kurzhantel Trizeps Überkopf einarmig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-single-leg-calf-db",
+      "name": "Kurzhantel Wadenheben einbeinig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-farmer-walk-db",
+      "name": "Kurzhantel Farmer Walk",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-suitcase-carry-db",
+      "name": "Kurzhantel Suitcase Carry",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-renegade-row-db",
+      "name": "Kurzhantel Renegade Row (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-man-maker-db",
+      "name": "Kurzhantel Man Maker (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-devil-press-db",
+      "name": "Kurzhantel Devil Press Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-thruster-db",
+      "name": "Kurzhantel Thruster Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-single-db-swing",
+      "name": "Kurzhantel Swing ein Kurzhantel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-crossover-high",
+      "name": "Kabel Crossover hoch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-crossover-low",
+      "name": "Kabel Crossover tief",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-seated-row-close",
+      "name": "Kabel Rudern sitzend eng",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-lat-pulldown-wide",
+      "name": "Kabel Latzug breit",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-lat-pulldown-close",
+      "name": "Kabel Latzug eng",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-straight-arm-pulldown",
+      "name": "Kabel Straight-Arm Pulldown",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-face-pull-cable",
+      "name": "Kabel Face Pull Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-rope-pushdown",
+      "name": "Kabel Seil Trizeps drücken",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-oh-tricep-cable",
+      "name": "Kabel Overhead Trizeps Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-curl-low-cable",
+      "name": "Kabel Bizepscurl Kabel niedrig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-curl-high-cable",
+      "name": "Kabel Bizepscurl Kabel hoch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-woodchop-down",
+      "name": "Kabel Woodchop hoch-niedrig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-woodchop-up",
+      "name": "Kabel Woodchop niedrig-hoch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-pallof-cable",
+      "name": "Kabel Pallof Press Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-hip-abduction-cable",
+      "name": "Kabel Hip Abduction Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-glute-kickback-cable",
+      "name": "Kabel Kickback Gesäß Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-goblet-cable-squat",
+      "name": "Kabel Kniebeuge mit Kabel (Zack)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-lunge-cable",
+      "name": "Kabel Ausfallschritt Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-cab-rotation-stand-cable",
+      "name": "Kabel Rotation Stehen Kabel",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-goblet-squat-kb",
+      "name": "Kettlebell Goblet Squat",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-tgu-segment-kb",
+      "name": "Kettlebell Turkish Get-Up (Teil)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-clean-kb",
+      "name": "Kettlebell Clean",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-snatch-single-kb",
+      "name": "Kettlebell Snatch einarmig",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-push-press-kb",
+      "name": "Kettlebell Push Press",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-front-squat-double-kb",
+      "name": "Kettlebell Front Squat zwei KB",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-military-press-kb",
+      "name": "Kettlebell Military Press ein KB",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-windmill-kb",
+      "name": "Kettlebell Windmill",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-figure-eight-kb",
+      "name": "Kettlebell Figure-8",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-sumo-deadlift-kb",
+      "name": "Kettlebell Deadlift Sumo KB",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-bent-row-kb",
+      "name": "Kettlebell Bent Row KB",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-gorilla-row-kb",
+      "name": "Kettlebell Gorilla Row",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-goblet-march-kb",
+      "name": "Kettlebell Goblet March",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-halos-kb",
+      "name": "Kettlebell Halos",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-kb-around-body-kb",
+      "name": "Kettlebell Around the Body",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-squat-band",
+      "name": "Band Mooring Squat",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-chest-press-band",
+      "name": "Band Chest Press stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-row-band-double",
+      "name": "Band Rudern mit Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-face-pull-band",
+      "name": "Band Face Pull Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-monster-walk-band",
+      "name": "Band Monster Walk",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-kickback-glute-band",
+      "name": "Band Klappmesser Kick",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-oh-tricep-band",
+      "name": "Band Trizeps Extension über Kopf",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-curl-band-stand",
+      "name": "Band Bizepscurl Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-lateral-band",
+      "name": "Band Seitheben Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-gm-band",
+      "name": "Band Good Morning Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-dead-bug-band",
+      "name": "Band Dead Bug mit Band",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-band-pallof-kneel-band",
+      "name": "Band Pallof Band kniend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-push-up-wide",
+      "name": "Eigengewicht Liegestütze breit",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-push-up-archer",
+      "name": "Eigengewicht Liegestütze Archer (leicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-pseudo-planche-lean",
+      "name": "Eigengewicht Pseudo Planche Lean",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-parallel-bar-dip",
+      "name": "Eigengewicht Dips Barren",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-chin-up-close",
+      "name": "Eigengewicht Chin-up eng",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-pull-up-wide",
+      "name": "Eigengewicht Klimmzug breit",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-pull-up-neutral",
+      "name": "Eigengewicht Klimmzug Hammer",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-pull-up-typewriter",
+      "name": "Eigengewicht Typewriter Pull-up",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-inverted-row-low",
+      "name": "Eigengewicht Australische Klimmzüge tief",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-shrimp-squat-assisted",
+      "name": "Eigengewicht Shrimp Squat assistiert",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-cossack-deep-bw",
+      "name": "Eigengewicht Dragon Squat (Cossack tief)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-nordic-assisted-bw",
+      "name": "Eigengewicht Nordic Curl assistiert",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-single-calf-bw",
+      "name": "Eigengewicht Single Leg Calf Raise",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-handstand-wall-hold",
+      "name": "Eigengewicht Handstand Hold Wand",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-crow-prep-bw",
+      "name": "Eigengewicht Crow Pose Prep",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bw-hanging-leg-raise",
+      "name": "Eigengewicht Hängende Beinheben",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-leg-press",
+      "name": "Gerät Beinpresse",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-leg-extension",
+      "name": "Gerät Beinstrecker",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-lying-leg-curl",
+      "name": "Gerät Beinbeuger liegend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-lat-machine",
+      "name": "Gerät Latzug Maschine",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-chest-press-machine",
+      "name": "Gerät Brustpresse sitzend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-shoulder-press-machine",
+      "name": "Gerät Schulterpresse Maschine",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-row-machine",
+      "name": "Gerät Rudern Maschine",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-hack-squat",
+      "name": "Gerät Hackenschmidt Kniebeuge",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-calf-machine-stand",
+      "name": "Gerät Wadenmaschine stehend",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-adductor-machine",
+      "name": "Gerät Adduktoren Maschine",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-abductor-machine",
+      "name": "Gerät Abduktoren Maschine",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-pec-deck",
+      "name": "Gerät Butterfly (Pec Deck)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-back-extension-bench",
+      "name": "Gerät Hyperextension Rücken",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-mach-ab-crunch-machine",
+      "name": "Gerät Bauchmaschine Crunch",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-dead-bug-slow",
+      "name": "Dead Bug langsam",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-bird-dog-pause",
+      "name": "Bird Dog Pause",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-side-plank-clam",
+      "name": "Side Plank Clamshell Combo",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-bear-tap",
+      "name": "Bear Plank Shoulder Tap",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-hollow-rock",
+      "name": "Hollow Rock",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-v-ups",
+      "name": "V-Ups",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-russian-twist-bw",
+      "name": "Russian Twist ohne Gewicht",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-pallof-iso-bw",
+      "name": "Pallof-Iso stehend (Körpergewicht)",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-plank-reach",
+      "name": "Plank Reach",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-core-superman-w",
+      "name": "Superman W",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-1",
+      "name": "Kurzhantel Kombiübung Serie 1",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-2",
+      "name": "Kurzhantel Kombiübung Serie 2",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-3",
+      "name": "Kurzhantel Kombiübung Serie 3",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-4",
+      "name": "Kurzhantel Kombiübung Serie 4",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-5",
+      "name": "Kurzhantel Kombiübung Serie 5",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-6",
+      "name": "Kurzhantel Kombiübung Serie 6",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-7",
+      "name": "Kurzhantel Kombiübung Serie 7",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-8",
+      "name": "Kurzhantel Kombiübung Serie 8",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-9",
+      "name": "Kurzhantel Kombiübung Serie 9",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-10",
+      "name": "Kurzhantel Kombiübung Serie 10",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-11",
+      "name": "Kurzhantel Kombiübung Serie 11",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-12",
+      "name": "Kurzhantel Kombiübung Serie 12",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-13",
+      "name": "Kurzhantel Kombiübung Serie 13",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-14",
+      "name": "Kurzhantel Kombiübung Serie 14",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-15",
+      "name": "Kurzhantel Kombiübung Serie 15",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-16",
+      "name": "Kurzhantel Kombiübung Serie 16",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-17",
+      "name": "Kurzhantel Kombiübung Serie 17",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-18",
+      "name": "Kurzhantel Kombiübung Serie 18",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-19",
+      "name": "Kurzhantel Kombiübung Serie 19",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-20",
+      "name": "Kurzhantel Kombiübung Serie 20",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-21",
+      "name": "Kurzhantel Kombiübung Serie 21",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-22",
+      "name": "Kurzhantel Kombiübung Serie 22",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-23",
+      "name": "Kurzhantel Kombiübung Serie 23",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-24",
+      "name": "Kurzhantel Kombiübung Serie 24",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-25",
+      "name": "Kurzhantel Kombiübung Serie 25",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-26",
+      "name": "Kurzhantel Kombiübung Serie 26",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-27",
+      "name": "Kurzhantel Kombiübung Serie 27",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-28",
+      "name": "Kurzhantel Kombiübung Serie 28",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-29",
+      "name": "Kurzhantel Kombiübung Serie 29",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-30",
+      "name": "Kurzhantel Kombiübung Serie 30",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-31",
+      "name": "Kurzhantel Kombiübung Serie 31",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-32",
+      "name": "Kurzhantel Kombiübung Serie 32",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-33",
+      "name": "Kurzhantel Kombiübung Serie 33",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-34",
+      "name": "Kurzhantel Kombiübung Serie 34",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-35",
+      "name": "Kurzhantel Kombiübung Serie 35",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-36",
+      "name": "Kurzhantel Kombiübung Serie 36",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-37",
+      "name": "Kurzhantel Kombiübung Serie 37",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-38",
+      "name": "Kurzhantel Kombiübung Serie 38",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-39",
+      "name": "Kurzhantel Kombiübung Serie 39",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-40",
+      "name": "Kurzhantel Kombiübung Serie 40",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-41",
+      "name": "Kurzhantel Kombiübung Serie 41",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-db-combo-series-42",
+      "name": "Kurzhantel Kombiübung Serie 42",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-1",
+      "name": "Langhantel Zusatzmuster 1",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-2",
+      "name": "Langhantel Zusatzmuster 2",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-3",
+      "name": "Langhantel Zusatzmuster 3",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-4",
+      "name": "Langhantel Zusatzmuster 4",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-5",
+      "name": "Langhantel Zusatzmuster 5",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-6",
+      "name": "Langhantel Zusatzmuster 6",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-7",
+      "name": "Langhantel Zusatzmuster 7",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-8",
+      "name": "Langhantel Zusatzmuster 8",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-9",
+      "name": "Langhantel Zusatzmuster 9",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-10",
+      "name": "Langhantel Zusatzmuster 10",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-11",
+      "name": "Langhantel Zusatzmuster 11",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-12",
+      "name": "Langhantel Zusatzmuster 12",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-13",
+      "name": "Langhantel Zusatzmuster 13",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-14",
+      "name": "Langhantel Zusatzmuster 14",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-15",
+      "name": "Langhantel Zusatzmuster 15",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-16",
+      "name": "Langhantel Zusatzmuster 16",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-17",
+      "name": "Langhantel Zusatzmuster 17",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-18",
+      "name": "Langhantel Zusatzmuster 18",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-19",
+      "name": "Langhantel Zusatzmuster 19",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-20",
+      "name": "Langhantel Zusatzmuster 20",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-21",
+      "name": "Langhantel Zusatzmuster 21",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-22",
+      "name": "Langhantel Zusatzmuster 22",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-23",
+      "name": "Langhantel Zusatzmuster 23",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-24",
+      "name": "Langhantel Zusatzmuster 24",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-25",
+      "name": "Langhantel Zusatzmuster 25",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-26",
+      "name": "Langhantel Zusatzmuster 26",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-27",
+      "name": "Langhantel Zusatzmuster 27",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-28",
+      "name": "Langhantel Zusatzmuster 28",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-29",
+      "name": "Langhantel Zusatzmuster 29",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-30",
+      "name": "Langhantel Zusatzmuster 30",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-31",
+      "name": "Langhantel Zusatzmuster 31",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-32",
+      "name": "Langhantel Zusatzmuster 32",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-33",
+      "name": "Langhantel Zusatzmuster 33",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-34",
+      "name": "Langhantel Zusatzmuster 34",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-35",
+      "name": "Langhantel Zusatzmuster 35",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-36",
+      "name": "Langhantel Zusatzmuster 36",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-37",
+      "name": "Langhantel Zusatzmuster 37",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    },
+    {
+      "slug": "bulk-bb-pattern-extra-38",
+      "name": "Langhantel Zusatzmuster 38",
+      "sourceId": null,
+      "confidence": "unmapped",
+      "frame0": null,
+      "frame1": null
+    }
+  ]
+}
