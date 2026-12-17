@@ -15,7 +15,7 @@ function buildSecurityHeaders(): { key: string; value: string }[] {
       key: "Content-Security-Policy",
       value: [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://umami.showbk.com",
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: https: blob:",
         // Lokaler Musik-Player nutzt object URLs (blob:) für <audio>

@@ -44,6 +44,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <body className="min-h-full flex flex-col bg-neutral-950 text-neutral-100">
+        <script defer src="https://umami.showbk.com/script.js" data-website-id="97327622-6619-40b7-acba-43e47e79ffcf" />
         <Providers session={session}>{children}</Providers>
       </body>
     </html>
