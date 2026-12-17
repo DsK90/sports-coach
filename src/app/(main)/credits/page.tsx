@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
+import { ProfileBackLink } from "@/components/profile-back-link";
+
+export const metadata: Metadata = {
+  title: "Credits",
+};
 import {
   exerciseMediaForCreditsRollup,
   exerciseMediaMayDisplay,
@@ -77,14 +83,14 @@ export default async function CreditsPage() {
 
   return (
     <div className="space-y-6">
+      <ProfileBackLink />
       <div>
-        <h1 className="text-xl font-semibold text-white mb-2">Bildnachweise & Credits</h1>
-        <p className="text-sm text-neutral-400 leading-relaxed">
-          Diese Seite erreichst du jederzeit über die Kopfzeile{" "}
-          <span className="text-neutral-300">Credits</span> (Route{" "}
-          <code className="text-[13px] text-emerald-500/90">/credits</code>). Gesammelte
-          Übersicht der Katalog-Medien mit Namensnennung — dieselben Angaben stehen unter dem
-          jeweiligen Medium im Workout und im Übungs-Detail.
+        <h1 className="mb-2 text-3xl font-semibold tracking-tight text-white">
+          Bildnachweise & Credits
+        </h1>
+        <p className="text-sm leading-relaxed text-neutral-400">
+          Erreichbar über Profil → Credits. Dieselbe Namensnennung steht unter dem Medium im
+          Workout und im Übungs-Detail.
         </p>
       </div>
 

@@ -45,6 +45,57 @@ function segmentFor(item: RunnerItem): PlanSegment {
   return item.planSegment ?? "MAIN";
 }
 
+function GymStepper({
+  label,
+  value,
+  onChange,
+  step,
+  inputMode,
+}: {
+  label: string;
+  value: string;
+  onChange: (next: string) => void;
+  step: number;
+  inputMode: "numeric" | "decimal";
+}) {
+  function bump(direction: number) {
+    const current = parseFloat(value.replace(",", ".")) || 0;
+    const next = Math.max(0, Math.round((current + direction * step) * 10) / 10);
+    onChange(Number.isInteger(step) ? String(Math.round(next)) : String(next));
+  }
+
+  return (
+    <div className="space-y-2">
+      <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">{label}</span>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => bump(-1)}
+          className="h-14 w-14 shrink-0 rounded-2xl border border-neutral-700 text-2xl text-neutral-100"
+          aria-label={`${label} verringern`}
+        >
+          −
+        </button>
+        <input
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          inputMode={inputMode}
+          aria-label={label}
+          className="h-14 min-w-0 flex-1 rounded-2xl border border-neutral-700 bg-neutral-950 text-center text-2xl font-semibold text-neutral-100"
+        />
+        <button
+          type="button"
+          onClick={() => bump(1)}
+          className="h-14 w-14 shrink-0 rounded-2xl border border-neutral-700 text-2xl text-neutral-100"
+          aria-label={`${label} erhöhen`}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function DoneCheckIcon() {
   return (
     <svg
@@ -247,8 +298,11 @@ export function WorkoutRunner({
     return (
       <div className="text-center space-y-6 py-12">
         <h1 className="text-2xl font-semibold">Training abgeschlossen</h1>
-        <Link href="/dashboard" className="text-emerald-400 underline">
-          Zum Dashboard
+        <Link
+          href="/dashboard"
+          className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-emerald-500 px-6 font-semibold text-neutral-950"
+        >
+          Zu Heute
         </Link>
       </div>
     );
@@ -259,7 +313,12 @@ export function WorkoutRunner({
   if (view === "overview") {
     return (
       <div className="space-y-4">
-        <h1 className="text-xl font-semibold">Übersicht Übungen</h1>
+        <header className="space-y-2">
+          <p className="text-xs uppercase tracking-wider text-neutral-500">
+            {ix + 1} / {items.length}
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight">Übersicht</h1>
+        </header>
         <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
         {musicOpen ? (
           <MusicPlayer onCollapse={() => setMusicOpen(false)} />
@@ -367,44 +426,60 @@ export function WorkoutRunner({
     );
   }
 
+  const progressPct = Math.min(
+    100,
+    Math.round(
+      ((ix + (totalSets > 0 ? setIndex / totalSets : 0)) / items.length) * 100,
+    ),
+  );
+
   return (
-    <div className="space-y-6">
-      <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
-      {musicOpen ? (
-        <MusicPlayer onCollapse={() => setMusicOpen(false)} />
-      ) : null}
-      <button
-        type="button"
-        onClick={() => {
-          setOverviewAutoResume(false);
-          setView("overview");
-        }}
-        className="text-xs text-emerald-400 hover:text-emerald-300"
-      >
-        Zur Übersicht
-      </button>
-      <p className="text-xs text-neutral-500">
-        {ix + 1} / {items.length} Übungen
-      </p>
-      <button
-        type="button"
-        onClick={() => setDetailOpen(true)}
-        className="text-left w-full group"
-      >
-        <h1 className="text-2xl font-bold leading-tight group-hover:text-emerald-300 transition-colors">
-          {cur.exercise.name}
-        </h1>
-        <span className="text-xs text-neutral-500 block mt-1">Tippen für Details und Anleitung</span>
-      </button>
-      <p className="text-sm text-neutral-400">{muscleList}</p>
-      <p className="text-sm leading-relaxed text-neutral-300 line-clamp-3">{cur.exercise.description}</p>
-      <button
-        type="button"
-        onClick={() => setDetailOpen(true)}
-        className="text-sm text-emerald-400 hover:text-emerald-300"
-      >
-        Vollständige Beschreibung und Hinweise
-      </button>
+    <div className="space-y-5">
+      <div className="sticky top-0 z-20 -mx-4 border-b border-neutral-800/80 bg-neutral-950/95 px-4 py-3 backdrop-blur">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setOverviewAutoResume(false);
+              setView("overview");
+            }}
+            className="shrink-0 rounded-full px-2 py-1 text-sm text-neutral-300 hover:text-white"
+          >
+            Übersicht
+          </button>
+          <div className="min-w-0 flex-1">
+            <div className="flex justify-between text-xs text-neutral-400">
+              <span>
+                Übung {ix + 1}/{items.length}
+              </span>
+              <span>
+                Satz {Math.min(setIndex + 1, totalSets)}/{totalSets}
+              </span>
+            </div>
+            <div
+              className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-800"
+              role="progressbar"
+              aria-valuenow={progressPct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Trainingsfortschritt"
+            >
+              <div className="h-full bg-emerald-500" style={{ width: `${progressPct}%` }} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h1 className="text-2xl font-semibold leading-tight tracking-tight">{cur.exercise.name}</h1>
+        <p className="mt-1 font-mono text-sm text-neutral-400">{fmt(elapsedSec)}</p>
+      </div>
+
+      {cur.displayMedia ? (
+        <ExerciseMediaDisplay media={cur.displayMedia} />
+      ) : (
+        <ExerciseDemonstration frames={cur.demonstration} name={cur.exercise.name} />
+      )}
 
       <ExerciseDetailModal
         exercise={cur.exercise}
@@ -413,95 +488,42 @@ export function WorkoutRunner({
         onClose={() => setDetailOpen(false)}
       />
 
-      {cur.displayMedia ? (
-        <ExerciseMediaDisplay media={cur.displayMedia} />
-      ) : (
-        <ExerciseDemonstration frames={cur.demonstration} name={cur.exercise.name} />
-      )}
-
-      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
-        <p className="text-xs text-neutral-500">Sätze für diese Übung</p>
-        <div className="flex flex-wrap items-end gap-2">
-          <label className="text-xs text-neutral-500 flex flex-col gap-1 min-w-[5rem]">
-            <span>Anzahl</span>
-            <input
-              type="number"
-              min={SETS_PER_EXERCISE_MIN}
-              max={SETS_PER_EXERCISE_MAX}
-              value={setsDraft}
-              onChange={(e) => setSetsDraft(e.target.value)}
-              className="rounded-lg bg-neutral-950 border border-neutral-700 px-3 py-2 text-neutral-100 w-20"
-            />
-          </label>
-          <button
-            type="button"
-            disabled={setsSaving || restLeft > 0}
-            onClick={() => void savePreferredSetsForCurrentExercise()}
-            className="rounded-xl bg-neutral-700 hover:bg-neutral-600 disabled:opacity-50 px-3 py-2 text-sm"
-          >
-            {setsSaving ? "Speichern…" : "Speichern"}
-          </button>
-        </div>
-        {setsNotice ? (
-          <p
-            className={`text-xs ${
-              setsNotice.startsWith("Gespeichert")
-                ? "text-emerald-500/90"
-                : "text-amber-400"
-            }`}
-          >
-            {setsNotice}
-          </p>
-        ) : (
-          <p className="text-xs text-neutral-600">
-            Wird für diese Übung dauerhaft gespeichert und in neuen Tagesplänen genutzt.
-          </p>
-        )}
-      </div>
-
-      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4 space-y-2">
-        <p className="text-sm text-neutral-400">
-          Satz {setIndex + 1} von {totalSets}
-        </p>
-        <p className="text-sm text-neutral-400">
-          Timer: <span className="font-mono text-neutral-200">{fmt(elapsedSec)}</span>
-        </p>
+      <div className="space-y-4 rounded-3xl border border-neutral-800 bg-neutral-900/60 p-4">
         {restLeft > 0 ? (
-          <p className="text-2xl font-mono">Pause {restLeft}s</p>
+          <p className="text-center font-mono text-5xl font-semibold tracking-tight">
+            {restLeft}
+            <span className="mt-1 block text-sm font-sans font-medium text-neutral-400">Pause</span>
+          </p>
         ) : !cur.isTimeBased ? (
-          <div className="grid grid-cols-2 gap-3">
-            <label className="text-xs text-neutral-500">
-              Wdh.
-              <input
-                value={reps}
-                onChange={(e) => setReps(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-neutral-950 border border-neutral-700 px-2 py-2"
-                inputMode="numeric"
-              />
-            </label>
-            <label className="text-xs text-neutral-500">
-              kg (optional)
-              <input
-                value={weight}
-                onChange={(e) => setWeight(e.target.value)}
-                className="mt-1 w-full rounded-lg bg-neutral-950 border border-neutral-700 px-2 py-2"
-                inputMode="decimal"
-              />
-            </label>
+          <div className="space-y-4">
+            <GymStepper
+              label="Wiederholungen"
+              value={reps}
+              onChange={setReps}
+              step={1}
+              inputMode="numeric"
+            />
+            <GymStepper
+              label="Gewicht in kg"
+              value={weight}
+              onChange={setWeight}
+              step={2.5}
+              inputMode="decimal"
+            />
           </div>
         ) : (
-          <p className="text-xs text-neutral-500">
-            Zeitbasierte Übung: Beim Bestätigen wird die gemessene Zeit gespeichert.
+          <p className="text-sm text-neutral-400">
+            Zeitbasierte Übung. Beim Bestätigen wird die gemessene Zeit gespeichert.
           </p>
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="sticky bottom-0 z-20 -mx-4 flex flex-col gap-3 border-t border-neutral-800/80 bg-neutral-950/95 px-4 py-3 backdrop-blur">
         {restLeft > 0 ? (
           <button
             type="button"
             onClick={endRestNow}
-            className="rounded-xl border border-neutral-600 py-3"
+            className="min-h-14 rounded-2xl border border-neutral-600 text-base font-medium"
           >
             Pause beenden
           </button>
@@ -509,34 +531,88 @@ export function WorkoutRunner({
           <button
             type="button"
             onClick={startSet}
-            className="rounded-xl bg-emerald-600 hover:bg-emerald-500 py-4 font-semibold"
+            className="min-h-14 rounded-2xl bg-emerald-500 text-lg font-semibold text-neutral-950 hover:bg-emerald-400"
           >
-            Start
+            Satz starten
+          </button>
+        ) : cur.isTimeBased ? (
+          <button
+            type="button"
+            onClick={() => void confirmTimeSet()}
+            className="min-h-14 rounded-2xl bg-emerald-500 text-lg font-semibold text-neutral-950 hover:bg-emerald-400"
+          >
+            Satz bestätigen
           </button>
         ) : (
-          <>
-            {cur.isTimeBased ? (
-              <button
-                type="button"
-                onClick={() => void confirmTimeSet()}
-                className="rounded-xl border border-neutral-600 py-3"
-              >
-                Satz bestätigen (Zeit)
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => void confirmRepSet()}
-                className="rounded-xl border border-neutral-600 py-3"
-              >
-                Satz bestätigen
-              </button>
-            )}
-          </>
+          <button
+            type="button"
+            onClick={() => void confirmRepSet()}
+            className="min-h-14 rounded-2xl bg-emerald-500 text-lg font-semibold text-neutral-950 hover:bg-emerald-400"
+          >
+            Satz bestätigen
+          </button>
         )}
       </div>
 
-      <Link href="/dashboard" className="text-sm text-neutral-500 block text-center">
+      <details className="rounded-2xl border border-neutral-800 bg-neutral-900/30">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-medium text-neutral-200 marker:content-none [&::-webkit-details-marker]:hidden">
+          Anleitung
+        </summary>
+        <div className="space-y-3 px-4 pb-4 text-sm leading-relaxed text-neutral-400">
+          {muscleList ? <p>{muscleList}</p> : null}
+          <p>{cur.exercise.description}</p>
+          <button type="button" onClick={() => setDetailOpen(true)} className="text-emerald-400">
+            Hinweise und Details
+          </button>
+        </div>
+      </details>
+
+      <details className="rounded-2xl border border-neutral-800 bg-neutral-900/30">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-medium text-neutral-200 marker:content-none [&::-webkit-details-marker]:hidden">
+          Sätze anpassen
+        </summary>
+        <div className="space-y-3 px-4 pb-4">
+          <div className="flex flex-wrap items-end gap-2">
+            <label className="flex min-w-[5rem] flex-col gap-1 text-xs text-neutral-500">
+              <span>Anzahl</span>
+              <input
+                type="number"
+                min={SETS_PER_EXERCISE_MIN}
+                max={SETS_PER_EXERCISE_MAX}
+                value={setsDraft}
+                onChange={(e) => setSetsDraft(e.target.value)}
+                className="h-12 w-24 rounded-xl border border-neutral-700 bg-neutral-950 px-3 text-lg text-neutral-100"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={setsSaving || restLeft > 0}
+              onClick={() => void savePreferredSetsForCurrentExercise()}
+              className="h-12 rounded-xl bg-neutral-700 px-4 text-sm hover:bg-neutral-600 disabled:opacity-50"
+            >
+              {setsSaving ? "Speichern…" : "Speichern"}
+            </button>
+          </div>
+          {setsNotice ? (
+            <p
+              className={`text-xs ${
+                setsNotice.startsWith("Gespeichert") ? "text-emerald-500/90" : "text-amber-400"
+              }`}
+            >
+              {setsNotice}
+            </p>
+          ) : (
+            <p className="text-xs text-neutral-600">
+              Gilt für diese Übung auch in neuen Tagesplänen.
+            </p>
+          )}
+        </div>
+      </details>
+
+      <MusicMiniController onOpen={() => setMusicOpen((v) => !v)} />
+      {musicOpen ? <MusicPlayer onCollapse={() => setMusicOpen(false)} /> : null}
+
+      <Link href="/dashboard" className="block pb-2 text-center text-sm text-neutral-500">
         Später weitermachen
       </Link>
     </div>

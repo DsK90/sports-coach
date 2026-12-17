@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { verifyEmailTokenAction } from "@/actions/auth";
 import { VerifyPending } from "./VerifyPending";
+
+export const metadata: Metadata = {
+  title: "E-Mail bestätigen",
+  robots: { index: false, follow: false },
+};
 
 type Props = { searchParams: Promise<{ token?: string }> };
 

@@ -10,6 +10,6 @@ test.describe("auth critical path", () => {
     await page.locator('input[name="password"]').fill(password);
     await page.getByRole("button", { name: "Anmelden" }).click();
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
-    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
   });
 });

@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { WeeklyVolumeChart } from "@/components/WeeklyVolumeChart";
 import prisma from "@/lib/prisma";
 import { computePersonalRecords, prSetInclude } from "@/lib/personal-records";
 import { aggregateSessionsToWeeklyVolume } from "@/lib/training-stats";
+
+export const metadata: Metadata = {
+  title: "Fortschritt",
+};
 
 const WEEKS = 10;
 
@@ -44,26 +49,23 @@ export default async function ProgressPage() {
   const prs = computePersonalRecords(prSets).slice(0, 20);
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-2xl font-semibold">Fortschritt</h1>
-        <p className="text-neutral-400 text-sm mt-1">
-          Volumen pro Woche, persönliche Rekorde und Export.
-        </p>
+    <div className="space-y-6">
+      <header className="flex items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">Fortschritt</h1>
+          <p className="mt-2 text-sm text-neutral-400">Volumen, Rekorde, Export.</p>
+        </div>
+        <Link href="/api/export/workouts" className="shrink-0 text-sm text-emerald-400">
+          CSV
+        </Link>
       </header>
 
-      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-medium text-neutral-200">Volumen (letzte {WEEKS} Wochen)</h2>
-          <Link
-            href="/api/export/workouts"
-            className="text-xs text-emerald-400 hover:text-emerald-300"
-          >
-            CSV exportieren →
-          </Link>
-        </div>
+      <section className="space-y-3 rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4">
+        <h2 className="text-sm font-medium text-neutral-200">
+          Volumen, letzte {WEEKS} Wochen
+        </h2>
         <p className="text-xs text-neutral-500">
-          Summe Gewicht × Wiederholungen pro Kalenderwoche (Montag–Sonntag).
+          Summe aus Gewicht × Wiederholungen, Montag bis Sonntag.
         </p>
         <WeeklyVolumeChart data={weekly} />
       </section>
@@ -99,16 +101,13 @@ export default async function ProgressPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4">
-        <h2 className="text-sm font-medium text-neutral-200 mb-2">Trainingspläne & Wochen</h2>
-        <p className="text-sm text-neutral-400 mb-3">
-          Tagespläne werden mit einer Wochen-Markierung gespeichert — Übersicht unter{" "}
-          <Link href="/programs" className="text-emerald-400 underline">
-            Programme
-          </Link>
-          .
-        </p>
-      </section>
+      <p className="text-sm text-neutral-500">
+        Tagespläne nach Woche stehen unter{" "}
+        <Link href="/programs" className="text-emerald-400">
+          Programme
+        </Link>
+        .
+      </p>
     </div>
   );
 }

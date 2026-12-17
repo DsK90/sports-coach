@@ -18,6 +18,7 @@ function isPublicPath(pathname: string) {
   if (pathname.startsWith("/_next")) return true;
   if (pathname.startsWith("/favicon")) return true;
   if (pathname === "/manifest.webmanifest") return true;
+  if (pathname === "/robots.txt" || pathname === "/sitemap.xml") return true;
   if (pathname.match(/\.(ico|png|jpg|jpeg|svg|webp|gif|webmanifest)$/)) return true;
   if (pathname === "/") return true;
   return PUBLIC_PREFIXES.filter((p) => p !== "/").some(
