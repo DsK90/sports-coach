@@ -23,7 +23,7 @@ export type RunnerItem = {
   sessionExerciseId: string;
   exercise: Exercise;
   displayMedia: ClientExerciseMediaDisplay | null;
-  /** Local two-frame demonstration, or null when no cleared image exists. */
+  /** Local demonstration still or start/end pair, or null when no cleared image exists. */
   demonstration: ClearedFrames | null;
   /** Aus Tagesplan; null bei älteren Plänen → UI behandelt als Hauptteil. */
   planSegment: PlanSegment | null;
@@ -299,7 +299,7 @@ export function WorkoutRunner({
                         const thumb =
                           item.displayMedia && item.displayMedia.kind !== "VIDEO_LINK"
                             ? item.displayMedia.url
-                            : (item.demonstration?.urls[0] ?? null);
+                            : (item.demonstration?.frames[0]?.file ?? null);
                         return (
                           <li key={item.sessionExerciseId}>
                             <button

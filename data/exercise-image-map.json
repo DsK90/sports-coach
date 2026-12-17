@@ -1,2963 +1,4904 @@
 {
-  "imagesIncluded": false,
-  "source": {
-    "name": "free-exercise-db",
-    "url": "https://github.com/yuhonas/free-exercise-db",
-    "dataLicense": "Unlicense",
-    "imagesDecision": "Not used. The repository LICENSE file is the Unlicense and dedicates the software the authors could license. It does not clear the exercise photographs for commercial use. The project README says not to assume those images are public domain (issue 13). Maintainer comment on issue 2: they do not know where the images came from or whether they are royalty-free. Upstream wrkout/exercises.json CONTRIBUTING.md states the two frames per exercise were scraped from the internet, that the compiler does not own the copyright, and advises against commercial projects. Some frames have been identified as likely ExRx.net material, whose terms prohibit copying. No exercise is mapped to a source id, because a source id would point at a photograph this app must not show."
-  },
+  "imagesIncluded": true,
   "exercises": [
     {
       "slug": "push-ups",
       "name": "Liegestütze",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "push-ups",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/push-ups/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/push-ups-1.png",
+          "ai": false,
+          "sha256": "77477aefb953da7088092d5171b8de44a31c949de968150bd4728ca148824b67"
+        },
+        {
+          "file": "/exercise-frames/push-ups/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/push-ups-2.png",
+          "ai": false,
+          "sha256": "c5de8393510880a52ae8529bf63318ca9258a1e6b52d1713e2e7dcc01489588e"
+        }
+      ]
     },
     {
       "slug": "air-squat",
       "name": "Kniebeuge (Air Squat)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1963",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/air-squat/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1963/view",
+          "ai": true,
+          "sha256": "379715b79e8f9cb44b8cb5cfbbb49659ce7b418b320ac801708c269c1077d119"
+        }
+      ]
     },
     {
       "slug": "plank",
       "name": "Plank",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1307",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/plank/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1307/view",
+          "ai": true,
+          "sha256": "373df86cdf37e1ae0255d6c33e7fb29c25c8e64d88f62418553e67dca4e5ae04"
+        }
+      ]
     },
     {
       "slug": "dumbbell-row",
       "name": "Kurzhantelrudern",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "81",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-row/0.jpg",
+          "author": "Franpol",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/81/view",
+          "ai": false,
+          "sha256": "c6e1ec7747a02f91dd7969205f5a01e8dfa19d3d89a53231c6fc8f1a22b770d6"
+        }
+      ]
     },
     {
       "slug": "dumbbell-shoulder-press",
       "name": "Kurzhantel Schulterdrücken",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "dumbbell-shoulder-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-shoulder-press/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-shoulder-press-1.png",
+          "ai": false,
+          "sha256": "0c4a0da8bcc907c20e2e0a8e22d495ed8c1e733dc9c3edd7eaea713a519ec8a9"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-shoulder-press/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-shoulder-press-2.png",
+          "ai": false,
+          "sha256": "d6532d2a90f0cc60aedfc03c7ef062aac68c786e0c48d7c93efd80a86fae6a64"
+        }
+      ]
     },
     {
       "slug": "romanian-deadlift-dumbbell",
       "name": "Rumänisches Kreuzheben (Kurzhanteln)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "barbell-bench-press",
       "name": "Langhantel Bankdrücken",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/barbell-bench-press/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-press-1.png",
+          "ai": false,
+          "sha256": "5403a1aa285dfceb1dc170b837fae4a4c0e9ed0f711e6b299edda93bbfdbdd23"
+        },
+        {
+          "file": "/exercise-frames/barbell-bench-press/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-press-2.png",
+          "ai": false,
+          "sha256": "8da053ba25e7b838fbb257bb2d09051956a80373aa80dc10cb1e4dfbdab04be3"
+        }
+      ]
     },
     {
       "slug": "pull-up",
       "name": "Klimmzug",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "pull-ups",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/pull-up/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/pull-ups-1.png",
+          "ai": false,
+          "sha256": "f260e0a48b4e7ec8d06a22a018e214a38f8145be50d4659e0fb6a78ced0fe8d5"
+        },
+        {
+          "file": "/exercise-frames/pull-up/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/pull-ups-2.png",
+          "ai": false,
+          "sha256": "66b15aedec83478f65e40d3f394990b460cb8ae28d23dab29ca1af5623e0c468"
+        }
+      ]
     },
     {
       "slug": "kettlebell-swing",
       "name": "Kettlebell Swing",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "960",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/kettlebell-swing/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/960/view",
+          "ai": false,
+          "sha256": "c400af29eacb54b76986c3da2c6bf1645b3c4aedbe6bf818f9bf055ba1ac8d0e"
+        }
+      ]
     },
     {
       "slug": "band-face-pull",
       "name": "Widerstandsband Face Pull",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "side-plank",
       "name": "Seitlicher Unterarmstütz",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "side-plank",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/side-plank/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/side-plank-1.png",
+          "ai": false,
+          "sha256": "a859983a16a4d2ec7cfcb05bb4cb8141491905a15bb8a0cf0916d313af042c9f"
+        },
+        {
+          "file": "/exercise-frames/side-plank/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/side-plank-2.png",
+          "ai": false,
+          "sha256": "f2b47d68c0c657ba871ec8abd60a0034c04a3218fc0d0094c0cca346ff10965f"
+        }
+      ]
     },
     {
       "slug": "lunge",
       "name": "Ausfallschritt",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "984",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/lunge/0.jpg",
+          "author": "Franpol",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/984/view",
+          "ai": false,
+          "sha256": "c1dbce40431c06c9dbcea55a3df15f821c7e19435b7e68075ae7daa061393190"
+        }
+      ]
     },
     {
       "slug": "cat-cow",
       "name": "Mobility Katze-Kuh",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "jump-rope",
       "name": "Seilspringen",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "lying-leg-raises",
       "name": "Beinheben liegend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "glute-bridge",
       "name": "Glute Bridge",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "bridging",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/glute-bridge/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bridging-1.png",
+          "ai": false,
+          "sha256": "8b46dfb94c0d7e985298c36efd5aee19f5214000453d30295aa7a0452c5824f7"
+        },
+        {
+          "file": "/exercise-frames/glute-bridge/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bridging-2.png",
+          "ai": false,
+          "sha256": "291b9ab2a269d1edd72a6bacd6c844e39249bd2e615fc249ba5bd0196e9f877c"
+        }
+      ]
     },
     {
       "slug": "bird-dog",
       "name": "Bird Dog",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1572",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bird-dog/0.png",
+          "author": "Settebello",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1572/view",
+          "ai": false,
+          "sha256": "1d051dd4d38df73c4f83adaff08845fc0a354ce3727a93b65dad654bd92a3172"
+        }
+      ]
     },
     {
       "slug": "dead-bug",
       "name": "Dead Bug",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "wall-push-up",
       "name": "Liegestütz an der Wand",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "standing-calf-raise",
       "name": "Wadenheben stehend",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1243",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/standing-calf-raise/0.png",
+          "author": "erikocobra",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1243/view",
+          "ai": false,
+          "sha256": "b8f6bac56f07f578ef49de95211e2b68929d81b41a7f13b13a912142bb174d7d"
+        }
+      ]
     },
     {
       "slug": "scapular-squeeze",
       "name": "Schulterblätter zusammen (squeeze)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "chair-tricep-dip",
       "name": "Trizeps-Dips am Stuhl",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "bench-dips",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/chair-tricep-dip/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-dips-1.png",
+          "ai": false,
+          "sha256": "e8eec0b158413b0c096446209f29896adf751e51fa001924b276567a683dfb6a"
+        },
+        {
+          "file": "/exercise-frames/chair-tricep-dip/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-dips-2.png",
+          "ai": false,
+          "sha256": "2793e868086ad1da8ec0c2c87923da402726f96e4923b8f03a9ef6fbd588500e"
+        }
+      ]
     },
     {
       "slug": "diamond-push-up",
       "name": "Diamant-Liegestütz",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "close-triceps-pushup",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/diamond-push-up/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/close-triceps-pushup-1.png",
+          "ai": false,
+          "sha256": "224bacc0b641ab7021ba0d16b10a15dd6ad30cf023c9deed0c3579ab82479919"
+        },
+        {
+          "file": "/exercise-frames/diamond-push-up/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/close-triceps-pushup-2.png",
+          "ai": false,
+          "sha256": "21e619429c408e7e645271009d8f89851e8f5aea067bd49558074c47cd105c31"
+        }
+      ]
     },
     {
       "slug": "pike-push-up",
       "name": "Pike Push-up",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "454",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/pike-push-up/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/454/view",
+          "ai": true,
+          "sha256": "32925c16c45d333c12b4e34274fc74a2223752698e1123b7348039407f1a9230"
+        }
+      ]
     },
     {
       "slug": "inverted-row-table",
       "name": "Rudern mit Tisch (invers)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "body-row",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/inverted-row-table/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/body-row-1.png",
+          "ai": false,
+          "sha256": "d023da7bab878ac1407b89a8efddcca696c81768ac924c14c6746f83e88cf75f"
+        },
+        {
+          "file": "/exercise-frames/inverted-row-table/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/body-row-2.png",
+          "ai": false,
+          "sha256": "afea5d8acb2aaba7acb50812010d6e37869642ed665580114d608ac4cbaa9b9c"
+        }
+      ]
     },
     {
       "slug": "bicycle-crunch",
       "name": "Bicycle Crunch",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "air-bike",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bicycle-crunch/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/air-bike-1.png",
+          "ai": false,
+          "sha256": "528aa323ca4340f43608797cc2c870b35a36782382e55337b7d7d83f85f9a627"
+        },
+        {
+          "file": "/exercise-frames/bicycle-crunch/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/air-bike-2.png",
+          "ai": false,
+          "sha256": "c3cad0ce12b6a3e33ed8ecafa6aee6b8cfdddbb8913b5665b3d6accde16d1820"
+        }
+      ]
     },
     {
       "slug": "reverse-crunch",
       "name": "Reverse Crunch",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "flutter-kicks",
       "name": "Flutter Kicks",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "hollow-hold",
       "name": "Hollow Hold",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "297",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/hollow-hold/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/297/view",
+          "ai": true,
+          "sha256": "8003a92cd1d17d2163bfda1f29f7ecadbd0861ea31ea2993f1f4dc731f58422b"
+        }
+      ]
     },
     {
       "slug": "bear-crawl",
       "name": "Bear Crawl",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "inchworm",
       "name": "Inchworm",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "mountain-climber",
       "name": "Mountain Climber",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "high-knees",
       "name": "High Knees",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "983",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/high-knees/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/983/view",
+          "ai": false,
+          "sha256": "361b5f037495f7ce37d179c8b4dba612e9d24ccc9fbb23f4b4fdc3823c1444da"
+        }
+      ]
     },
     {
       "slug": "butt-kicks",
       "name": "Butt Kicks",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "jumping-jacks",
       "name": "Jumping Jacks",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "320",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/jumping-jacks/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/320/view",
+          "ai": true,
+          "sha256": "0fdc2d949dd4b52ad21ae8e049250bc33edc5e435e3f5d842ae9718f0de9a197"
+        }
+      ]
     },
     {
       "slug": "arm-circles",
       "name": "Armkreisen",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "standing-torso-twist",
       "name": "Torso-Twist stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "wall-angels",
       "name": "Wand-Engel (Wall Angels)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "standing-hip-circles",
       "name": "Hüftkreisen stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "chin-tuck-neck",
       "name": "Kinnzug / Nacken-Retraktion",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "ankle-circles-mobility",
       "name": "Sprunggelenk-Kreise",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "wrist-circles-mobility",
       "name": "Handgelenk-Mobilisation",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "dynamic-leg-swing",
       "name": "Dynamisches Beinpendeln",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "walkout-to-plank-mobility",
       "name": "Walkout zum Plank",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "thread-the-needle",
       "name": "Thread the Needle",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "ninety-ninety-hip-stretch",
       "name": "90/90 Hüftstretch",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "seated-hamstring-stretch",
       "name": "Sitzende Oberschenkel-Dehnung",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "standing-quad-stretch",
       "name": "Stehender Quadrizeps-Stretch",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "2687",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/standing-quad-stretch/0.png",
+          "author": "Davidgj32",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/2687/view",
+          "ai": false,
+          "sha256": "13a08d6a7e892558ecd4c6183e6d92734397c9cfe468612c8e55126942387fd8"
+        }
+      ]
     },
     {
       "slug": "door-frame-chest-stretch",
       "name": "Brustdehnung am Türrahmen",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "pigeon-pose-stretch",
       "name": "Taubenpose (mild)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1872",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/pigeon-pose-stretch/0.png",
+          "author": "Davidgj32",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1872/view",
+          "ai": false,
+          "sha256": "747ba75a39a55cdf391f71483e6b08449e9e5ce079fd94f70c7c3191c2e08dcd"
+        }
+      ]
     },
     {
       "slug": "child-pose-breathing",
       "name": "Kindhaltung mit Atmung",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1002",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/child-pose-breathing/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1002/view",
+          "ai": true,
+          "sha256": "eb7b3a97a4be485b80513fde0665b10ce2916fa5caae7a1830eee6fe25df1f4e"
+        }
+      ]
     },
     {
       "slug": "cobra-spine-mobility",
       "name": "Cobra leicht (Extension)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "shadow-boxing-light",
       "name": "Shadowboxing leicht",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "band-pull-apart",
       "name": "Band Pull-Apart",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "back-flys-exercise-band",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/band-pull-apart/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/back-flys-exercise-band-1.png",
+          "ai": false,
+          "sha256": "c8a029b907b392f62b760b60f5349170fd1c953cec7ce6101696688658b6e75d"
+        },
+        {
+          "file": "/exercise-frames/band-pull-apart/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/back-flys-exercise-band-2.png",
+          "ai": false,
+          "sha256": "d2042f99a8e89d9a5d9f2b9a3d3983a5a891bbcf271fabd1f4a04c5506e00613"
+        }
+      ]
     },
     {
       "slug": "band-row-standing",
       "name": "Rudern stehend mit Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "band-bicep-curl",
       "name": "Bizeps-Curl mit Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bodyweight-good-morning",
       "name": "Körpergewicht Good Morning",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "sumo-air-squat",
       "name": "Sumo-Kniebeuge (Air)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "lateral-lunge-bodyweight",
       "name": "Seitlicher Ausfallschritt",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "walking-lunge",
       "name": "Ausfallschritt Gehen",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "984",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/walking-lunge/0.jpg",
+          "author": "Franpol",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/984/view",
+          "ai": false,
+          "sha256": "c1dbce40431c06c9dbcea55a3df15f821c7e19435b7e68075ae7daa061393190"
+        }
+      ]
     },
     {
       "slug": "goblet-squat-dumbbell",
       "name": "Goblet-Kniebeuge",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "203",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/goblet-squat-dumbbell/0.jpg",
+          "author": "philip",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/203/view",
+          "ai": false,
+          "sha256": "bb75e5fca543056db51764b9648a0344cdfbe824ca2ce9c9a752d21d094bdead"
+        }
+      ]
     },
     {
       "slug": "farmer-carry-dumbbell",
       "name": "Farmer Walk",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "dumbbell-hammer-curl",
       "name": "Hammercurls Kurzhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "biceps-hammer-curl-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-hammer-curl/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bicep-hammer-curl-with-dumbbell-1.png",
+          "ai": false,
+          "sha256": "8c8d6f0302e703c9cede5a5c280ab7aa98c331f01dd92847c53365c487ba2a7b"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-hammer-curl/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bicep-hammer-curl-with-dumbbell-2.png",
+          "ai": false,
+          "sha256": "16cddd9a08b91817608d267e73193151513d8494ddd05ebb2d1824d041c379f0"
+        }
+      ]
     },
     {
       "slug": "dumbbell-zottman-curl",
       "name": "Zottman-Curl",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "zottman-curl-with-dumbbells",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-zottman-curl/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/zottman-curl-with-dumbbells-1.png",
+          "ai": false,
+          "sha256": "99c942ecc6d577a6294e0bfece65973083ba3d69db59b6716255d8f459942f70"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-zottman-curl/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/zottman-curl-with-dumbbells-2.png",
+          "ai": false,
+          "sha256": "3f3ebf5e0c76ece43fc79a1132c26f4248813c329bebc73488c6117fef3941ab"
+        }
+      ]
     },
     {
       "slug": "dumbbell-overhead-tricep",
       "name": "Überkopf-Trizeps Kurzhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "standing-one-arm-triceps-extension-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-overhead-tricep/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-one-arm-triceps-extension-with-dumbbell-1.png",
+          "ai": false,
+          "sha256": "1c3dba85b2c0d42b00ef564ddacfe5941e4a8295b46b85755c1e7364c050dade"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-overhead-tricep/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-one-arm-triceps-extension-with-dumbbell-2.png",
+          "ai": false,
+          "sha256": "f47362fe1a5e493ef298d7cfd24398c34ea1ce29d4f82a1d266e5e8e68e4887b"
+        }
+      ]
     },
     {
       "slug": "dumbbell-lateral-raise",
       "name": "Seitheben Kurzhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "lateral-dumbbell-raises",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-lateral-raise/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lateral-dumbbell-raises-1.png",
+          "ai": false,
+          "sha256": "4a71b2291ea5efd0741b6f66b0371211ffe3f1f51e0afcff3e751ee0d6438019"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-lateral-raise/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lateral-dumbbell-raises-2.png",
+          "ai": false,
+          "sha256": "83e156b25cf38a73c601c891d22fcf9b50a6839e1ba1c545aaae43bc9603cc37"
+        }
+      ]
     },
     {
       "slug": "dumbbell-front-raise",
       "name": "Frontheben Kurzhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "front-dumbbell-raise",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-front-raise/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-dumbbell-raise-1.png",
+          "ai": false,
+          "sha256": "f124175dda2a9f56b8df38f98077fc1b128a7957a39912f20b8e611749c0a390"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-front-raise/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-dumbbell-raise-2.png",
+          "ai": false,
+          "sha256": "34b8a238ae2c33a0c304806e824128b860e76af969a7ab15af654f56ef1181f2"
+        }
+      ]
     },
     {
       "slug": "barbell-good-morning-light",
       "name": "Good Morning Langhantel (leicht)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "barbell-good-mornings",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/barbell-good-morning-light/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-good-mornings-1.png",
+          "ai": false,
+          "sha256": "ddcc4bf1c0d90edcdf8761506442b35d68140061cf0313729686364e299e66df"
+        },
+        {
+          "file": "/exercise-frames/barbell-good-morning-light/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-good-mornings-2.png",
+          "ai": false,
+          "sha256": "56af6a7cb643f2ebe2f1f9bcef4d5bae12783e572183d8b3f3a99c049e62b5e0"
+        }
+      ]
     },
     {
       "slug": "superman-hold-static",
       "name": "Superman Hold",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "supermans",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/superman-hold-static/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/supermans-1.png",
+          "ai": false,
+          "sha256": "287061ebc232ae30281881ba99c87fb0e6258f8b7fe20408646d2cd7b316b154"
+        },
+        {
+          "file": "/exercise-frames/superman-hold-static/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/supermans-2.png",
+          "ai": false,
+          "sha256": "8b113d893da0f1a4800fcb93ea4965b48f2e325527f218698926e46e7bab79bb"
+        }
+      ]
     },
     {
       "slug": "plank-shoulder-tap",
       "name": "Plank Shoulder Taps",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1091",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/plank-shoulder-tap/0.jpg",
+          "author": "clafal",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1091/view",
+          "ai": false,
+          "sha256": "8d1a3f7057613936f4a9e99940f9efc7f027e9dfa79cb08eac13f4ae0c090f07"
+        }
+      ]
     },
     {
       "slug": "side-lying-clamshell",
       "name": "Clamshell (Seitenlage)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "step-up-bench",
       "name": "Step-ups",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "981",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/step-up-bench/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/981/view",
+          "ai": true,
+          "sha256": "c4e931ebb46095b85011e0d19a60c85a5014f5bfb45b9ef456d0d0b6e0b014e0"
+        }
+      ]
     },
     {
       "slug": "bulgarian-split-squat",
       "name": "Bulgarischer Split Squat",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "single-leg-rdl-bodyweight",
       "name": "Einbeiniges Kreuzheben (Körpergewicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "burpee-no-jump",
       "name": "Burpee (ohne Sprung)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "skater-hops",
       "name": "Skater Hops",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "chin-up",
       "name": "Klimmzug Untergriff (Chin-up)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "chin-ups",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/chin-up/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/chin-ups-1.png",
+          "ai": false,
+          "sha256": "70f3dc20cddbe79aa5761e9a0757271f6685f494cf071ca34cb47333c30b76d0"
+        },
+        {
+          "file": "/exercise-frames/chin-up/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/chin-ups-2.png",
+          "ai": false,
+          "sha256": "ac522ab4422550d624ee5e04302d81eb963c1214d36af91c8980de32565a9c93"
+        }
+      ]
     },
     {
       "slug": "band-lat-pulldown",
       "name": "Latzug Simulation (Band oben)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "dumbbell-floor-press",
       "name": "Kurzhantel Floor Press",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "incline-push-up-bench",
       "name": "Schräg-Liegestütz (Bank)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "reverse-lunge",
       "name": "Ausfallschritt zurück",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "999",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/reverse-lunge/0.jpg",
+          "author": "philip",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/999/view",
+          "ai": false,
+          "sha256": "a7799806a5a7dc30db8a312b574b96a7565e4de317d2db1f84e4fe73228c56f9"
+        }
+      ]
     },
     {
       "slug": "curtsy-lunge",
       "name": "Curtsy Lunge",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "wall-sit",
       "name": "Wandsitz (Isometrie)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "jump-squat",
       "name": "Sprung-Kniebeuge",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "pistol-squat-assisted-box",
       "name": "Pistol Squat (Bank / Box)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "tuck-jump",
       "name": "Tuck Jump",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "suitcase-carry-dumbbell",
       "name": "Suitcase Carry (eine Hand)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "pallof-press-band",
       "name": "Pallof Press (Band)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "band-woodchop-diagonal",
       "name": "Woodchop mit Band (diagonal)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "hanging-knee-raise",
       "name": "Hängendes Knieheben",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "978",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/hanging-knee-raise/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/978/view",
+          "ai": true,
+          "sha256": "935072a5e3214b64476ec572b263da31ab69144772ca63733c3f88674bd1df58"
+        }
+      ]
     },
     {
       "slug": "cossack-squat-bodyweight",
       "name": "Cossack Squat",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "jefferson-curl-bodyweight",
       "name": "Jefferson Curl (leicht, ohne Last)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "nordic-hamstring-eccentric",
       "name": "Nordic Hamstring (exzentrisch, angelehnt)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "tibialis-wall-raise",
       "name": "Schienbeinheben an der Wand",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "barbell-back-squat",
       "name": "Kniebeuge Langhantel (Back Squat)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "barbell-squat",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/barbell-back-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-squat-1.png",
+          "ai": false,
+          "sha256": "669f2bd5bb79756823498f6f32286b07396fa8edb21eed95f6d50749d2beb4ea"
+        },
+        {
+          "file": "/exercise-frames/barbell-back-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-squat-2.png",
+          "ai": false,
+          "sha256": "0bb9de91a1955530d1b565fba246a1d05efc760d138cbe738ef47db24df3716f"
+        }
+      ]
     },
     {
       "slug": "barbell-front-squat",
       "name": "Front Squat (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "front-squat-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/barbell-front-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-squat-with-barbell-1.png",
+          "ai": false,
+          "sha256": "be09a8a1460cb5aa4b2fe4ac0a3fa552852810fffab4f53a08f4b77f621958d9"
+        },
+        {
+          "file": "/exercise-frames/barbell-front-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-squat-with-barbell-2.png",
+          "ai": false,
+          "sha256": "b422ada3854494d497b85e25e2f75d855b57c7c7e8e37e13fa1f8e5c4af402d0"
+        }
+      ]
     },
     {
       "slug": "romanian-deadlift-barbell",
       "name": "Rumänisches Kreuzheben Langhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "romanian-dead-lift",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/romanian-deadlift-barbell/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/romanian-dead-lift-1.png",
+          "ai": false,
+          "sha256": "86ef8f13930701a2afc107e6de7202ffe1ac569d7d25fdb4fdcc7f13862af16b"
+        },
+        {
+          "file": "/exercise-frames/romanian-deadlift-barbell/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/romanian-dead-lift-2.png",
+          "ai": false,
+          "sha256": "f512afff96b15fd252884c2f823abde36c79e1d7bdf1af4e4bffc9166ff7651b"
+        }
+      ]
     },
     {
       "slug": "barbell-hip-thrust",
       "name": "Hip Thrust Langhantel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "arnold-press-dumbbell",
       "name": "Arnold Press (Kurzhanteln)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "arnold-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/arnold-press-dumbbell/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/arnold-press-1.png",
+          "ai": false,
+          "sha256": "ca6050c1ce94b41aa5b3b555103515634d50fcca38530de6495e3d4d10ec559b"
+        },
+        {
+          "file": "/exercise-frames/arnold-press-dumbbell/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/arnold-press-2.png",
+          "ai": false,
+          "sha256": "0e4da2c3c919dc86d5ecc9da9307b022754f93d613018c1017b099575d831fc6"
+        }
+      ]
     },
     {
       "slug": "renegade-row-dumbbell",
       "name": "Renegade Row",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "dumbbell-thruster",
       "name": "Kurzhantel Thruster",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "turkish-getup-half-kettlebell",
       "name": "Turkish Get-Up (erste Hälfte bis Knie)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "kettlebell-goblet-clean",
       "name": "Kettlebell Goblet Clean (leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "scap-pull-up",
       "name": "Scap Pull-up (Schulterblattzug)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "pause-squat-bodyweight",
       "name": "Pause-Kniebeuge (Tempo)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1963",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/pause-squat-bodyweight/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1963/view",
+          "ai": true,
+          "sha256": "379715b79e8f9cb44b8cb5cfbbb49659ce7b418b320ac801708c269c1077d119"
+        }
+      ]
     },
     {
       "slug": "lateral-band-walk",
       "name": "Side Steps mit Band (Monster Walk leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "single-leg-glute-bridge",
       "name": "Einbeiniger Glute Bridge",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "ytw-raise-floor",
       "name": "Y-T-W Raise (Boden)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "landmine-rotation-barbell",
       "name": "Landmine Rotation (Langhantel in Ecke)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "dumbbell-skullcrusher",
       "name": "Kurzhantel Skullcrusher",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "lying-triceps-extension-with-dumbbells",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-skullcrusher/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-triceps-extension-with-dumbbells-1.png",
+          "ai": false,
+          "sha256": "8270722489dcca4c3087a170530ff4abc5cc1e1cd907a4319452c17b534cc536"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-skullcrusher/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-triceps-extension-with-dumbbells-2.png",
+          "ai": false,
+          "sha256": "91f7e4720f6daad453f323ff5fcd3548f0440e7d3695c916162e854ae518f5e7"
+        }
+      ]
     },
     {
       "slug": "dumbbell-concentration-curl",
       "name": "Kurzhantel Konzentrationscurl",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "concentration-curls-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/dumbbell-concentration-curl/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0220-relaxation.png",
+          "ai": false,
+          "sha256": "bcadd4a8f70d9e6b354634892ec47d828b5762fbb3c6a6e343356cb3530e1b60"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-concentration-curl/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0220-tension.png",
+          "ai": false,
+          "sha256": "a563accfe6430f1d5865847d0b508d1a0ef3cd83f440f6a9d6ed2a3e592d1d3f"
+        }
+      ]
     },
     {
       "slug": "worlds-greatest-stretch",
       "name": "World’s Greatest Stretch (Mobility)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "frog-stretch-hip",
       "name": "Frog Stretch (Hüfte innen)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-march-in-place",
       "name": "Laufen auf der Stelle",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-shoulder-circles-forward",
       "name": "Schulterkreisen vorwärts",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-shoulder-circles-backward",
       "name": "Schulterkreisen rückwärts",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-arm-circles-large",
       "name": "Armkreisen groß",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-elbow-circles-mobility",
       "name": "Ellenbogen-Kreisen",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-wrist-flow-mobility",
       "name": "Handgelenk-Flow",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-hip-circles-standing",
       "name": "Hüftkreisen stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-hip-pendulum-hold",
       "name": "Einbein-Hüftpendel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-t-spine-wall-cat-cow",
       "name": "T-Spine an der Wand",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-t-spine-twist-standing",
       "name": "Thoracic Rotation stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-calf-pump-slow",
       "name": "Waden-Pumpen (langsam)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1243",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-calf-pump-slow/0.png",
+          "author": "erikocobra",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1243/view",
+          "ai": false,
+          "sha256": "b8f6bac56f07f578ef49de95211e2b68929d81b41a7f13b13a912142bb174d7d"
+        }
+      ]
     },
     {
       "slug": "bulk-heel-toe-walk",
       "name": "Fersen-Zehen-Gang",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-side-bend-standing",
       "name": "Side Bend stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-quadruped-rock",
       "name": "Quadruped Rocking",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-thoracic-extension-chair",
       "name": "Brustwirbelsäule über Stuhl",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-adductor-lean-side",
       "name": "Adduktoren Side Lean",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-scap-wall-y-slide",
       "name": "Schulterblatt Wand-Y",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-forearm-extensor-stretch",
       "name": "Unterarm Strecker-Dehnung",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-forearm-flexor-stretch",
       "name": "Unterarm Beuger-Dehnung",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-ankle-circles-bulk",
       "name": "Knöchelkreisen",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-air-squat-tempo-warmup",
       "name": "Kniebeugen ohne Gewicht (Tempo)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1963",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-air-squat-tempo-warmup/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1963/view",
+          "ai": true,
+          "sha256": "379715b79e8f9cb44b8cb5cfbbb49659ce7b418b320ac801708c269c1077d119"
+        }
+      ]
     },
     {
       "slug": "bulk-stick-rotation-warmup",
       "name": "Rumpf-Rotation mit Stock",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-side-shuffle-light",
       "name": "Side Step Shuffle (leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-boxer-shuffle",
       "name": "Boxer Shuffle",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-jump-rope-easy-bulk",
       "name": "Seilspringen (langsam)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-step-touch-cardio",
       "name": "Step-Touch",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-incline-bench",
       "name": "Schrägbankdrücken (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "incline-bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-incline-bench/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/incline-bench-press-1.png",
+          "ai": false,
+          "sha256": "3d55ed0d2265baffefc7712dc8e859740bb596a54ff7419c617388c031a57108"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-incline-bench/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/incline-bench-press-2.png",
+          "ai": false,
+          "sha256": "03877e76f1ff7fe0ba53c6911be803e905e16e72d064a92eb084140542811e9b"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-decline-bench",
       "name": "Negativbankdrücken (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "decline-barbell-bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-decline-bench/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/decline-barbell-bench-press-1.png",
+          "ai": false,
+          "sha256": "0809c72a5fbcbf1525f6916526b2bf75631339b8e91d1334e51e0a2b19c3426b"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-decline-bench/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/decline-barbell-bench-press-2.png",
+          "ai": false,
+          "sha256": "abd98ff4ddb66995c2a4f78a18cc5340ee1aa688fb162e485a568f3024072d4d"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-close-grip-bench",
       "name": "Enges Bankdrücken (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "close-grip-barbell-bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-close-grip-bench/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/close-grip-barbell-bench-press-1.png",
+          "ai": false,
+          "sha256": "f7cfe5730689593d7848340ce1d9cadb82c3d7d0937a1bef95802c1a26b79f53"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-close-grip-bench/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/close-grip-barbell-bench-press-2.png",
+          "ai": false,
+          "sha256": "9ba3cd4cae73b4b80c3abb1b724878917381b1ddddf78383032d8ea059bf6a19"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-pause-bench",
       "name": "Pause-Bankdrücken (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-pause-bench/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-press-1.png",
+          "ai": false,
+          "sha256": "5403a1aa285dfceb1dc170b837fae4a4c0e9ed0f711e6b299edda93bbfdbdd23"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-pause-bench/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bench-press-2.png",
+          "ai": false,
+          "sha256": "8da053ba25e7b838fbb257bb2d09051956a80373aa80dc10cb1e4dfbdab04be3"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-jm-press",
       "name": "JM Press (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "jm-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-jm-press/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/jm-press-1.png",
+          "ai": false,
+          "sha256": "e601be2c3607b7a0cf0f677b38e0d5717e8725b58420706a6e5cdb66677fa3f5"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-jm-press/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/jm-press-2.png",
+          "ai": false,
+          "sha256": "4a009b8e36d541095cddc9f1eb388986ce123c98ee3ed67f0226db5953bf4ca8"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-skull-lying",
       "name": "Skullcrusher liegend (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "lying-triceps-press-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-skull-lying/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-triceps-press-with-barbell-1.png",
+          "ai": false,
+          "sha256": "1a9512c85bb8d6878b41891e16b67c3c20a1b678fc8c48a200b7f8ddc682386d"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-skull-lying/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-triceps-press-with-barbell-2.png",
+          "ai": false,
+          "sha256": "7b926567b3eabf3e8db7610f081a62b0e6b76c23feb26dae069bbc9dcba0a930"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-overhead-press-standing",
       "name": "Stehendes Schulterdrücken (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-overhead-press-seated",
       "name": "Sitzendes Schulterdrücken (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "seated-military-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-overhead-press-seated/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-military-press-1.png",
+          "ai": false,
+          "sha256": "dd6e8a42e6cc8809cac6f770df8604813d9d1722dc8f9b302091eaacffe7d9da"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-overhead-press-seated/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-military-press-2.png",
+          "ai": false,
+          "sha256": "1abf5c15d11ad713bd8929f9c74dcd6324f070b42573d8613cdbbfd0cee03403"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-behind-neck-press-light",
       "name": "Schulterdrücken Hinterkopf (leicht) (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-curl",
       "name": "Bizepscurl (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "biceps-curls-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-curl/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0211-relaxation.png",
+          "ai": false,
+          "sha256": "cc936060795260e249f0092fbd737d26dc117c758e129dc101a5a35c6012cfa1"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-curl/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0211-tension.png",
+          "ai": false,
+          "sha256": "c5b0a5a515735e4d0dbeecc31fbb21dc6565eddc61165bee47c5aeadaf2a703d"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-curl-wide",
       "name": "Bizepscurl breit (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "wide-grip-standing-biceps-curl-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-curl-wide/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-standing-biceps-curl-with-barbell-1.png",
+          "ai": false,
+          "sha256": "be2e2f11eb5e295a5e1407bece8ff4b19de160157dbbbc6522b62d6fd1ab742b"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-curl-wide/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-standing-biceps-curl-with-barbell-2.png",
+          "ai": false,
+          "sha256": "469a5d7eaa4fb4ffa89a560a5212b8a907880a18c50aeab4e1d26566a8eea017"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-curl-narrow",
       "name": "Bizepscurl eng (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "close-grip-standing-biceps-curls-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-curl-narrow/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0219-relaxation.png",
+          "ai": false,
+          "sha256": "02b4e5a99976d651f9f88cd03835651349735c6bb31c4e874d6d5bd255074042"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-curl-narrow/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0219-tension.png",
+          "ai": false,
+          "sha256": "ccac3fdcd907731ec0d9e254b5559892f4ef216be5b50ca3d193acad8d0df2c5"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-bent-over-row",
       "name": "Vorgebeugtes Rudern (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "83",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-bent-over-row/0.png",
+          "author": "Everkinetic",
+          "license": "CC-BY-SA-3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://wger.de/de/exercise/83/view",
+          "ai": false,
+          "sha256": "53fe36407f4f1601ead650fba892ae9ef29a3d524724065484f01eecb3efe2d2"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-underhand-row",
       "name": "Rudern Untergriff (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "reverse-grips-bent-over-barbell-rows",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-underhand-row/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/reverse-grips-bent-over-barbell-rows-1.png",
+          "ai": false,
+          "sha256": "6815d29e0929027291248429eb0fc5fb6a80eb48475cfdf7c01507bd55d999f1"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-underhand-row/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/reverse-grips-bent-over-barbell-rows-2.png",
+          "ai": false,
+          "sha256": "7329f5689dc13d3965bd9edf0af7631aa9e44c0b5f52647ea7610187b03e6f21"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-yates-row",
       "name": "Yates-Rudern (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-t-bar-row",
       "name": "T-Bar Rudern (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "t-bar-rows",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-t-bar-row/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/t-bar-rows-1.png",
+          "ai": false,
+          "sha256": "793abade949e4e6d5b84bb4c82f8cc0409cc4dc785259e59b2365ad77c14fa92"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-t-bar-row/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/t-bar-rows-2.png",
+          "ai": false,
+          "sha256": "ec98000ea810222b9def314eb2c3d14882a54cd32b4f0ee1276ec686fbd9fa96"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-deadlift-sumo",
       "name": "Kreuzheben Sumo (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-rdl-classic",
       "name": "Rumänisches Kreuzheben (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "romanian-dead-lift",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-rdl-classic/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/romanian-dead-lift-1.png",
+          "ai": false,
+          "sha256": "86ef8f13930701a2afc107e6de7202ffe1ac569d7d25fdb4fdcc7f13862af16b"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-rdl-classic/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/romanian-dead-lift-2.png",
+          "ai": false,
+          "sha256": "f512afff96b15fd252884c2f823abde36c79e1d7bdf1af4e4bffc9166ff7651b"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-rack-pull-partial",
       "name": "Rack Pull (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "484",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-rack-pull-partial/0.png",
+          "author": "Everkinetic",
+          "license": "CC-BY-SA-3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://wger.de/de/exercise/484/view",
+          "ai": false,
+          "sha256": "a9e72302b29ec915ee99565195189b58d5edfe4dbc698427918af04d17cd99cf"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-front-squat",
       "name": "Front Squat (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "front-squat-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-front-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-squat-with-barbell-1.png",
+          "ai": false,
+          "sha256": "be09a8a1460cb5aa4b2fe4ac0a3fa552852810fffab4f53a08f4b77f621958d9"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-front-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-squat-with-barbell-2.png",
+          "ai": false,
+          "sha256": "b422ada3854494d497b85e25e2f75d855b57c7c7e8e37e13fa1f8e5c4af402d0"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-high-bar-squat",
       "name": "High-Bar Back Squat (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "barbell-squat",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-high-bar-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-squat-1.png",
+          "ai": false,
+          "sha256": "669f2bd5bb79756823498f6f32286b07396fa8edb21eed95f6d50749d2beb4ea"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-high-bar-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-squat-2.png",
+          "ai": false,
+          "sha256": "0bb9de91a1955530d1b565fba246a1d05efc760d138cbe738ef47db24df3716f"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-low-bar-squat",
       "name": "Low-Bar Back Squat (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-box-squat",
       "name": "Box Squat (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "squat-to-bench-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-box-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/squat-to-bench-with-barbell-1.png",
+          "ai": false,
+          "sha256": "ebe1fb04ee5fb5f3882383dd7e2d8e05331cbf6e03b8386fff692a8638ac0eb3"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-box-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/squat-to-bench-with-barbell-2.png",
+          "ai": false,
+          "sha256": "8167ef4bd5baf686fc0f6f3e53465096e59cc84ea36bd02eb7c663cc1ff65400"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-pin-squat",
       "name": "Pin Squat (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-anderson-squat",
       "name": "Anderson Squat (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-overhead-squat",
       "name": "Overhead Squat (leicht) (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "overhead-squat-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-overhead-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/overhead-squat-with-barbell-1.png",
+          "ai": false,
+          "sha256": "ac3e0dfa332779a5fe479e60c243131acd3a99a37132294cffece3e515c83ab6"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-overhead-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/overhead-squat-with-barbell-2.png",
+          "ai": false,
+          "sha256": "d9a9d3c5c02d88b6b0c29b030e29c503acb7757db59ed32d8672a6e1d76c5b65"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-zercher-squat",
       "name": "Zercher Squat (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-hip-thrust",
       "name": "Hip Thrust (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-glute-bridge",
       "name": "Glute Bridge geladen (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-landmine-press-single",
       "name": "Landmine Drücken einarmig (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-landmine-row",
       "name": "Landmine Rudern (Langhantel)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-calf-standing",
       "name": "Wadenheben stehend (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "standing-barbell-calf-raise",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-calf-standing/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-barbell-calf-raise-1.png",
+          "ai": false,
+          "sha256": "ffc925e33ba1b199e8a0569ac5a14314197839a37d2a9b7b3eaf840e9cbf5ac1"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-calf-standing/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-barbell-calf-raise-2.png",
+          "ai": false,
+          "sha256": "f3da350ab3fa75c08b935ce25a687ec981f5293621f3c803f4c105ce2374654c"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-calf-seated",
       "name": "Wadenheben sitzend (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "seated-calf-raise-with-barbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-calf-seated/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-calf-raise-with-barbell-1.png",
+          "ai": false,
+          "sha256": "2ed26f760a8e11cd5d42d681dcfcc11661bba7eee4eba89e8e9aa7b521198a0b"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-calf-seated/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-calf-raise-with-barbell-2.png",
+          "ai": false,
+          "sha256": "24b4c53ce357b012a6f52ca4435a1e1fbffb4d9ec35c0bba4f8ec709e2679014"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-shrug",
       "name": "Shrugs (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "barbell-shrugs",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-shrug/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-shrugs-1.png",
+          "ai": false,
+          "sha256": "ea90343290e907f70b925cbdf2d76826dd947cda17768f43f5107228db1eac43"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-shrug/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/barbell-shrugs-2.png",
+          "ai": false,
+          "sha256": "acc08bc4dc0a1c7fc4d29a0597d3583824591ffc375004240299735b1418a0c8"
+        }
+      ]
     },
     {
       "slug": "bulk-bb-upright-row",
       "name": "Upright Row (Langhantel)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "upright-barbell-rows",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bb-upright-row/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/upright-barbell-rows-1.png",
+          "ai": false,
+          "sha256": "6869ebff0c3eb5fbe63ca075168d288e1f7cc2d273f6cb7b71fbe51c828db083"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-upright-row/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/upright-barbell-rows-2.png",
+          "ai": false,
+          "sha256": "4a52938d27b995e5b18b2b465ef72a9eca588747574067d0c65f8313e1612acf"
+        }
+      ]
     },
     {
       "slug": "bulk-db-incline-press",
       "name": "Kurzhantel Schrägbankdrücken",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "dumbbell-incline-bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-incline-press/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-incline-bench-press-1.png",
+          "ai": false,
+          "sha256": "19958175ad8feab9c314a7c97e1679045f8e1c6530ea645b88ed8a174a13638b"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-incline-press/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-incline-bench-press-2.png",
+          "ai": false,
+          "sha256": "877753cc23312c2b2669c0965bb5045d6bb8dfabf4b159d60f8fcc1d3a77e02a"
+        }
+      ]
     },
     {
       "slug": "bulk-db-fly-flat",
       "name": "Kurzhantel Fliegende",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "dumbbell-flys",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-fly-flat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-flys-1.png",
+          "ai": false,
+          "sha256": "c7a4a0d604d2ae14ff911874b11ceabd7447fac2c18297fb3ada8a1e6bb647e7"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-fly-flat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-flys-2.png",
+          "ai": false,
+          "sha256": "17776c61ebad8733652c46abd0dc73821552384d504fccd6040d22e3dca1e3d1"
+        }
+      ]
     },
     {
       "slug": "bulk-db-fly-incline",
       "name": "Kurzhantel Schrägfliegen",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "incline-dumbbell-flys",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-fly-incline/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/incline-dumbbell-flys-1.png",
+          "ai": false,
+          "sha256": "529d84bfd786d66ae98f67a415d3ee733f7c0cc588832edd66185dc76d6f7212"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-fly-incline/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/incline-dumbbell-flys-2.png",
+          "ai": false,
+          "sha256": "8438a62a610ee1e7042256b47dbacd606957bea76dedbfc815a345e6b065dfcf"
+        }
+      ]
     },
     {
       "slug": "bulk-db-pullover",
       "name": "Kurzhantel Pullover",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "dumbbell-bent-arm-pullover",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-pullover/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-bent-arm-pullover-1.png",
+          "ai": false,
+          "sha256": "483325b9f2223227d49aec9c77153721aadab4e5e8447b654ab84b1dee560624"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-pullover/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/dumbbell-bent-arm-pullover-2.png",
+          "ai": false,
+          "sha256": "e0b8391c4a3c1606525f2e0b0f55ea5f242d36bb270bb3131ba3c280451f6c95"
+        }
+      ]
     },
     {
       "slug": "bulk-db-one-arm-row",
       "name": "Kurzhantel Einarmiges Rudern",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "81",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-one-arm-row/0.jpg",
+          "author": "Franpol",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/81/view",
+          "ai": false,
+          "sha256": "c6e1ec7747a02f91dd7969205f5a01e8dfa19d3d89a53231c6fc8f1a22b770d6"
+        }
+      ]
     },
     {
       "slug": "bulk-db-goblet-squat-db",
       "name": "Kurzhantel Kniebeuge Goblet",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "203",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-goblet-squat-db/0.jpg",
+          "author": "philip",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/203/view",
+          "ai": false,
+          "sha256": "bb75e5fca543056db51764b9648a0344cdfbe824ca2ce9c9a752d21d094bdead"
+        }
+      ]
     },
     {
       "slug": "bulk-db-walking-lunge-db",
       "name": "Kurzhantel Ausfallschritt gehend",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "206",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-walking-lunge-db/0.png",
+          "author": "Everkinetic",
+          "license": "CC-BY-SA-3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://wger.de/de/exercise/206/view",
+          "ai": false,
+          "sha256": "07387896308a88dec1c1f9644be3eaa6bca9485c9574c56ce7c18ddd02b9751d"
+        }
+      ]
     },
     {
       "slug": "bulk-db-bss-db",
       "name": "Kurzhantel Bulgarian Split Squat",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1706",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-bss-db/0.jpg",
+          "author": "AlucardEvil40",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1706/view",
+          "ai": false,
+          "sha256": "f4a7eeadd328d2c026f24b86c9101ef45ff5cf552a77cb6657c73a7cdb5c8afd"
+        }
+      ]
     },
     {
       "slug": "bulk-db-rdl-db",
       "name": "Kurzhantel Rumänisches Kreuzheben",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1652",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-rdl-db/0.webp",
+          "author": "AlucardEvil40",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1652/view",
+          "ai": false,
+          "sha256": "434e5dad93148deff622079705db41b250dae8908f844d92a01349d1cd4361ef"
+        }
+      ]
     },
     {
       "slug": "bulk-db-sldl-db",
       "name": "Kurzhantel Stiff Leg Deadlift",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-arnold-press-db",
       "name": "Kurzhantel Schulterdrücken Arnold",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "arnold-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-arnold-press-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/arnold-press-1.png",
+          "ai": false,
+          "sha256": "ca6050c1ce94b41aa5b3b555103515634d50fcca38530de6495e3d4d10ec559b"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-arnold-press-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/arnold-press-2.png",
+          "ai": false,
+          "sha256": "0e4da2c3c919dc86d5ecc9da9307b022754f93d613018c1017b099575d831fc6"
+        }
+      ]
     },
     {
       "slug": "bulk-db-neutral-press-db",
       "name": "Kurzhantel Schulterdrücken neutral",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-lateral-raise-lean-db",
       "name": "Kurzhantel Seitheben leicht angestellt",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-front-raise-alt-db",
       "name": "Kurzhantel Frontheben abwechselnd",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "front-dumbbell-raise",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-front-raise-alt-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-dumbbell-raise-1.png",
+          "ai": false,
+          "sha256": "f124175dda2a9f56b8df38f98077fc1b128a7957a39912f20b8e611749c0a390"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-front-raise-alt-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/front-dumbbell-raise-2.png",
+          "ai": false,
+          "sha256": "34b8a238ae2c33a0c304806e824128b860e76af969a7ab15af654f56ef1181f2"
+        }
+      ]
     },
     {
       "slug": "bulk-db-rear-delt-fly-db",
       "name": "Kurzhantel Rear Delt Fly gebückt",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "bent-over-rear-deltoid-raise-with-head-on-bench",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-rear-delt-fly-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bent-over-rear-deltoid-raise-with-head-on-bench-1.png",
+          "ai": false,
+          "sha256": "9f3a4b88b60854a65aa41f60a6b7317da8b2277241ac540c88ea147d0faf4786"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-rear-delt-fly-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bent-over-rear-deltoid-raise-with-head-on-bench-2.png",
+          "ai": false,
+          "sha256": "3430dd340443bfc73f4dc9dacb41eeba262a90e02c452c85eb7ee4e8b12bd6a0"
+        }
+      ]
     },
     {
       "slug": "bulk-db-shrug-db",
       "name": "Kurzhantel Shrugs Kurzhantel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "shoulder-shrugs",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-shrug-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/shoulder-shrugs-1.png",
+          "ai": false,
+          "sha256": "79730391cede2354f3d25dfc44293ab1761e1c120b5b12c177dfa7b0402532dd"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-shrug-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/shoulder-shrugs-2.png",
+          "ai": false,
+          "sha256": "5911a11bf60ae0aecb65fe7ba9e4a6e854eff98e38d2854598598fbaef0a6f3e"
+        }
+      ]
     },
     {
       "slug": "bulk-db-hammer-curl-db",
       "name": "Kurzhantel Hammercurls",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "biceps-hammer-curl-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-hammer-curl-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bicep-hammer-curl-with-dumbbell-1.png",
+          "ai": false,
+          "sha256": "8c8d6f0302e703c9cede5a5c280ab7aa98c331f01dd92847c53365c487ba2a7b"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-hammer-curl-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/bicep-hammer-curl-with-dumbbell-2.png",
+          "ai": false,
+          "sha256": "16cddd9a08b91817608d267e73193151513d8494ddd05ebb2d1824d041c379f0"
+        }
+      ]
     },
     {
       "slug": "bulk-db-concentration-curl-db",
       "name": "Kurzhantel Konzentrationscurls",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "concentration-curls-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-concentration-curl-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0220-relaxation.png",
+          "ai": false,
+          "sha256": "bcadd4a8f70d9e6b354634892ec47d828b5762fbb3c6a6e343356cb3530e1b60"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-concentration-curl-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0220-tension.png",
+          "ai": false,
+          "sha256": "a563accfe6430f1d5865847d0b508d1a0ef3cd83f440f6a9d6ed2a3e592d1d3f"
+        }
+      ]
     },
     {
       "slug": "bulk-db-preacher-curl-single-db",
       "name": "Kurzhantel Preacher Curl einarmig",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "one-arm-preacher-curl-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-preacher-curl-single-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/one-arm-preacher-curl-with-dumbbell-1.png",
+          "ai": false,
+          "sha256": "d3e7d86f3f125cc014d5ab3aa7a0e76c81ca732891334492e510351b2744fe4c"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-preacher-curl-single-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/one-arm-preacher-curl-with-dumbbell-2.png",
+          "ai": false,
+          "sha256": "19f80904b4e284c3e1330d92ddadf539241312a50d6ed4165d4bd66633902ecb"
+        }
+      ]
     },
     {
       "slug": "bulk-db-kickback-tricep-db",
       "name": "Kurzhantel Trizeps Kickback",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "triceps-kickback-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-kickback-tricep-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0204-relaxation.png",
+          "ai": false,
+          "sha256": "d835473fcd8cdb827a73f2943ab64450426440c951f97d78218fa04c06a3077f"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-kickback-tricep-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/dist/png/0204-tension.png",
+          "ai": false,
+          "sha256": "a3943c906882c66c854078d2c8421018052fe562e76b212f322c97acc60f18f2"
+        }
+      ]
     },
     {
       "slug": "bulk-db-oh-tricep-single-db",
       "name": "Kurzhantel Trizeps Überkopf einarmig",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "standing-one-arm-triceps-extension-with-dumbbell",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-db-oh-tricep-single-db/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-one-arm-triceps-extension-with-dumbbell-1.png",
+          "ai": false,
+          "sha256": "1c3dba85b2c0d42b00ef564ddacfe5941e4a8295b46b85755c1e7364c050dade"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-oh-tricep-single-db/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-one-arm-triceps-extension-with-dumbbell-2.png",
+          "ai": false,
+          "sha256": "f47362fe1a5e493ef298d7cfd24398c34ea1ce29d4f82a1d266e5e8e68e4887b"
+        }
+      ]
     },
     {
       "slug": "bulk-db-single-leg-calf-db",
       "name": "Kurzhantel Wadenheben einbeinig",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-farmer-walk-db",
       "name": "Kurzhantel Farmer Walk",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-suitcase-carry-db",
       "name": "Kurzhantel Suitcase Carry",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-renegade-row-db",
       "name": "Kurzhantel Renegade Row (leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-man-maker-db",
       "name": "Kurzhantel Man Maker (leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-devil-press-db",
       "name": "Kurzhantel Devil Press Kurzhantel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-thruster-db",
       "name": "Kurzhantel Thruster Kurzhantel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-single-db-swing",
       "name": "Kurzhantel Swing ein Kurzhantel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-crossover-high",
       "name": "Kabel Crossover hoch",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "cable-crossover",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-high/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/cable-crossover-1.png",
+          "ai": false,
+          "sha256": "3fad7ead0d5041c2b7c7fca6cbf6c5693241e788967167a84388d149262d55b6"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-high/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/cable-crossover-2.png",
+          "ai": false,
+          "sha256": "a345b301679fee8368d918c2510d953eb4df5693058229590d8dc54957412544"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-crossover-low",
       "name": "Kabel Crossover tief",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1296",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-low/0.png",
+          "author": "JackSparrow",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1296/view",
+          "ai": false,
+          "sha256": "a3423e2beed64ddddda733d8c61d925f83acd883dcbe1b76e98602e110363411"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-seated-row-close",
       "name": "Kabel Rudern sitzend eng",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "seated-cable-rows",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-seated-row-close/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-cable-rows-1.png",
+          "ai": false,
+          "sha256": "e8dc9c1f2b13228b923e1570d7422295afd89fda54993c75b15beb9e59f8251f"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-seated-row-close/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-cable-rows-2.png",
+          "ai": false,
+          "sha256": "fd3874cd51d7da943f2d140170041ca4536e42131059d242788a64f00b80e7f8"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-lat-pulldown-wide",
       "name": "Kabel Latzug breit",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "wide-grip-lat-pull-down",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-lat-pull-down-1.png",
+          "ai": false,
+          "sha256": "c6b61f2653d1f0fdb0e1f52beab8482fcffae33dc90fe04bc2729be57a7fe410"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-lat-pull-down-2.png",
+          "ai": false,
+          "sha256": "b3c1a2a0f64eeee0d045ded7779c8beb2ad54bb0a6b7eafc28c3e4038d9fb0b2"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-lat-pulldown-close",
       "name": "Kabel Latzug eng",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "v-bar-pull-down",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-close/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/v-bar-pull-down-1.png",
+          "ai": false,
+          "sha256": "1f0239d61c19aa18abbc79608214b308b073075b751cb526cbb7064e3edca749"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-close/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/v-bar-pull-down-2.png",
+          "ai": false,
+          "sha256": "a2f3f92f2485a2e26579daa1e5288e36419863dab363c7c088603389b5ebe1fc"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-straight-arm-pulldown",
       "name": "Kabel Straight-Arm Pulldown",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "straight-arm-push-down",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/straight-arm-push-down-1.png",
+          "ai": false,
+          "sha256": "ce9a4b72e4497114bec228bea11eaacf34292e2f3c9588e8dbdb0424d734bf80"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/straight-arm-push-down-2.png",
+          "ai": false,
+          "sha256": "7366b533dfd889c8fea5f5159a322cd8027277aaefdf94c594c07b42fcd11dd9"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-face-pull-cable",
       "name": "Kabel Face Pull Kabel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-rope-pushdown",
       "name": "Kabel Seil Trizeps drücken",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "triceps-pushdown-with-rope-and-cable",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-rope-pushdown/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/triceps-pushdown-with-rope-and-cable-1.png",
+          "ai": false,
+          "sha256": "00764cad90818d2b8e1e9bfab0a74cae603e452da4e7083890c1c21ad4f4d031"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-rope-pushdown/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/triceps-pushdown-with-rope-and-cable-2.png",
+          "ai": false,
+          "sha256": "9fc2af33660c035a889aed1e68a13ec1d2da060fd2d296b9cc6697c2b8619a87"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-oh-tricep-cable",
       "name": "Kabel Overhead Trizeps Kabel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-curl-low-cable",
       "name": "Kabel Bizepscurl Kabel niedrig",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "standing-biceps-curl-with-cable",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-curl-low-cable/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-biceps-curl-with-cable-1.png",
+          "ai": false,
+          "sha256": "573a138f3e6273a25cc1afaa97404b5cf65d802027aa0e467c5c2956deb03392"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-curl-low-cable/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-biceps-curl-with-cable-2.png",
+          "ai": false,
+          "sha256": "4422643e50b468917fc70723d5ddbc190d099fcefd3d12968d0f520c36760e03"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-curl-high-cable",
       "name": "Kabel Bizepscurl Kabel hoch",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "high-cable-curls",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-curl-high-cable/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/high-cable-curls-1.png",
+          "ai": false,
+          "sha256": "a8752cf95c283fcb6069f1ff6fa0f99acb02a594ae8c227ce769c2ac5b3229a1"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-curl-high-cable/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/high-cable-curls-2.png",
+          "ai": false,
+          "sha256": "0dfcf63536a0175dbfdae32f53201b704fbeea5a30fd537d49e410b7d3aa4563"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-woodchop-down",
       "name": "Kabel Woodchop hoch-niedrig",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-woodchop-up",
       "name": "Kabel Woodchop niedrig-hoch",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-pallof-cable",
       "name": "Kabel Pallof Press Kabel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1194",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-pallof-cable/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1194/view",
+          "ai": true,
+          "sha256": "c0fc0319957702a8a5bbc7a04cd9ceda6a0f95098711544426c2934d22940d70"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-hip-abduction-cable",
       "name": "Kabel Hip Abduction Kabel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-glute-kickback-cable",
       "name": "Kabel Kickback Gesäß Kabel",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "one-legged-cable-kickback",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-cab-glute-kickback-cable/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/one-legged-cable-kickback-1.png",
+          "ai": false,
+          "sha256": "365b288058bf8e85a568ded8215a0c9311941d0581feae7e96be4cbd6e3a9d3a"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-glute-kickback-cable/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/one-legged-cable-kickback-2.png",
+          "ai": false,
+          "sha256": "0c490aa16a0506a7f0e0f97eeda24909793f624f4aa4409c9d2a9f895443e38e"
+        }
+      ]
     },
     {
       "slug": "bulk-cab-goblet-cable-squat",
       "name": "Kabel Kniebeuge mit Kabel (Zack)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-lunge-cable",
       "name": "Kabel Ausfallschritt Kabel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-cab-rotation-stand-cable",
       "name": "Kabel Rotation Stehen Kabel",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-goblet-squat-kb",
       "name": "Kettlebell Goblet Squat",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-tgu-segment-kb",
       "name": "Kettlebell Turkish Get-Up (Teil)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-clean-kb",
       "name": "Kettlebell Clean",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-snatch-single-kb",
       "name": "Kettlebell Snatch einarmig",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-push-press-kb",
       "name": "Kettlebell Push Press",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-front-squat-double-kb",
       "name": "Kettlebell Front Squat zwei KB",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-military-press-kb",
       "name": "Kettlebell Military Press ein KB",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-windmill-kb",
       "name": "Kettlebell Windmill",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-figure-eight-kb",
       "name": "Kettlebell Figure-8",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-sumo-deadlift-kb",
       "name": "Kettlebell Deadlift Sumo KB",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1612",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-kb-sumo-deadlift-kb/0.jpg",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1612/view",
+          "ai": false,
+          "sha256": "8e19ce7166b309fc65dffc41887d9d8c8236dbb3e27ba2e980008eb2d7a82e7a"
+        }
+      ]
     },
     {
       "slug": "bulk-kb-bent-row-kb",
       "name": "Kettlebell Bent Row KB",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-gorilla-row-kb",
       "name": "Kettlebell Gorilla Row",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-goblet-march-kb",
       "name": "Kettlebell Goblet March",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-halos-kb",
       "name": "Kettlebell Halos",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-kb-around-body-kb",
       "name": "Kettlebell Around the Body",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-squat-band",
       "name": "Band Mooring Squat",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "squats-with-exercise-bands",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-band-squat-band/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/squats-with-exercise-bands-1.png",
+          "ai": false,
+          "sha256": "c82f1eab0fead92ca63ac26587888f5c8a2891198d095cde825810612a77529b"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-squat-band/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/squats-with-exercise-bands-2.png",
+          "ai": false,
+          "sha256": "c65a32ecabf5a3c56cc6d0805b0590da4b0eddfccf7cd07a0fe2d4532736022d"
+        }
+      ]
     },
     {
       "slug": "bulk-band-chest-press-band",
       "name": "Band Chest Press stehend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-row-band-double",
       "name": "Band Rudern mit Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-face-pull-band",
       "name": "Band Face Pull Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-monster-walk-band",
       "name": "Band Monster Walk",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-kickback-glute-band",
       "name": "Band Klappmesser Kick",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1613",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-band-kickback-glute-band/0.jpg",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1613/view",
+          "ai": false,
+          "sha256": "95e15bab112a9b9b3901068c56dfcd542a8b3f021f9900679bdc916db57652ff"
+        }
+      ]
     },
     {
       "slug": "bulk-band-oh-tricep-band",
       "name": "Band Trizeps Extension über Kopf",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-curl-band-stand",
       "name": "Band Bizepscurl Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-lateral-band",
       "name": "Band Seitheben Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-gm-band",
       "name": "Band Good Morning Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-dead-bug-band",
       "name": "Band Dead Bug mit Band",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-band-pallof-kneel-band",
       "name": "Band Pallof Band kniend",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-push-up-wide",
       "name": "Eigengewicht Liegestütze breit",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-push-up-archer",
       "name": "Eigengewicht Liegestütze Archer (leicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-pseudo-planche-lean",
       "name": "Eigengewicht Pseudo Planche Lean",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-parallel-bar-dip",
       "name": "Eigengewicht Dips Barren",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "chest-dips",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bw-parallel-bar-dip/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/chest-dips-1.png",
+          "ai": false,
+          "sha256": "545f3cf406d5d8f0e25e8e2c4833404859b555494bd73fef6880f0c6d1c560a0"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-parallel-bar-dip/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/chest-dips-2.png",
+          "ai": false,
+          "sha256": "fe461bbfe7b4a1de7549ea810f0c6293ca6579670e484b1c1d26388d10cc7c5a"
+        }
+      ]
     },
     {
       "slug": "bulk-bw-chin-up-close",
       "name": "Eigengewicht Chin-up eng",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-pull-up-wide",
       "name": "Eigengewicht Klimmzug breit",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-pull-up-neutral",
       "name": "Eigengewicht Klimmzug Hammer",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-pull-up-typewriter",
       "name": "Eigengewicht Typewriter Pull-up",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-inverted-row-low",
       "name": "Eigengewicht Australische Klimmzüge tief",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "body-row",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bw-inverted-row-low/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/body-row-1.png",
+          "ai": false,
+          "sha256": "d023da7bab878ac1407b89a8efddcca696c81768ac924c14c6746f83e88cf75f"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-inverted-row-low/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/body-row-2.png",
+          "ai": false,
+          "sha256": "afea5d8acb2aaba7acb50812010d6e37869642ed665580114d608ac4cbaa9b9c"
+        }
+      ]
     },
     {
       "slug": "bulk-bw-shrimp-squat-assisted",
       "name": "Eigengewicht Shrimp Squat assistiert",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-cossack-deep-bw",
       "name": "Eigengewicht Dragon Squat (Cossack tief)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-nordic-assisted-bw",
       "name": "Eigengewicht Nordic Curl assistiert",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-single-calf-bw",
       "name": "Eigengewicht Single Leg Calf Raise",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-handstand-wall-hold",
       "name": "Eigengewicht Handstand Hold Wand",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-crow-prep-bw",
       "name": "Eigengewicht Crow Pose Prep",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bw-hanging-leg-raise",
       "name": "Eigengewicht Hängende Beinheben",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "979",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-bw-hanging-leg-raise/0.png",
+          "author": "",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/979/view",
+          "ai": true,
+          "sha256": "4df14330ed634829616807854242f3fa9de218a27622746e7e38cda74bbb84b6"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-leg-press",
       "name": "Gerät Beinpresse",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "leg-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-leg-press/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/leg-press-1.png",
+          "ai": false,
+          "sha256": "efa6c677ab45d6307df7c5620fd45a344b0edca3da1bba775123b51dc161910d"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-leg-press/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/leg-press-2.png",
+          "ai": false,
+          "sha256": "eeb96924bf18fc341ee81356a8755df2a14cb00565e13cb9e2e294e38a7d6e32"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-leg-extension",
       "name": "Gerät Beinstrecker",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "leg-extensions",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-leg-extension/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/leg-extensions-1.png",
+          "ai": false,
+          "sha256": "ac34dcdf616e0ccc4b81fb4dc894f8dd79a6dbb535b9986baa3bb7e3a590d70d"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-leg-extension/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/leg-extensions-2.png",
+          "ai": false,
+          "sha256": "7e2dc46177dbbee65fb4eef4294a810bb9bfab6df69f05b55a06f65a72e2f4af"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-lying-leg-curl",
       "name": "Gerät Beinbeuger liegend",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "lying-leg-curl-machine",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-lying-leg-curl/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-leg-curl-machine-1.png",
+          "ai": false,
+          "sha256": "43bc68c6d74e0b3075a842626eb16391eb63bde185319d9fa4c50860edf1793d"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-lying-leg-curl/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/lying-leg-curl-machine-2.png",
+          "ai": false,
+          "sha256": "8b44113681a75e48b273d13fd7b8fd6bd9e893d195547545dc1c1fcd8cb4e7b3"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-lat-machine",
       "name": "Gerät Latzug Maschine",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "wide-grip-lat-pull-down",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-lat-machine/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-lat-pull-down-1.png",
+          "ai": false,
+          "sha256": "c6b61f2653d1f0fdb0e1f52beab8482fcffae33dc90fe04bc2729be57a7fe410"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-lat-machine/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/wide-grip-lat-pull-down-2.png",
+          "ai": false,
+          "sha256": "b3c1a2a0f64eeee0d045ded7779c8beb2ad54bb0a6b7eafc28c3e4038d9fb0b2"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-chest-press-machine",
       "name": "Gerät Brustpresse sitzend",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "machine-bench-press",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-chest-press-machine/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/machine-bench-press-1.png",
+          "ai": false,
+          "sha256": "ef79175f8b172e68fd5453a72ef42871215c526f23f69dde4f14f592d48d4d24"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-chest-press-machine/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/machine-bench-press-2.png",
+          "ai": false,
+          "sha256": "b18e259137ffcef1fb15b19886716278f2a0f0e2935fb1c1881e87f0a84a857f"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-shoulder-press-machine",
       "name": "Gerät Schulterpresse Maschine",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "seated-shoulder-press-machine",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-shoulder-press-machine/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-shoulder-press-machine-1.png",
+          "ai": false,
+          "sha256": "342e6efa21eadc9ded31b01eb19c66ba3bd6be33f4ce92518b0bfffe21b6ae10"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-shoulder-press-machine/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/seated-shoulder-press-machine-2.png",
+          "ai": false,
+          "sha256": "bbc96fdfbb26f27fa70dc900d30ff84af9c44ab864506575ebe725bd1d0846d7"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-row-machine",
       "name": "Gerät Rudern Maschine",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1725",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-row-machine/0.png",
+          "author": "barry",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1725/view",
+          "ai": false,
+          "sha256": "7ed079371488bc15515239e1f0d144db50f1b237c95a1e6238a797df2cf5a5f8"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-hack-squat",
       "name": "Gerät Hackenschmidt Kniebeuge",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "hack-squat-machine",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-hack-squat/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/hack-squat-machine-1.png",
+          "ai": false,
+          "sha256": "8b1e2b476db97260a12df1c0d1ec1aff58455a1b06cdb29bf4ec6e9fa1a40934"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-hack-squat/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/hack-squat-machine-2.png",
+          "ai": false,
+          "sha256": "8b1e2b476db97260a12df1c0d1ec1aff58455a1b06cdb29bf4ec6e9fa1a40934"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-calf-machine-stand",
       "name": "Gerät Wadenmaschine stehend",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "standing-calf-raises-using-machine",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-calf-machine-stand/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-calf-raises-using-machine-1.png",
+          "ai": false,
+          "sha256": "7cbb2bcf872404617d51f5a90b94fab03d85648b29d155fa1e989a5c077a283e"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-calf-machine-stand/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/standing-calf-raises-using-machine-2.png",
+          "ai": false,
+          "sha256": "4ea653d5d714ff587a65587a8e7a13a53b4ca3a98e8e0f19b5c44606a10ed94a"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-adductor-machine",
       "name": "Gerät Adduktoren Maschine",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "thigh-adductor",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-adductor-machine/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/thigh-adductor-1.png",
+          "ai": false,
+          "sha256": "f16f6e35763a01dd5ca38c2a6b36ebc66e085007b85446d5ed04d546724a141b"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-adductor-machine/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/thigh-adductor-2.png",
+          "ai": false,
+          "sha256": "55819d6d5d4ffcfe98d5cf2a4ff708685b62cf131eb04befe65ef052739a2fff"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-abductor-machine",
       "name": "Gerät Abduktoren Maschine",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "thigh-abductor",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-abductor-machine/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/thigh-abductor-1.png",
+          "ai": false,
+          "sha256": "55819d6d5d4ffcfe98d5cf2a4ff708685b62cf131eb04befe65ef052739a2fff"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-abductor-machine/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/thigh-abductor-2.png",
+          "ai": false,
+          "sha256": "f16f6e35763a01dd5ca38c2a6b36ebc66e085007b85446d5ed04d546724a141b"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-pec-deck",
       "name": "Gerät Butterfly (Pec Deck)",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "butterfly-machine",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-pec-deck/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/butterfly-machine-1.png",
+          "ai": false,
+          "sha256": "6cf64f9743c02e36e79af4fa1a70debaeed73ecb3894559abef2ffc272b1ed1b"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-pec-deck/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/butterfly-machine-2.png",
+          "ai": false,
+          "sha256": "d18717aa3d071e58902c6aabe3f494b0a74d2155f4e461bc943dd7a40c26d59a"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-back-extension-bench",
       "name": "Gerät Hyperextension Rücken",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "everkinetic",
+      "sourceId": "hyperextensions",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-mach-back-extension-bench/0.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/hyperextensions-1.png",
+          "ai": false,
+          "sha256": "953f8458d37bc99cac08bcda21cbbbb3164e56a28741f5c7abf0e44b996a40d0"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-back-extension-bench/1.png",
+          "author": "Greg Priday, Frank Paczynski",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://github.com/everkinetic/data/blob/master/src/images-web/hyperextensions-2.png",
+          "ai": false,
+          "sha256": "bbe5f590b62e0fecb0969332401cb8618bfc0df26a177c0887ade6f145f2ce7b"
+        }
+      ]
     },
     {
       "slug": "bulk-mach-ab-crunch-machine",
       "name": "Gerät Bauchmaschine Crunch",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-dead-bug-slow",
       "name": "Dead Bug langsam",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-bird-dog-pause",
       "name": "Bird Dog Pause",
-      "sourceId": null,
-      "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "source": "wger",
+      "sourceId": "1572",
+      "confidence": "high",
+      "frames": [
+        {
+          "file": "/exercise-frames/bulk-core-bird-dog-pause/0.png",
+          "author": "Settebello",
+          "license": "CC-BY-SA-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://wger.de/de/exercise/1572/view",
+          "ai": false,
+          "sha256": "1d051dd4d38df73c4f83adaff08845fc0a354ce3727a93b65dad654bd92a3172"
+        }
+      ]
     },
     {
       "slug": "bulk-core-side-plank-clam",
       "name": "Side Plank Clamshell Combo",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-bear-tap",
       "name": "Bear Plank Shoulder Tap",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-hollow-rock",
       "name": "Hollow Rock",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-v-ups",
       "name": "V-Ups",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-russian-twist-bw",
       "name": "Russian Twist ohne Gewicht",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-pallof-iso-bw",
       "name": "Pallof-Iso stehend (Körpergewicht)",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-plank-reach",
       "name": "Plank Reach",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-core-superman-w",
       "name": "Superman W",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-1",
       "name": "Kurzhantel Kombiübung Serie 1",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-2",
       "name": "Kurzhantel Kombiübung Serie 2",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-3",
       "name": "Kurzhantel Kombiübung Serie 3",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-4",
       "name": "Kurzhantel Kombiübung Serie 4",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-5",
       "name": "Kurzhantel Kombiübung Serie 5",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-6",
       "name": "Kurzhantel Kombiübung Serie 6",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-7",
       "name": "Kurzhantel Kombiübung Serie 7",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-8",
       "name": "Kurzhantel Kombiübung Serie 8",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-9",
       "name": "Kurzhantel Kombiübung Serie 9",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-10",
       "name": "Kurzhantel Kombiübung Serie 10",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-11",
       "name": "Kurzhantel Kombiübung Serie 11",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-12",
       "name": "Kurzhantel Kombiübung Serie 12",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-13",
       "name": "Kurzhantel Kombiübung Serie 13",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-14",
       "name": "Kurzhantel Kombiübung Serie 14",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-15",
       "name": "Kurzhantel Kombiübung Serie 15",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-16",
       "name": "Kurzhantel Kombiübung Serie 16",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-17",
       "name": "Kurzhantel Kombiübung Serie 17",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-18",
       "name": "Kurzhantel Kombiübung Serie 18",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-19",
       "name": "Kurzhantel Kombiübung Serie 19",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-20",
       "name": "Kurzhantel Kombiübung Serie 20",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-21",
       "name": "Kurzhantel Kombiübung Serie 21",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-22",
       "name": "Kurzhantel Kombiübung Serie 22",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-23",
       "name": "Kurzhantel Kombiübung Serie 23",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-24",
       "name": "Kurzhantel Kombiübung Serie 24",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-25",
       "name": "Kurzhantel Kombiübung Serie 25",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-26",
       "name": "Kurzhantel Kombiübung Serie 26",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-27",
       "name": "Kurzhantel Kombiübung Serie 27",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-28",
       "name": "Kurzhantel Kombiübung Serie 28",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-29",
       "name": "Kurzhantel Kombiübung Serie 29",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-30",
       "name": "Kurzhantel Kombiübung Serie 30",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-31",
       "name": "Kurzhantel Kombiübung Serie 31",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-32",
       "name": "Kurzhantel Kombiübung Serie 32",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-33",
       "name": "Kurzhantel Kombiübung Serie 33",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-34",
       "name": "Kurzhantel Kombiübung Serie 34",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-35",
       "name": "Kurzhantel Kombiübung Serie 35",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-36",
       "name": "Kurzhantel Kombiübung Serie 36",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-37",
       "name": "Kurzhantel Kombiübung Serie 37",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-38",
       "name": "Kurzhantel Kombiübung Serie 38",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-39",
       "name": "Kurzhantel Kombiübung Serie 39",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-40",
       "name": "Kurzhantel Kombiübung Serie 40",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-41",
       "name": "Kurzhantel Kombiübung Serie 41",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-db-combo-series-42",
       "name": "Kurzhantel Kombiübung Serie 42",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-1",
       "name": "Langhantel Zusatzmuster 1",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-2",
       "name": "Langhantel Zusatzmuster 2",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-3",
       "name": "Langhantel Zusatzmuster 3",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-4",
       "name": "Langhantel Zusatzmuster 4",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-5",
       "name": "Langhantel Zusatzmuster 5",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-6",
       "name": "Langhantel Zusatzmuster 6",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-7",
       "name": "Langhantel Zusatzmuster 7",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-8",
       "name": "Langhantel Zusatzmuster 8",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-9",
       "name": "Langhantel Zusatzmuster 9",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-10",
       "name": "Langhantel Zusatzmuster 10",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-11",
       "name": "Langhantel Zusatzmuster 11",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-12",
       "name": "Langhantel Zusatzmuster 12",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-13",
       "name": "Langhantel Zusatzmuster 13",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-14",
       "name": "Langhantel Zusatzmuster 14",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-15",
       "name": "Langhantel Zusatzmuster 15",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-16",
       "name": "Langhantel Zusatzmuster 16",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-17",
       "name": "Langhantel Zusatzmuster 17",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-18",
       "name": "Langhantel Zusatzmuster 18",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-19",
       "name": "Langhantel Zusatzmuster 19",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-20",
       "name": "Langhantel Zusatzmuster 20",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-21",
       "name": "Langhantel Zusatzmuster 21",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-22",
       "name": "Langhantel Zusatzmuster 22",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-23",
       "name": "Langhantel Zusatzmuster 23",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-24",
       "name": "Langhantel Zusatzmuster 24",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-25",
       "name": "Langhantel Zusatzmuster 25",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-26",
       "name": "Langhantel Zusatzmuster 26",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-27",
       "name": "Langhantel Zusatzmuster 27",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-28",
       "name": "Langhantel Zusatzmuster 28",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-29",
       "name": "Langhantel Zusatzmuster 29",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-30",
       "name": "Langhantel Zusatzmuster 30",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-31",
       "name": "Langhantel Zusatzmuster 31",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-32",
       "name": "Langhantel Zusatzmuster 32",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-33",
       "name": "Langhantel Zusatzmuster 33",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-34",
       "name": "Langhantel Zusatzmuster 34",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-35",
       "name": "Langhantel Zusatzmuster 35",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-36",
       "name": "Langhantel Zusatzmuster 36",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-37",
       "name": "Langhantel Zusatzmuster 37",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     },
     {
       "slug": "bulk-bb-pattern-extra-38",
       "name": "Langhantel Zusatzmuster 38",
+      "source": null,
       "sourceId": null,
       "confidence": "unmapped",
-      "frame0": null,
-      "frame1": null
+      "frames": []
     }
   ]
 }

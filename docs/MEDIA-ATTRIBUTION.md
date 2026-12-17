@@ -2,6 +2,10 @@
 
 **Ziel:** **Rechtssichere Nutzung** fremder und eigener Medien in der App — technische Regeln (`MediaLicense`, Pflichtfelder, keine Anzeige bei Unklarheit) unterstützen genau das; sie ersetzen aber **keine** Prüfung, ob die gewählte Lizenz euren **konkreten Anwendungsfall** (öffentliche App, ggf. kommerziell, Bearbeitung, Weitergabe) abdeckt. **Keine Grauzonen:** Was nicht **eindeutig** erlaubt und dokumentiert ist, gehört **nicht** in die App (`UNCLEAR_DO_NOT_USE` / kein Medium) — **nicht** „irgendwie freigeben“. **Lieber KI-Bild als unsichere Fremdlizenz:** Wenn ein Stock-Motiv **keine** saubere Lizenz hat, **nicht** mit `CLEARED_*` retten — stattdessen (wenn möglich) ein **KI-generiertes** Motiv unter **nachweisbaren** Tool-Bedingungen einpflegen (siehe **I) Schritt 4**); KI ist **kein** Freifahrtschein, aber oft die **klarere** Alternative zu Grauzone-Stock. **Nachvollziehbarkeit:** Das System soll **transparent** sein — **welches** Medium warum angezeigt wird, leitet sich aus **DB-Feldern** und der **dokumentierten** Logik in **E)** ab (keine versteckten Sonderfälle); Pflege und Prüfung sollen anhand von Daten, UI und diesem Dokument **nachvollziehbar** bleiben.
 
+## Selbst gehostete Demonstrationsbilder
+
+Ein Teil der Katalog-Übungen hat ein Standbild oder ein Start-/Endpaar unter `public/exercise-frames/<slug>/`. Die Zuordnung steht in `data/exercise-image-map.json` und wird nur bei hoher Übereinstimmung von Bewegung und Gerät angezeigt. Lizenzen, Autoren und die vollständige Liste stehen in `THIRD_PARTY.md`. Diese Dateien laufen nicht über `ExerciseMedia`.
+
 ## Regeln
 
 1. **Lizenz unklar**  
