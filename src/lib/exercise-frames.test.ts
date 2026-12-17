@@ -20,7 +20,7 @@ describe("exercise image map", () => {
     const slugs = EXERCISE_IMAGE_MAP.exercises.map((entry) => entry.slug);
     assert.equal(slugs.length, catalog.length);
     assert.equal(new Set(slugs).size, slugs.length);
-    assert.equal(catalog.length, 369);
+    assert.equal(catalog.length, 363);
 
     const bySlug = new Map(
       EXERCISE_IMAGE_MAP.exercises.map((entry) => [entry.slug, entry]),

@@ -938,11 +938,6 @@
       ]
     },
     {
-      "slug": "thread-the-needle",
-      "name": "Thread the Needle",
-      "frames": []
-    },
-    {
       "slug": "ninety-ninety-hip-stretch",
       "name": "90/90 Hüftstretch",
       "frames": [
@@ -2425,11 +2420,6 @@
       ]
     },
     {
-      "slug": "frog-stretch-hip",
-      "name": "Frog Stretch (Hüfte innen)",
-      "frames": []
-    },
-    {
       "slug": "bulk-march-in-place",
       "name": "Laufen auf der Stelle",
       "frames": [
@@ -3150,11 +3140,6 @@
           "sha256": "2ac4aa095d006c4bb07aa4a030dd223e0a735c49e88a76fd16d25fd32cf3964b"
         }
       ]
-    },
-    {
-      "slug": "bulk-bb-curl-narrow",
-      "name": "Bizepscurl eng (Langhantel)",
-      "frames": []
     },
     {
       "slug": "bulk-bb-bent-over-row",
@@ -3959,11 +3944,6 @@
           "sha256": "b6786c56d72d523e4a103535c250592b5498b2aa6970227eaf9d0e6915fa5760"
         }
       ]
-    },
-    {
-      "slug": "bulk-db-neutral-press-db",
-      "name": "Kurzhantel Schulterdrücken neutral",
-      "frames": []
     },
     {
       "slug": "bulk-db-lateral-raise-lean-db",
@@ -5452,11 +5432,6 @@
       ]
     },
     {
-      "slug": "bulk-bw-pseudo-planche-lean",
-      "name": "Eigengewicht Pseudo Planche Lean",
-      "frames": []
-    },
-    {
       "slug": "bulk-bw-parallel-bar-dip",
       "name": "Eigengewicht Dips Barren",
       "frames": [
@@ -5877,11 +5852,6 @@
           "sha256": "66b2f6277f9247660e35feff8fb02f086f308f7ebf63b47da947d582c2ed8eee"
         }
       ]
-    },
-    {
-      "slug": "bulk-mach-calf-machine-stand",
-      "name": "Gerät Wadenmaschine stehend",
-      "frames": []
     },
     {
       "slug": "bulk-mach-adductor-machine",

@@ -961,30 +961,6 @@ export const BULK_CATALOG_EXERCISES: CatalogExercise[] = [
     "isTimeBased": false
   },
   {
-    "name": "Bizepscurl eng (Langhantel)",
-    "slug": "bulk-bb-curl-narrow",
-    "description": "Bizepscurl eng mit Langhantel: Technik vor Last, Spotter/Safety wo nötig.",
-    "difficulty": "INTERMEDIATE",
-    "exerciseType": "STRENGTH",
-    "equipment": [
-      "BARBELL"
-    ],
-    "primaryMuscles": [
-      "BICEPS"
-    ],
-    "secondaryMuscles": [
-      "FOREARMS"
-    ],
-    "cautionPainZones": [
-      "ELBOW"
-    ],
-    "repMin": 8,
-    "repMax": 15,
-    "defaultSets": 3,
-    "defaultRestSec": 75,
-    "isTimeBased": false
-  },
-  {
     "name": "Vorgebeugtes Rudern (Langhantel)",
     "slug": "bulk-bb-bent-over-row",
     "description": "Vorgebeugtes Rudern mit Langhantel: Technik vor Last, Spotter/Safety wo nötig.",
@@ -1832,30 +1808,6 @@ export const BULK_CATALOG_EXERCISES: CatalogExercise[] = [
     "name": "Kurzhantel Schulterdrücken Arnold",
     "slug": "bulk-db-arnold-press-db",
     "description": "Kurzhantel: Schulterdrücken Arnold.",
-    "difficulty": "INTERMEDIATE",
-    "exerciseType": "STRENGTH",
-    "equipment": [
-      "DUMBBELL"
-    ],
-    "primaryMuscles": [
-      "SHOULDERS"
-    ],
-    "secondaryMuscles": [
-      "TRICEPS"
-    ],
-    "cautionPainZones": [
-      "SHOULDER"
-    ],
-    "repMin": 8,
-    "repMax": 15,
-    "defaultSets": 3,
-    "defaultRestSec": 90,
-    "isTimeBased": false
-  },
-  {
-    "name": "Kurzhantel Schulterdrücken neutral",
-    "slug": "bulk-db-neutral-press-db",
-    "description": "Kurzhantel: Schulterdrücken neutral.",
     "difficulty": "INTERMEDIATE",
     "exerciseType": "STRENGTH",
     "equipment": [
@@ -3474,32 +3426,6 @@ export const BULK_CATALOG_EXERCISES: CatalogExercise[] = [
     "isTimeBased": false
   },
   {
-    "name": "Eigengewicht Pseudo Planche Lean",
-    "slug": "bulk-bw-pseudo-planche-lean",
-    "description": "Ohne Zusatzgewicht: Pseudo Planche Lean.",
-    "difficulty": "INTERMEDIATE",
-    "exerciseType": "STRENGTH",
-    "equipment": [
-      "NONE"
-    ],
-    "primaryMuscles": [
-      "SHOULDERS"
-    ],
-    "secondaryMuscles": [
-      "CHEST",
-      "CORE_ABS"
-    ],
-    "cautionPainZones": [
-      "WRIST",
-      "SHOULDER"
-    ],
-    "repMin": 8,
-    "repMax": 15,
-    "defaultSets": 3,
-    "defaultRestSec": 60,
-    "isTimeBased": false
-  },
-  {
     "name": "Eigengewicht Dips Barren",
     "slug": "bulk-bw-parallel-bar-dip",
     "description": "Ohne Zusatzgewicht: Dips Barren.",
@@ -4011,29 +3937,6 @@ export const BULK_CATALOG_EXERCISES: CatalogExercise[] = [
     "cautionPainZones": [
       "KNEE",
       "LOWER_BACK"
-    ],
-    "repMin": 8,
-    "repMax": 15,
-    "defaultSets": 3,
-    "defaultRestSec": 75,
-    "isTimeBased": false
-  },
-  {
-    "name": "Gerät Wadenmaschine stehend",
-    "slug": "bulk-mach-calf-machine-stand",
-    "description": "Maschine: Wadenmaschine stehend, Sitzhöhe und Range einstellen.",
-    "difficulty": "INTERMEDIATE",
-    "exerciseType": "STRENGTH",
-    "equipment": [
-      "MACHINES"
-    ],
-    "primaryMuscles": [
-      "CALVES"
-    ],
-    "secondaryMuscles": [],
-    "cautionPainZones": [
-      "ANKLE",
-      "KNEE"
     ],
     "repMin": 8,
     "repMax": 15,
