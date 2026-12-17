@@ -28,7 +28,7 @@ body {
 /* Demonstration pose sequence: only the active frame is visible; neighbours crossfade. */
 .exercise-frame {
   opacity: 0;
-  transition: opacity 320ms ease-in-out;
+  transition: opacity var(--frame-fade, 320ms) ease-in-out;
 }
 
 .exercise-frame.is-active {

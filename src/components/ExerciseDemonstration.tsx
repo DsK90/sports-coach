@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type React from "react";
 import type { ClearedFrames } from "@/lib/exercise-frames";
 
 type Props = {
@@ -9,8 +10,23 @@ type Props = {
   name: string;
 };
 
-/** Time each pose stays on screen; the opacity transition blends neighbours. */
-export const FRAME_MS = 520;
+/** One full ping-pong loop takes about this long, whatever the pose count. */
+export const LOOP_MS = 2400;
+
+/**
+ * Time each pose stays on screen. More poses get shorter steps so the
+ * loop speed stays the same: 2 poses 700 ms, 3 poses 600 ms, 5 poses 300 ms.
+ */
+export function frameMs(count: number): number {
+  const steps = pingPong(count).length;
+  if (steps < 2) return 0;
+  return Math.min(700, Math.max(300, Math.round(LOOP_MS / steps)));
+}
+
+/** Crossfade length: most of each step, so neighbouring poses blend smoothly. */
+export function fadeMs(count: number): number {
+  return Math.round(frameMs(count) * 0.8);
+}
 
 /** Ping-pong order: 0,1,2,1 for three frames, 0,1 for two. */
 export function pingPong(count: number): number[] {
@@ -49,9 +65,9 @@ export function ExerciseDemonstration({ frames, name }: Props) {
     if (!animate) return;
     const id = window.setInterval(() => {
       setStep((s) => (s + 1) % sequence.length);
-    }, FRAME_MS);
+    }, frameMs(list.length));
     return () => window.clearInterval(id);
-  }, [animate, sequence.length]);
+  }, [animate, sequence.length, list.length]);
 
   if (!frames || list.length === 0) {
     return (
@@ -94,6 +110,7 @@ export function ExerciseDemonstration({ frames, name }: Props) {
         aria-label={paused ? "Animation fortsetzen" : "Animation anhalten"}
         className="exercise-sequence relative block aspect-[4/3] w-full cursor-pointer bg-neutral-950"
         data-frames={list.length}
+        style={{ "--frame-fade": `${fadeMs(list.length)}ms` } as React.CSSProperties}
       >
         {stack}
       </button>
