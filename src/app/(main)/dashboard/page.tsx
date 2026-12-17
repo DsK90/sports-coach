@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { ACHIEVEMENT_META, xpProgressInLevel } from "@/lib/gamification";
 import prisma from "@/lib/prisma";
 import { ensureDailyPlan } from "@/lib/planning/generate-daily-plan";
 import { computeTrainingStreak } from "@/lib/streak";
+
+export const metadata: Metadata = {
+  title: "Heute",
+};
 
 const PAIN_LABELS: Record<string, string> = {
   NECK: "Nacken",
@@ -18,30 +23,66 @@ const PAIN_LABELS: Record<string, string> = {
   ANKLE: "Sprunggelenk",
 };
 
+const WEEKDAY_LABELS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] as const;
+
+function startOfWeek(now: Date) {
+  const start = new Date(now);
+  const dow = now.getDay();
+  const fromMonday = dow === 0 ? -6 : 1 - dow;
+  start.setDate(now.getDate() + fromMonday);
+  start.setHours(0, 0, 0, 0);
+  return start;
+}
+
+function sameLocalDay(a: Date, b: Date) {
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
 export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user?.id) return null;
   const userId = session.user.id;
+  const now = new Date();
+  const weekStart = startOfWeek(now);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekEnd.getDate() + 7);
 
-  const [plan, recent, streak, goals, profile, sessionsThisWeek, gam, achievements] =
+  const [plan, recent, streak, goals, profile, weekSessions, active, gam, achievements] =
     await Promise.all([
       ensureDailyPlan(userId),
       prisma.workoutSession.findMany({
         where: { userId, status: "COMPLETED" },
         orderBy: { startedAt: "desc" },
-        take: 5,
+        take: 3,
+        include: { plan: { select: { name: true } } },
       }),
       computeTrainingStreak(prisma, userId),
       prisma.trainingGoal.findMany({
         where: { userId, active: true },
         orderBy: { createdAt: "desc" },
-        take: 6,
+        take: 3,
       }),
       prisma.userProfile.findUnique({
         where: { userId },
         include: { painZones: true },
       }),
-      countSessionsThisWeek(userId),
+      prisma.workoutSession.findMany({
+        where: {
+          userId,
+          status: "COMPLETED",
+          startedAt: { gte: weekStart, lt: weekEnd },
+        },
+        select: { startedAt: true },
+      }),
+      prisma.workoutSession.findFirst({
+        where: { userId, status: "IN_PROGRESS" },
+        orderBy: { startedAt: "desc" },
+        select: { id: true, planId: true, plan: { select: { name: true } } },
+      }),
       prisma.userGamification.findUnique({ where: { userId } }),
       prisma.userAchievement.findMany({
         where: { userId },
@@ -51,137 +92,169 @@ export default async function DashboardPage() {
 
   const xpInfo = xpProgressInLevel(gam?.totalXp ?? 0);
   const xpPct = Math.min(100, (xpInfo.xpIntoLevel / xpInfo.xpForNextLevel) * 100);
-
-  const painLabels =
-    profile?.painZones.map((p) => PAIN_LABELS[p.zone] ?? p.zone) ?? [];
+  const painLabels = profile?.painZones.map((p) => PAIN_LABELS[p.zone] ?? p.zone) ?? [];
+  const weekMarks = WEEKDAY_LABELS.map((label, index) => {
+    const day = new Date(weekStart);
+    day.setDate(weekStart.getDate() + index);
+    return {
+      label,
+      trained: weekSessions.some((row) => sameLocalDay(row.startedAt, day)),
+      isToday: sameLocalDay(now, day),
+    };
+  });
+  const sessionsThisWeek = weekSessions.length;
+  const heroName = active?.plan?.name ?? plan.name;
+  const heroMeta = active
+    ? "Offene Session"
+    : `${plan.exercises.length} Übungen`;
+  const primaryHref = active ? `/workout/session/${active.id}` : `/workout/today?planId=${plan.id}`;
+  const primaryLabel = active ? "Training fortsetzen" : "Training starten";
+  const dateLabel = now.toLocaleDateString("de-DE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
   return (
-    <div className="space-y-8">
-      <header>
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-neutral-400 text-sm mt-1">
-          Streak: <span className="text-emerald-400 font-medium">{streak}</span> Tage in Folge ·{" "}
-          <span className="text-neutral-500">
-            diese Woche: {sessionsThisWeek} Session{sessionsThisWeek === 1 ? "" : "s"}
-          </span>
+    <div className="space-y-6">
+      <header className="flex items-end justify-between gap-4">
+        <div>
+          <p className="text-sm capitalize text-neutral-500">{dateLabel}</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight">Heute</h1>
+        </div>
+        <p className="pb-1 text-right text-sm text-neutral-400">
+          <span className="font-semibold text-emerald-400">{streak}</span>
+          <span className="block text-xs text-neutral-500">Tage in Folge</span>
         </p>
       </header>
 
-      <section className="rounded-2xl border border-violet-900/40 bg-violet-950/25 p-4 space-y-3">
-        <h2 className="text-sm font-medium text-violet-200">Level und XP</h2>
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="text-2xl font-bold text-white">Level {xpInfo.level}</p>
-          <p className="text-sm text-neutral-400">{gam?.totalXp ?? 0} XP gesamt</p>
-        </div>
-        <div className="h-2 rounded-full bg-neutral-800 overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-violet-600 to-emerald-500 transition-[width]"
-            style={{ width: `${xpPct}%` }}
-          />
-        </div>
-        <p className="text-xs text-neutral-500">
-          {xpInfo.xpIntoLevel} / {xpInfo.xpForNextLevel} XP bis zur nächsten Stufe · jedes abgeschlossene
-          Training bringt Basis-XP + Bonus pro Satz
-        </p>
-        {achievements.length > 0 && (
-          <div className="pt-2 border-t border-violet-900/30">
-            <p className="text-xs text-neutral-500 mb-2">Abzeichen</p>
-            <ul className="flex flex-wrap gap-2">
-              {achievements.map((a) => {
-                const meta = ACHIEVEMENT_META[a.key];
-                return (
-                  <li
-                    key={a.id}
-                    title={meta?.description ?? a.key}
-                    className="text-lg px-2 py-1 rounded-lg bg-neutral-900 border border-neutral-700"
-                  >
-                    {meta?.icon ?? "🏆"}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-      </section>
-
-      {goals.length > 0 && (
-        <section className="rounded-2xl border border-neutral-800 bg-neutral-900/30 p-4">
-          <h2 className="text-sm font-medium text-neutral-300 mb-2">Aktive Ziele</h2>
-          <ul className="text-sm space-y-1">
-            {goals.map((g) => (
-              <li key={g.id}>
-                <span className="text-neutral-200">{g.title}</span>
-                {g.description && (
-                  <span className="text-neutral-500"> — {g.description}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {painLabels.length > 0 && (
-        <section className="rounded-2xl border border-amber-900/40 bg-amber-950/20 p-4">
-          <h2 className="text-sm font-medium text-amber-200/90 mb-2">Schmerz-/Schonzonen</h2>
-          <p className="text-sm text-neutral-400">{painLabels.join(", ")}</p>
-          <p className="text-xs text-neutral-600 mt-2">
-            Die Planung blendet passende Übungen zurück oder wählt Alternativen.
-          </p>
-        </section>
-      )}
-
-      <section className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4 space-y-3">
-        <h2 className="text-sm font-medium text-neutral-300">Heutiges Training</h2>
-        <p className="text-lg font-medium">{plan.name}</p>
-        <p className="text-sm text-neutral-500">
-          {plan.exercises.length} Übungen · regelbasiert mit deinem Equipment
-        </p>
-        <Link
-          href={`/workout/today?planId=${plan.id}`}
-          className="inline-flex rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-3 font-medium"
-        >
-          Training starten
-        </Link>
-      </section>
-
-      <section>
-        <h2 className="text-sm font-medium text-neutral-400 mb-2">Letzte Sessions</h2>
-        <ul className="space-y-2 text-sm">
-          {recent.length === 0 && (
-            <li className="text-neutral-500">Noch keine abgeschlossenen Trainings.</li>
-          )}
-          {recent.map((s) => (
-            <li key={s.id} className="flex justify-between border-b border-neutral-800 py-2">
-              <span>{s.startedAt.toLocaleDateString("de-DE")}</span>
-              <span className="text-neutral-500">
-                {s.perceivedDifficulty != null ? `RPE Ø ${s.perceivedDifficulty}` : "—"}
+      <section aria-label="Diese Woche" className="space-y-2">
+        <ol className="grid grid-cols-7 gap-1.5">
+          {weekMarks.map((day) => (
+            <li key={day.label} className="text-center">
+              <span
+                className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium ${
+                  day.trained
+                    ? "bg-emerald-500 text-neutral-950"
+                    : "bg-neutral-900 text-neutral-500"
+                } ${day.isToday && !day.trained ? "ring-1 ring-emerald-500/80 text-neutral-200" : ""}`}
+              >
+                {day.label}
               </span>
             </li>
           ))}
-        </ul>
-        <Link href="/history" className="text-sm text-emerald-400 mt-3 inline-block">
-          Zur Historie →
+        </ol>
+        <p className="text-xs text-neutral-500">
+          {sessionsThisWeek === 0
+            ? "Diese Woche noch kein Training"
+            : sessionsThisWeek === 1
+              ? "1 Training diese Woche"
+              : `${sessionsThisWeek} Trainings diese Woche`}
+        </p>
+      </section>
+
+      <section className="rounded-3xl border border-neutral-800 bg-neutral-900/70 p-5 space-y-4">
+        <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+          {active ? "Laufendes Training" : "Nächstes Training"}
+        </p>
+        <div>
+          <h2 className="text-2xl font-semibold leading-tight">{heroName}</h2>
+          <p className="mt-1 text-sm text-neutral-400">{heroMeta}</p>
+        </div>
+        <Link
+          href={primaryHref}
+          className="flex min-h-14 w-full items-center justify-center rounded-2xl bg-emerald-500 text-lg font-semibold text-neutral-950 hover:bg-emerald-400"
+        >
+          {primaryLabel}
         </Link>
+        {active && active.planId !== plan.id ? (
+          <Link
+            href={`/workout/today?planId=${plan.id}`}
+            className="block text-center text-sm text-neutral-500 hover:text-neutral-300"
+          >
+            Stattdessen heutiges Training
+          </Link>
+        ) : null}
+      </section>
+
+      <section className="grid grid-cols-2 gap-3">
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
+          <p className="text-xs text-neutral-500">Level {xpInfo.level}</p>
+          <p className="text-lg font-semibold">{gam?.totalXp ?? 0} XP</p>
+          <div className="h-1.5 overflow-hidden rounded-full bg-neutral-800">
+            <div className="h-full bg-emerald-500" style={{ width: `${xpPct}%` }} />
+          </div>
+        </div>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4">
+          <p className="text-xs text-neutral-500">Ziele</p>
+          {goals.length === 0 ? (
+            <p className="mt-2 text-sm text-neutral-400">Noch keine aktiven Ziele.</p>
+          ) : (
+            <ul className="mt-2 space-y-1 text-sm text-neutral-200">
+              {goals.map((goal) => (
+                <li key={goal.id} className="truncate">
+                  {goal.title}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {painLabels.length > 0 ? (
+        <p className="rounded-2xl border border-amber-900/40 bg-amber-950/20 px-4 py-3 text-sm text-amber-100/90">
+          Schonzonen: {painLabels.join(", ")}
+        </p>
+      ) : null}
+
+      {achievements.length > 0 ? (
+        <ul className="flex flex-wrap gap-2" aria-label="Abzeichen">
+          {achievements.map((badge) => {
+            const meta = ACHIEVEMENT_META[badge.key];
+            return (
+              <li
+                key={badge.id}
+                title={meta?.description ?? badge.key}
+                className="rounded-xl border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-lg"
+              >
+                {meta?.icon ?? "🏆"}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+
+      <section className="space-y-2">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-sm font-medium text-neutral-300">Zuletzt</h2>
+          <Link href="/history" className="text-sm text-emerald-400">
+            Historie
+          </Link>
+        </div>
+        {recent.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-neutral-800 px-4 py-6 text-sm text-neutral-500">
+            Noch kein abgeschlossenes Training. Der erste Satz zählt.
+          </p>
+        ) : (
+          <ul className="divide-y divide-neutral-800 overflow-hidden rounded-2xl border border-neutral-800">
+            {recent.map((row) => (
+              <li key={row.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                <span>
+                  <span className="block text-neutral-200">
+                    {row.plan?.name ?? "Training"}
+                  </span>
+                  <span className="text-xs text-neutral-500">
+                    {row.startedAt.toLocaleDateString("de-DE", { dateStyle: "medium" })}
+                  </span>
+                </span>
+                <span className="text-neutral-500">
+                  {row.perceivedDifficulty != null ? `RPE ${row.perceivedDifficulty}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );
-}
-
-async function countSessionsThisWeek(userId: string) {
-  const now = new Date();
-  const start = new Date(now);
-  const dow = now.getDay();
-  const fromMonday = dow === 0 ? -6 : 1 - dow;
-  start.setDate(now.getDate() + fromMonday);
-  start.setHours(0, 0, 0, 0);
-  const end = new Date(start);
-  end.setDate(end.getDate() + 7);
-
-  return prisma.workoutSession.count({
-    where: {
-      userId,
-      status: "COMPLETED",
-      startedAt: { gte: start, lt: end },
-    },
-  });
 }

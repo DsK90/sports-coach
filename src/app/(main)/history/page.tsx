@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/auth";
+import { ProfileBackLink } from "@/components/profile-back-link";
 import prisma from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Historie",
+};
 
 export default async function HistoryPage() {
   const session = await auth();
@@ -17,10 +23,13 @@ export default async function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Historie</h1>
+      <ProfileBackLink />
+      <h1 className="text-3xl font-semibold tracking-tight">Historie</h1>
       <ul className="space-y-3 text-sm">
         {rows.length === 0 && (
-          <li className="text-neutral-500">Noch keine abgeschlossenen Trainings.</li>
+          <li className="rounded-2xl border border-dashed border-neutral-800 px-4 py-8 text-center text-neutral-500">
+            Noch keine abgeschlossenen Trainings.
+          </li>
         )}
         {rows.map((r) => (
           <li key={r.id}>

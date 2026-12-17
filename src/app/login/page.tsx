@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "./LoginForm";
 import { Suspense } from "react";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
+
+export const metadata: Metadata = {
+  title: "Anmelden",
+  description: "Melde dich bei Sports Coach an, um dein heutiges Training zu öffnen.",
+  robots: { index: false, follow: false },
+};
 
 type Props = { searchParams: Promise<{ notice?: string }> };
 

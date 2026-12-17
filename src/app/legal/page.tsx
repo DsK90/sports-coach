@@ -3,9 +3,11 @@ import Link from "next/link";
 import { getLegalOperatorBlock } from "@/lib/legal-content";
 
 export const metadata: Metadata = {
-  title: "Rechtliches & Hinweise | Sports Coach",
+  title: "Rechtliches & Hinweise",
   description:
-    "Gesundheitshinweise, Datenschutz, Impressum, Medien — Sports Coach",
+    "Gesundheitshinweise, Datenschutz, Impressum und Mediennachweise von Sports Coach.",
+  alternates: { canonical: "/legal" },
+  robots: { index: true, follow: true },
 };
 
 export default function LegalPage() {

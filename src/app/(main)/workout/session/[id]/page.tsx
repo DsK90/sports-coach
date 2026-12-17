@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
+import type { PlanSegment } from "@prisma/client";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import type { PlanSegment } from "@prisma/client";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { exerciseForClientComponent } from "@/lib/exercise-client";
@@ -14,6 +15,10 @@ import {
   clampSetsPerExercise,
 } from "@/lib/training-preferences";
 import { WorkoutRunner } from "./WorkoutRunner";
+
+export const metadata: Metadata = {
+  title: "Training",
+};
 
 type Props = { params: Promise<{ id: string }> };
 

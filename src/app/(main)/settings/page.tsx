@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { ProfileBackLink } from "@/components/profile-back-link";
 import prisma from "@/lib/prisma";
 import { RestBetweenSetsForm } from "./RestBetweenSetsForm";
 import { SetsPerExerciseForm } from "./SetsPerExerciseForm";
+
+export const metadata: Metadata = {
+  title: "Einstellungen",
+};
 
 export default async function SettingsPage() {
   const session = await auth();
@@ -18,7 +24,8 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-semibold">Einstellungen</h1>
+      <ProfileBackLink />
+      <h1 className="text-3xl font-semibold tracking-tight">Einstellungen</h1>
 
       <section className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-4 space-y-2">
         <h2 className="text-sm font-medium text-neutral-300">Konto</h2>

@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Programme",
+};
 
 export default async function ProgramsPage() {
   const session = await auth();
@@ -27,33 +32,47 @@ export default async function ProgramsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold">Programme & Pläne</h1>
-        <p className="text-neutral-400 text-sm mt-1">
-          Erstellte Tagespläne, gruppiert nach Wochen-Label. Regelbasierte Pläne erhalten beim
-          Erzeugen ein Label (siehe tägliche Planung).
+        <h1 className="text-3xl font-semibold tracking-tight">Programme</h1>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-400">
+          Tagespläne nach Woche. Ein neuer Plan entsteht, wenn du das Training für den Tag öffnest.
         </p>
       </header>
 
       {orderedKeys.length === 0 ? (
-        <p className="text-neutral-500 text-sm">Noch keine Pläne.</p>
+        <div className="rounded-3xl border border-dashed border-neutral-800 px-5 py-10 text-center">
+          <p className="font-medium">Noch keine Pläne</p>
+          <p className="mt-2 text-sm text-neutral-500">
+            Starte das heutige Training. Der Plan erscheint danach hier.
+          </p>
+          <Link
+            href="/dashboard"
+            className="mt-5 inline-flex min-h-12 items-center justify-center rounded-2xl bg-emerald-500 px-5 font-semibold text-neutral-950"
+          >
+            Zu Heute
+          </Link>
+        </div>
       ) : (
         <ul className="space-y-6">
           {orderedKeys.map((label) => (
             <li key={label}>
-              <h2 className="text-sm font-medium text-emerald-400/90 mb-2">{label}</h2>
-              <ul className="space-y-2 text-sm border border-neutral-800 rounded-xl p-3 bg-neutral-900/30">
+              <h2 className="mb-2 text-xs font-medium uppercase tracking-wider text-neutral-500">
+                {label}
+              </h2>
+              <ul className="divide-y divide-neutral-800 overflow-hidden rounded-2xl border border-neutral-800">
                 {groups.get(label)!.map((p) => (
-                  <li key={p.id} className="flex justify-between gap-2 text-neutral-300">
-                    <span>{p.name}</span>
-                    <span className="text-neutral-500 shrink-0">
+                  <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                    <span className="text-neutral-100">{p.name}</span>
+                    <span className="shrink-0 text-right text-xs text-neutral-500">
                       {p.scheduledFor
                         ? p.scheduledFor.toLocaleDateString("de-DE", {
                             dateStyle: "medium",
                           })
-                        : "—"}
-                      {p._count.sessions > 0 && (
-                        <span className="ml-2">· {p._count.sessions} Session(s)</span>
-                      )}
+                        : "Ohne Datum"}
+                      {p._count.sessions > 0 ? (
+                        <span className="mt-0.5 block">
+                          {p._count.sessions} {p._count.sessions === 1 ? "Session" : "Sessions"}
+                        </span>
+                      ) : null}
                     </span>
                   </li>
                 ))}
@@ -62,12 +81,6 @@ export default async function ProgramsPage() {
           ))}
         </ul>
       )}
-
-      <p className="text-xs text-neutral-600">
-        <Link href="/progress" className="text-emerald-500/90">
-          ← Fortschritt
-        </Link>
-      </p>
     </div>
   );
 }

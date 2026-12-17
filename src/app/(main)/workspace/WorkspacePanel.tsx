@@ -2,6 +2,7 @@
 
 import { useCallback, useState, useTransition } from "react";
 import { saveWorkspaceScratchpad } from "@/actions/workspace";
+import { ProfileBackLink } from "@/components/profile-back-link";
 
 type Props = {
   initialContent: string;
@@ -25,8 +26,9 @@ export function WorkspacePanel({ initialContent }: Props) {
 
   return (
     <div className="space-y-6">
+      <ProfileBackLink />
       <header>
-        <h1 className="text-2xl font-semibold">Arbeitsraum</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Arbeitsraum</h1>
         <p className="text-sm text-neutral-500 mt-1 max-w-prose">
           Notizen und Ideen zu Training, App oder Projekt. Text wird in deiner Datenbank gespeichert.
         </p>

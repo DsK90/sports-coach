@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Sports Coach",
     short_name: "SportsCoach",
-    description: "Persönliches Training, Pläne und Fortschritt",
+    description:
+      "Tagesplan, Satz-Logging und Fortschritt. Klar auf dem Handy, mitten im Gym.",
     start_url: "/",
     display: "standalone",
     theme_color: "#0a0a0a",

@@ -24,7 +24,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 py-3 font-medium"
+      className="min-h-14 w-full rounded-2xl bg-emerald-500 text-base font-semibold text-neutral-950 hover:bg-emerald-400 disabled:opacity-50"
     >
       {pending ? "…" : "Training starten"}
     </button>
@@ -44,7 +44,7 @@ export function WorkoutStartPainForm({
   return (
     <div className="space-y-6 max-w-lg mx-auto">
       <header>
-        <h1 className="text-xl font-semibold">Vor dem Start</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Vor dem Start</h1>
         <p className="text-sm text-neutral-500 mt-1">
           Schmerz- oder Problemzonen für heute — wir speichern sie im Profil und für diese Session.
           Ohne Auswahl = keine markierten Zonen.
@@ -63,7 +63,7 @@ export function WorkoutStartPainForm({
             {PAINS.map((p) => (
               <label
                 key={p.v}
-                className="flex items-center gap-2 text-sm border border-neutral-700 rounded-full px-3 py-1 cursor-pointer hover:bg-neutral-900"
+                className="flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border border-neutral-700 px-4 py-3 text-sm hover:bg-neutral-900"
               >
                 <input
                   type="checkbox"
