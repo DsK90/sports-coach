@@ -25,29 +25,53 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Two demonstration frames. The top frame starts hidden and eases in. */
-@keyframes exercise-frame-crossfade {
-  0%,
-  35% {
+/* Demonstration pose sequence: only the active frame is visible; neighbours crossfade. */
+.exercise-frame {
+  opacity: 0;
+}
+
+/* Base pose (or a still) is always fully opaque. */
+.exercise-frame.is-base {
+  opacity: 1;
+}
+
+/* Only the top pose fades, over the fully opaque base pose: no background dip.
+   Cycle: fade in 0.9 s, hold 1 s, fade out 0.9 s, hold 1 s. Starts immediately. */
+.exercise-frame.is-top {
+  opacity: 0;
+  animation: exercise-top-loop 3800ms linear infinite;
+}
+
+@keyframes exercise-top-loop {
+  0% {
     opacity: 0;
+    animation-timing-function: ease-in-out;
   }
-  50%,
-  85% {
+  23.684% {
     opacity: 1;
+    animation-timing-function: linear;
+  }
+  50% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  73.684% {
+    opacity: 0;
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
   }
 }
 
-.exercise-frame-b {
-  opacity: 0;
-  animation: exercise-frame-crossfade 4s ease-in-out infinite;
+.exercise-sequence.is-paused .exercise-frame.is-top {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .exercise-frame-b {
+  .exercise-frame {
+    transition: none;
     animation: none;
-    opacity: 0;
   }
 }
+

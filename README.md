@@ -114,7 +114,7 @@ Eigener Bereich mit **Editor** (Notizen werden pro Nutzer in `WorkspaceScratchpa
 
 Katalog-Bilder/GIFs/Videos: **`docs/MEDIA-ATTRIBUTION.md`**. Kurz: bei unklarer Lizenz **keine Anzeige**; wenn Namensnennung nötig ist, **`attributionText` in der DB pflicht** — die App rendert sonst kein Medium. Credits unter dem Medium im **Workout**, im **Detail-Modal** („Attribution / Credits“ / „Herkunft“, nur Text) und gesammelt unter **Navigation → Credits** (`/credits`).
 
-Demonstrationsbilder liegen nur dann unter `public/exercise-frames/<slug>/`, wenn die Bewegung sicher zu einer freigegebenen Quelle passt. [Everkinetic](https://github.com/everkinetic/data) liefert Start- und Endposition (CC BY-SA 4.0, zwei Einzelbilder, weiche Überblendung). [wger](https://wger.de) liefert ein Standbild, und nur wenn die Bildlizenz CC BY-SA, CC BY oder CC0 ist. Unter dem Bild steht Autor, Lizenz und Quelllink. Ohne sicheren Treffer bleibt der feste Platzhalter „Keine Abbildung“. Fotos aus [free-exercise-db](https://github.com/yuhonas/free-exercise-db) werden nicht ausgeliefert. Zuordnung: **`data/exercise-image-map.json`**. Vollständige Namensnennung: **`THIRD_PARTY.md`**.
+Demonstrationsbilder sind eigene Illustrationen unter `public/exercise-frames/<slug>/` (WebP, ein Standbild oder Start-/Endposition mit weicher Überblendung). Übungen ohne geprüfte Illustration zeigen den festen Platzhalter „Keine Abbildung“. Zuordnung: **`data/exercise-image-map.json`**.
 
 ## Deployment auf eigenem Server (Kurz)
 

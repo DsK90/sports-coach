@@ -1,6 +1,6 @@
 /**
  * Katalog-Seed: Übungen. ExerciseMedia wird geleert.
- * Demonstrationsbilder liegen als Dateien unter public/exercise-frames/ (siehe THIRD_PARTY.md), nicht in der Datenbank.
+ * Demonstrationsbilder liegen als Dateien unter public/exercise-frames/ (siehe data/exercise-image-map.json), nicht in der Datenbank.
  * free-exercise-db-Fotos werden nicht geseedet.
  * Lokal: `npm run db:seed` — Produktion: gebündeltes `seed.run.cjs` via Docker-Entrypoint.
  */

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { useFormStatus } from "react-dom";
 import { registerAction } from "@/actions/auth";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
@@ -21,6 +21,10 @@ function Submit() {
 
 export default function RegisterPage() {
   const [state, formAction] = useActionState(registerAction, {});
+
+  useEffect(() => {
+    if (state.ok) (window as Window & { umami?: { track: (event: string) => void } }).umami?.track("signup");
+  }, [state.ok]);
 
   if (state.ok) {
     return (
