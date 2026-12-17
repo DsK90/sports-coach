@@ -1368,6 +1368,14 @@
         {
           "file": "/exercise-frames/dumbbell-zottman-curl/4.webp",
           "sha256": "3e61a252a6423f486e9cec630a4f3ab723785a9d8da2a7d2b3010fdf7c38daa8"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-zottman-curl/5.webp",
+          "sha256": "10f79bd7616fdcbdab39e07a88efc88e29309838a069fac7d52d0bd150879848"
+        },
+        {
+          "file": "/exercise-frames/dumbbell-zottman-curl/6.webp",
+          "sha256": "19048aeddc146c809062ea9f1cbbf0862b08ffb0b76ec46af305ce610cdf8815"
         }
       ]
     },
