@@ -427,19 +427,23 @@
       "frames": [
         {
           "file": "/exercise-frames/wall-push-up/0.webp",
-          "sha256": "5be0695f0f2c2c4d945426bbffa2aed961e8c662de96a351bdcfa1a1b7747c91"
+          "sha256": "6a5b0b3318a76071535fa06b4350332e15e7dd133ad8513447b69d25ea286cda"
         },
         {
           "file": "/exercise-frames/wall-push-up/1.webp",
-          "sha256": "04c93813049ccf9491f04b65115f833e6fdb0b58121e31281b2c1dbc264fa7c3"
+          "sha256": "4996f184db481710f0b09343a025a247ac083dfbe4fd64b171d6c5c3ca88cc67"
         },
         {
           "file": "/exercise-frames/wall-push-up/2.webp",
-          "sha256": "3392e1cc0563dca8f7bce5388fea8c7262f3bd4b2391996259ed42fc4248d40e"
+          "sha256": "9fa7f178f25e776a6c99d2079e25d19910a88696124e133d5bc58c575c43d853"
         },
         {
           "file": "/exercise-frames/wall-push-up/3.webp",
-          "sha256": "f60e58db4d4ab6a821f53d2c1c1ed9bfc0f8cd53e6c6e901cf23ce796b9aeeb7"
+          "sha256": "027bffb8baabb5f62fd6c5bdf291e93852ccf67865ada6c76e6a07650ee97ac6"
+        },
+        {
+          "file": "/exercise-frames/wall-push-up/4.webp",
+          "sha256": "0de7b0a0dd61e0793cc97f5aecdd03af7a7f51b1dd70ebd48042b91cc1a18f93"
         }
       ]
     },
@@ -463,6 +467,10 @@
       "frames": [
         {
           "file": "/exercise-frames/scapular-squeeze/0.webp",
+          "sha256": "936aaa202d5726c294c254562e62e22b87074bc7731a453a55e2398efabd4e6e"
+        },
+        {
+          "file": "/exercise-frames/scapular-squeeze/1.webp",
           "sha256": "8c88e04d235171a4556c1f6d13ba64f9c79310db678ab021af7f1238984c1fe4"
         }
       ]
@@ -2029,6 +2037,18 @@
         {
           "file": "/exercise-frames/barbell-front-squat/1.webp",
           "sha256": "8ec85d52177a673ebe95fa6a1b5df2c2c48ecdbc97ab2d98773f8221b910b937"
+        },
+        {
+          "file": "/exercise-frames/barbell-front-squat/2.webp",
+          "sha256": "6811f3ad762425f3d67bced8978907a07eb008a4099803920d00ed0a48e84465"
+        },
+        {
+          "file": "/exercise-frames/barbell-front-squat/3.webp",
+          "sha256": "8901f86d768bbf0be95bb3916f075b31bff39ee7910d1babac609d1778d1e920"
+        },
+        {
+          "file": "/exercise-frames/barbell-front-squat/4.webp",
+          "sha256": "a55af835b2166f19457f3421311cc5a17ea6b34803fa7a1c3afcae46ac38d4fd"
         }
       ]
     },
@@ -3325,6 +3345,18 @@
         {
           "file": "/exercise-frames/bulk-bb-front-squat/1.webp",
           "sha256": "8ec85d52177a673ebe95fa6a1b5df2c2c48ecdbc97ab2d98773f8221b910b937"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-front-squat/2.webp",
+          "sha256": "6811f3ad762425f3d67bced8978907a07eb008a4099803920d00ed0a48e84465"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-front-squat/3.webp",
+          "sha256": "8901f86d768bbf0be95bb3916f075b31bff39ee7910d1babac609d1778d1e920"
+        },
+        {
+          "file": "/exercise-frames/bulk-bb-front-squat/4.webp",
+          "sha256": "a55af835b2166f19457f3421311cc5a17ea6b34803fa7a1c3afcae46ac38d4fd"
         }
       ]
     },
@@ -4081,10 +4113,18 @@
         },
         {
           "file": "/exercise-frames/bulk-db-kickback-tricep-db/1.webp",
-          "sha256": "4314e61fe4dd9480b658093ed7a9c215d2a0e57f42f1bcc96eb4956cb6a27d75"
+          "sha256": "34caae5ebfed24a7bad0dc02e51c3d320d536836ab94d8b7f4912c144e434187"
         },
         {
           "file": "/exercise-frames/bulk-db-kickback-tricep-db/2.webp",
+          "sha256": "4314e61fe4dd9480b658093ed7a9c215d2a0e57f42f1bcc96eb4956cb6a27d75"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-kickback-tricep-db/3.webp",
+          "sha256": "cce14bbc83496bdf9a08e2a453ef6ad7c86d952e886e537b13795af9048778b5"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-kickback-tricep-db/4.webp",
           "sha256": "55bcdb618a6800746ee542fec4fd5c120b9fa4c0e522ade550cdf481a2de3da0"
         }
       ]
@@ -4095,15 +4135,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-db-oh-tricep-single-db/0.webp",
-          "sha256": "63fd58f0349baa273bdda9d68873212742f42745dd92e57c5eefa033d51af5d0"
+          "sha256": "173037c0bfd857f6f002b64c8c2026ac0ea94485541fd12adfb97625303f8662"
         },
         {
           "file": "/exercise-frames/bulk-db-oh-tricep-single-db/1.webp",
-          "sha256": "ff7ff58462f1b3136b6d8801b270aef4ee27e7023c334269ca507039832bed00"
+          "sha256": "13b71088cc1aba876e3adb8148cab3fbd4c4dcad6ff1353dcdd30056a5c8c285"
         },
         {
           "file": "/exercise-frames/bulk-db-oh-tricep-single-db/2.webp",
-          "sha256": "5c816baa0e151a27c0b5528904bd0afcee8a54be3150afdda4dbdda7c464e6b0"
+          "sha256": "aabd306b6d00a4d15a9d5556628be682c16bef0c83e6ecc1e7c6466d33a0f919"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-oh-tricep-single-db/3.webp",
+          "sha256": "01f4bbddf91b615b9dbebd1c72c015082d4779bc8cc88cbf04c7e0da603cbbeb"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-oh-tricep-single-db/4.webp",
+          "sha256": "03c7ac8d812184a0b942ead8f9d4a09fe90520dc09c9564a65c1eeee31eaf34f"
         }
       ]
     },
@@ -4177,10 +4225,18 @@
         },
         {
           "file": "/exercise-frames/bulk-db-man-maker-db/1.webp",
-          "sha256": "471bd7a292dd31ce3d1b3cd9629feb24c9ffb4637d8049e6dc06f326634e5821"
+          "sha256": "bd1a2f3990e2896a36a035d878dbe898e104b5d495d4fbf4967dd33e3e3732b8"
         },
         {
           "file": "/exercise-frames/bulk-db-man-maker-db/2.webp",
+          "sha256": "471bd7a292dd31ce3d1b3cd9629feb24c9ffb4637d8049e6dc06f326634e5821"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-man-maker-db/3.webp",
+          "sha256": "599a977c5215f8466a203fa710b21c7343e9b3616d11d139eb89f7fc1f2e51c4"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-man-maker-db/4.webp",
           "sha256": "9d49bbbbc4a909ae037d20087cad8df2c470acb2eef4095324d5ddfb571b44bb"
         }
       ]
@@ -4195,10 +4251,18 @@
         },
         {
           "file": "/exercise-frames/bulk-db-devil-press-db/1.webp",
-          "sha256": "320004e7641f7bf0778242c22b8cdd5b95f34f39606bafe2a35ddb995d291ae4"
+          "sha256": "f2c04dcd15496d4ff96ff4f1e020685c1ecc5ea155cb6338b6f8817ab192a865"
         },
         {
           "file": "/exercise-frames/bulk-db-devil-press-db/2.webp",
+          "sha256": "320004e7641f7bf0778242c22b8cdd5b95f34f39606bafe2a35ddb995d291ae4"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-devil-press-db/3.webp",
+          "sha256": "3bbc7d73f84f8f0292dbd89868d757508d658bdea24b57aeeeeb0bda58434de7"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-devil-press-db/4.webp",
           "sha256": "6ebd9949540230a95863339c7f7fddd4209e00695e75cfa5129f6201749288fc"
         }
       ]
@@ -4239,10 +4303,18 @@
         },
         {
           "file": "/exercise-frames/bulk-db-single-db-swing/1.webp",
-          "sha256": "5bf59732b8d45a28d1200f12b0db83b9d91668b3c0b628ff73d31a3e0fa52cfc"
+          "sha256": "c5345754c8d53ba2b995fb040e6c99bbe7fa81971a842b22ab35bd76707d1100"
         },
         {
           "file": "/exercise-frames/bulk-db-single-db-swing/2.webp",
+          "sha256": "5bf59732b8d45a28d1200f12b0db83b9d91668b3c0b628ff73d31a3e0fa52cfc"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-single-db-swing/3.webp",
+          "sha256": "5402195fdfcc861ff1c2e7f7ea5f44024bc5165139e2a9c8937568d48a9c0e26"
+        },
+        {
+          "file": "/exercise-frames/bulk-db-single-db-swing/4.webp",
           "sha256": "d4201a6f5f3303adb8938e61de7ebdee3a243c0184fa9a8956765c05874e1b4b"
         }
       ]
@@ -4257,10 +4329,14 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-crossover-high/1.webp",
-          "sha256": "78cf04ef6eb314f6553b6e4e7cd4e4dd6465d6d4947cf91323bdbf9167cc6fe2"
+          "sha256": "222be786ee98460699ac04f417fd9e47c9b8d800b781db1921890b7be2341496"
         },
         {
           "file": "/exercise-frames/bulk-cab-crossover-high/2.webp",
+          "sha256": "78cf04ef6eb314f6553b6e4e7cd4e4dd6465d6d4947cf91323bdbf9167cc6fe2"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-high/3.webp",
           "sha256": "122102a2f0d62982d96ff2115b9472ea300e6238a014cdbd004d9437da3264bf"
         }
       ]
@@ -4275,10 +4351,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-crossover-low/1.webp",
-          "sha256": "655b6cfd2f6911b52f6dcaed30d691c4e4a45814a571b91b5c1f46c51bdf1a93"
+          "sha256": "700b4bf867605da81f77ec35a78308b3cca1a5e08d9e4dd44c3f800ee5c1cee3"
         },
         {
           "file": "/exercise-frames/bulk-cab-crossover-low/2.webp",
+          "sha256": "655b6cfd2f6911b52f6dcaed30d691c4e4a45814a571b91b5c1f46c51bdf1a93"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-low/3.webp",
+          "sha256": "3aa76e26e5b406f0abe94c474c85a8b24026be49bf6b5ece73268ceb7ad4cda2"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-crossover-low/4.webp",
           "sha256": "afd57007350b4e37ece35092a38e296b8daa860af9e3e3f2e4eb12bbccb80b2e"
         }
       ]
@@ -4293,10 +4377,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-seated-row-close/1.webp",
-          "sha256": "6bc8baa3b4bfd164ca474dea8e043fefb563e47c7d9b35b16025de4e7e5ffb60"
+          "sha256": "c3211cd90e148f6c4330bf67179ba4e3e629ecee66f48075198a96d698c5f5c4"
         },
         {
           "file": "/exercise-frames/bulk-cab-seated-row-close/2.webp",
+          "sha256": "6bc8baa3b4bfd164ca474dea8e043fefb563e47c7d9b35b16025de4e7e5ffb60"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-seated-row-close/3.webp",
+          "sha256": "da880164b99e485d60fe1fb7351e4ffc7a394b617bca03911dc3b98ed77f0981"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-seated-row-close/4.webp",
           "sha256": "296977414dca86620f3c0152da13b70bb2c728b5910ad3fe95e9446c6669c731"
         }
       ]
@@ -4307,15 +4399,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/0.webp",
-          "sha256": "1dc456d676c25ec84d87038f104b922f3c4f52d85744badbfa3cf99c106be0fa"
+          "sha256": "0a19c8a7902995cc292bc1f76b68dc3474016783b437fb7955bd0d119b46081b"
         },
         {
           "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/1.webp",
-          "sha256": "841feed4f08a027f68be27a4d41897e12ff81c95ea2d1b523f0bd916f69abcfc"
+          "sha256": "3e5cbfd112f96b7eeb894ba9c6e8b585556e8dbf9ec9c17b0fe7dee7d2c53dda"
         },
         {
           "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/2.webp",
-          "sha256": "9ce1919b2417e479946bd488af48d8a3978a37ad794192b514819f1b0bdc8fef"
+          "sha256": "a2939e8ac000ce0388a77a9205a93fdc779319b6f733cd470e61eab0e29fafaf"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/3.webp",
+          "sha256": "d4a73e2d84a595d64f9ca6b46c0ebf7371b4cdd9245e3b071b1cbfe857b752ed"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-wide/4.webp",
+          "sha256": "ad3320206ba4434d34cadfae75d13ca4c61f78092d440932ca2f618902350ff5"
         }
       ]
     },
@@ -4329,10 +4429,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-lat-pulldown-close/1.webp",
-          "sha256": "58e13caa87ef51929dbef1fb6f60be30984d626bf39bbf8335618f75a5de3eb9"
+          "sha256": "557761b445cd20936baaf8e936345d9c41f617926007bafbd156a289871b3993"
         },
         {
           "file": "/exercise-frames/bulk-cab-lat-pulldown-close/2.webp",
+          "sha256": "58e13caa87ef51929dbef1fb6f60be30984d626bf39bbf8335618f75a5de3eb9"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-close/3.webp",
+          "sha256": "4584a7cb9ce7ba2c644bce615f83c0cf0b349fdba9bdd6d1ef4de03c7ff46587"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lat-pulldown-close/4.webp",
           "sha256": "a4b795ee61acd965eaf97ee1cb442acc6ab9f4626fa21b9af6e1f1788ee841c1"
         }
       ]
@@ -4347,10 +4455,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/1.webp",
-          "sha256": "fb07c27d0aa29555353069ab25eb654a27c7a4e405694ab39e7387cebb52a335"
+          "sha256": "fbe3eaad7ce2939ea9063ffd5696bfa0c2ed2eebdce725a51984f54f9e4cb10e"
         },
         {
           "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/2.webp",
+          "sha256": "fb07c27d0aa29555353069ab25eb654a27c7a4e405694ab39e7387cebb52a335"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/3.webp",
+          "sha256": "c3167abbd31d3db74d48c46d408aba8539f522c80de27962bf7114df999a749a"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-straight-arm-pulldown/4.webp",
           "sha256": "0aa0af4c679b88ca33a4e20cac2ceb174034e897929efce9252a18ff3940a82e"
         }
       ]
@@ -4365,10 +4481,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-face-pull-cable/1.webp",
-          "sha256": "f9b5ad024b6aa33c0bb755b272fdae158b3f3dca2a707910899dd85878913bd7"
+          "sha256": "8b80732bfca6d0b35635b939ea541cac114817b8701f3c72dbaf081156dedc80"
         },
         {
           "file": "/exercise-frames/bulk-cab-face-pull-cable/2.webp",
+          "sha256": "f9b5ad024b6aa33c0bb755b272fdae158b3f3dca2a707910899dd85878913bd7"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-face-pull-cable/3.webp",
+          "sha256": "eab288da1192df34747bc90cace646796acd87a1efec4062e171d369f8a07f50"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-face-pull-cable/4.webp",
           "sha256": "8ac6af95798f0f5d9b5c8275b1b8e8ab7e593246375a7a66ebbaae3dd0efe9bd"
         }
       ]
@@ -4379,15 +4503,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-cab-rope-pushdown/0.webp",
-          "sha256": "4a740aa7bb068b43ac4a05ee86675a8f57dbb81c8521f885c7e2dd5e021fabce"
+          "sha256": "0103d8bbd5f198243dc027f63be6fabc42e54d8113199a57f3df5df5c1449b8a"
         },
         {
           "file": "/exercise-frames/bulk-cab-rope-pushdown/1.webp",
-          "sha256": "c1a29b3c73026e441054d6a49eff49c38d720db3069c5b0ecafe49526e06c078"
+          "sha256": "3b4f7bbc616390def0c287dd3cb27b91cfd175c0cafd0e31df401c9e6f8b9f0a"
         },
         {
           "file": "/exercise-frames/bulk-cab-rope-pushdown/2.webp",
-          "sha256": "0b0030a73f1d52fbec6b26e07763503170a90a4107523575acc629d80798fa31"
+          "sha256": "d5f436903284dbeb27d36979f57fdade0608c172c9edb89ae0c402d5b08b934e"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-rope-pushdown/3.webp",
+          "sha256": "fe01fb2e218ca316f4f240daa263b02d1ecfde3e51403adbd85da9f05285da90"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-rope-pushdown/4.webp",
+          "sha256": "862635284fe65d7a43a637ef242ddc2c73eed9171efe2100126d0d30fbe5d8e1"
         }
       ]
     },
@@ -4401,10 +4533,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-oh-tricep-cable/1.webp",
-          "sha256": "26f5b7590ce59fb8bf2b350451d4cdd9d7a47c6c31efdf693e3039e39b085bae"
+          "sha256": "471a244d2526c424748b8a031aa926d508bd048977d4b47d37be2998c5094c8b"
         },
         {
           "file": "/exercise-frames/bulk-cab-oh-tricep-cable/2.webp",
+          "sha256": "26f5b7590ce59fb8bf2b350451d4cdd9d7a47c6c31efdf693e3039e39b085bae"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-oh-tricep-cable/3.webp",
+          "sha256": "f98c8f97170c69cd3fcc1434f9e04b1e02d3fd560baf8ef00e6cfef0e41e359a"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-oh-tricep-cable/4.webp",
           "sha256": "7a107fef76bc51c98f6cdfc5db714cb2471af6d5acecdcc0118255cf83ab268a"
         }
       ]
@@ -4451,10 +4591,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-woodchop-down/1.webp",
-          "sha256": "f0eea05e41e8c169972cc522c31db1abbdd3d4057a5a2efe1a8978ba889b2bf6"
+          "sha256": "c5cd205fdb7fd89f26bbbf94632079d869cfd46830ab73992777389b856487c0"
         },
         {
           "file": "/exercise-frames/bulk-cab-woodchop-down/2.webp",
+          "sha256": "f0eea05e41e8c169972cc522c31db1abbdd3d4057a5a2efe1a8978ba889b2bf6"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-woodchop-down/3.webp",
+          "sha256": "1141c287db0d232568184ae30fe0fa453872147d7903d381505c584cf5066f8d"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-woodchop-down/4.webp",
           "sha256": "1cad4b875d782cf1d2b3841f43107420550276ce3f5198a690c3c6e64dd7850d"
         }
       ]
@@ -4469,10 +4617,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-woodchop-up/1.webp",
-          "sha256": "d935d8bfb0db35cb671dbbf0e039d2be4dcba990a601b60bd6084351a7f6835d"
+          "sha256": "8892732bd9928fa09fd67a2fe41e6088f6d394736d552baf23541aa5656bb176"
         },
         {
           "file": "/exercise-frames/bulk-cab-woodchop-up/2.webp",
+          "sha256": "d935d8bfb0db35cb671dbbf0e039d2be4dcba990a601b60bd6084351a7f6835d"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-woodchop-up/3.webp",
+          "sha256": "9ed6faea1d17ea1363b4d7f9488e07f48c9ba5185d02aba9d52d22528ed40942"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-woodchop-up/4.webp",
           "sha256": "844ce52b4410a38155065ad2de0ea5dd5f9acb4cdaa679f9c27c10ad97c26cfb"
         }
       ]
@@ -4487,10 +4643,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-pallof-cable/1.webp",
-          "sha256": "af9d7f4b443d5feef76b18b9b64d1080fb8db047711cd3ca3324a30978dda0d1"
+          "sha256": "ab23b083de7237c9beb9cae69374f88cc73ec7bb890042f41b6d993dba0c1176"
         },
         {
           "file": "/exercise-frames/bulk-cab-pallof-cable/2.webp",
+          "sha256": "af9d7f4b443d5feef76b18b9b64d1080fb8db047711cd3ca3324a30978dda0d1"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-pallof-cable/3.webp",
+          "sha256": "f8aeee5b0f2d3f370f6804d2742da51cf6c89fe632600bca043178b84f283106"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-pallof-cable/4.webp",
           "sha256": "ce8f23485e74b43e0a3dd6de88e857cfa9313fb1b7f4bf6fd1f0405a09149e6a"
         }
       ]
@@ -4505,10 +4669,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-hip-abduction-cable/1.webp",
-          "sha256": "40166bd16b590fb85c9f222e829e8f617434d5aaef1ecfbac90b35737edd4aa7"
+          "sha256": "cd741632619ecdf1f54771a917b2cd7adf9b5bb370020bb5d7e0f0effd6bc2df"
         },
         {
           "file": "/exercise-frames/bulk-cab-hip-abduction-cable/2.webp",
+          "sha256": "40166bd16b590fb85c9f222e829e8f617434d5aaef1ecfbac90b35737edd4aa7"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-hip-abduction-cable/3.webp",
+          "sha256": "a81569e07292df7fee319a35d1dacc7ea7e29b29ec4b986dcd3b278afe44707e"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-hip-abduction-cable/4.webp",
           "sha256": "361a43d5704d83eac645e5860fc4c32e8ae01a746defe8bd52f9d2b25b89595d"
         }
       ]
@@ -4519,15 +4691,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-cab-glute-kickback-cable/0.webp",
-          "sha256": "da1ff65f1a379865af5bd64cc5da0255162a56c4230ed1416adb79f32cfc226e"
+          "sha256": "3d58c41c5043d0ce379d5dacf1dcb9d3e1da4db2e230bbfad46f66f3e74bb14e"
         },
         {
           "file": "/exercise-frames/bulk-cab-glute-kickback-cable/1.webp",
-          "sha256": "a0add235bfeb35b09c922633d2b377c13958bd77ebf8db8d9f0af01d1f8f624b"
+          "sha256": "ee93314f0609f9c1038204d0a13ffb02277e01a2fe2dd08f0cc292d17f24dec5"
         },
         {
           "file": "/exercise-frames/bulk-cab-glute-kickback-cable/2.webp",
-          "sha256": "319d0c56a334ab947250ebe4e6acde5b62a35972a25eddf5b406c30bc20ce581"
+          "sha256": "f0b22f7f0058f319e92d23827fce06298140d18a87eb0ebbcd8ae7967ed78b3e"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-glute-kickback-cable/3.webp",
+          "sha256": "e430f43eecf6e0eb800d15dcd62a9e2d7a46277d66d92c4574296d4f8a8ebc30"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-glute-kickback-cable/4.webp",
+          "sha256": "39ee9ed25b278ece723c560efcba9af88d766efebfdd3b5311a2532ce46202ef"
         }
       ]
     },
@@ -4545,6 +4725,10 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-goblet-cable-squat/2.webp",
+          "sha256": "1b0796de65de54d1dcdf2f085e02b1555551cea5249f14b4548727b0b75a9fce"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-goblet-cable-squat/3.webp",
           "sha256": "643045ea5aec44e5f53391507628ab278839cc32db332ebbf2d7c9c4d01ed7a7"
         }
       ]
@@ -4559,10 +4743,18 @@
         },
         {
           "file": "/exercise-frames/bulk-cab-lunge-cable/1.webp",
-          "sha256": "c1d718d3e90a7cb9138a1928d7999ee4c8dec29da283b7dfb06cd43fd3f1eefe"
+          "sha256": "3fefd4ff1c10acf186b5846d1075f8f4065099e51dd816e3a05b626e33d026c0"
         },
         {
           "file": "/exercise-frames/bulk-cab-lunge-cable/2.webp",
+          "sha256": "c1d718d3e90a7cb9138a1928d7999ee4c8dec29da283b7dfb06cd43fd3f1eefe"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lunge-cable/3.webp",
+          "sha256": "0d6f2129e221ac114022229b45b4213ff49f94ca4e1ff169627644ad7e5be7f0"
+        },
+        {
+          "file": "/exercise-frames/bulk-cab-lunge-cable/4.webp",
           "sha256": "6c58068057eb1d53faa8bce8675a5f8418bec23ccca493da853d66aa0822e260"
         }
       ]
@@ -4595,6 +4787,10 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-goblet-squat-kb/2.webp",
+          "sha256": "97592a7ef9050b0ffe61ad8b1bbd1361004d66aaa1e20d7dc3a7cd1252801934"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-goblet-squat-kb/3.webp",
           "sha256": "9badbaa0ca92ecd8e79f9bd8aa40121513fc97b8c07df64ea63c63567bf0e23a"
         }
       ]
@@ -4635,10 +4831,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-clean-kb/1.webp",
-          "sha256": "c3c864a4d6bed6eaa493fa1d96cb17df0891cb81be34c9e1e42b0adb35e575a8"
+          "sha256": "0c76124207c957bc1072187ce2489a04de822c68424fea6ec9985d012cba0171"
         },
         {
           "file": "/exercise-frames/bulk-kb-clean-kb/2.webp",
+          "sha256": "c3c864a4d6bed6eaa493fa1d96cb17df0891cb81be34c9e1e42b0adb35e575a8"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-clean-kb/3.webp",
+          "sha256": "616589602844599deb9c82ba98c22ae1c7d3a8bcc2431229bf849c0e83c10f4b"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-clean-kb/4.webp",
           "sha256": "4f7a875179b317e54577ed2155d41d07578f58547202b5c5ef1b1815ef99797c"
         }
       ]
@@ -4653,10 +4857,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-snatch-single-kb/1.webp",
-          "sha256": "4fab06b035b8e16720a1da211033b6606848f03cbe87fadfbeaaebc2b455d5cd"
+          "sha256": "21dd20c7549c5686e4d1668ce604c2bc9aeefab6effc14b5635017af402a2f94"
         },
         {
           "file": "/exercise-frames/bulk-kb-snatch-single-kb/2.webp",
+          "sha256": "4fab06b035b8e16720a1da211033b6606848f03cbe87fadfbeaaebc2b455d5cd"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-snatch-single-kb/3.webp",
+          "sha256": "b9a24e3727d785eeee3306061bcf717cbd7de9177ee5fd38ed6f02815f5c4a2b"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-snatch-single-kb/4.webp",
           "sha256": "e7b04f26b1bac5f597650fa76230e2edaab16fdb24970b1bf72d43ed72c4b792"
         }
       ]
@@ -4671,10 +4883,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-push-press-kb/1.webp",
-          "sha256": "b4432f165cdcdbeee854bc5df63ae4ae9d559629fb8c1bfb103cf6b58ba045c7"
+          "sha256": "35208f3c750a2f50d5af74e419cc96e4ef7e76f301a67735d9edbfa717736c4c"
         },
         {
           "file": "/exercise-frames/bulk-kb-push-press-kb/2.webp",
+          "sha256": "b4432f165cdcdbeee854bc5df63ae4ae9d559629fb8c1bfb103cf6b58ba045c7"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-push-press-kb/3.webp",
+          "sha256": "cc5a79efb607b847d6970bee17a297f10283b85caf890bd21611269b93037956"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-push-press-kb/4.webp",
           "sha256": "9326f9a9ca23678a6e3eb798ba4ff75383108312e0f88a1f5f301b6e5e896a03"
         }
       ]
@@ -4689,10 +4909,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-front-squat-double-kb/1.webp",
-          "sha256": "3e346163c0d39144153bbeab6755e8d3c8422690fd228f463841783140335af1"
+          "sha256": "b00f160bc0287ccb5091232bf0005e1a8f3291cc2525f9b7b25f4eb226687b94"
         },
         {
           "file": "/exercise-frames/bulk-kb-front-squat-double-kb/2.webp",
+          "sha256": "3e346163c0d39144153bbeab6755e8d3c8422690fd228f463841783140335af1"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-front-squat-double-kb/3.webp",
+          "sha256": "d0fe4e6929444ebbe06d2adc80149b828bd25a4a3a231bbecf763ac3374bd4de"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-front-squat-double-kb/4.webp",
           "sha256": "f2f255e278881faf1b74537bc56638a3c9136ed394063c1862abcdc1063be584"
         }
       ]
@@ -4711,6 +4939,10 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-military-press-kb/2.webp",
+          "sha256": "85d05b483aceae765aaf3530334827ec045030c9a415171a88a7e806c8898ffd"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-military-press-kb/3.webp",
           "sha256": "d436413eb44463d16ada2524de124d8b8cca84dc98354a71186e46569419c0c4"
         }
       ]
@@ -4725,10 +4957,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-windmill-kb/1.webp",
-          "sha256": "ba74cc36524224b432b28d408d9f8a99b83be5691005a9a3425df83184f2fe81"
+          "sha256": "7a68fc8c885ce6dea4cf7e00db932f63eef9d0909b690e48e89374eb149771ca"
         },
         {
           "file": "/exercise-frames/bulk-kb-windmill-kb/2.webp",
+          "sha256": "ba74cc36524224b432b28d408d9f8a99b83be5691005a9a3425df83184f2fe81"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-windmill-kb/3.webp",
+          "sha256": "1854b1fedad1b34226bce66dfc281377aa87e940b9e51a5de481d7d688aa0e83"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-windmill-kb/4.webp",
           "sha256": "82396ae07d60ad0fac054385f7b65fb49f40a0951ea34f02afbe0e8184fd958b"
         }
       ]
@@ -4743,10 +4983,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-figure-eight-kb/1.webp",
-          "sha256": "320b8c6a1e51aecb8baeb35fc14c1ca191037df4b2d753370e7a93ac0ae42401"
+          "sha256": "6abff496e1f1f367c6148243f59974f7f710b01649302185f23a0499b1cc9254"
         },
         {
           "file": "/exercise-frames/bulk-kb-figure-eight-kb/2.webp",
+          "sha256": "320b8c6a1e51aecb8baeb35fc14c1ca191037df4b2d753370e7a93ac0ae42401"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-figure-eight-kb/3.webp",
+          "sha256": "b859a4110185e40317888e87695b198cb8e26a93c72df095d3b38e93bffd7d39"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-figure-eight-kb/4.webp",
           "sha256": "25f14d54c11293702b65e75911a8dff19a6b65bbac870b0d130bdb67481ac04c"
         }
       ]
@@ -4775,10 +5023,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-bent-row-kb/1.webp",
-          "sha256": "af8d608c85695429a18b07faaa6c076efa55fd3dd599c12ccde1bf79e8fb613b"
+          "sha256": "3a3682ea547d2df9837dad3960e6a94c29ac48db6efb4c13eb44f5ffd3ebf317"
         },
         {
           "file": "/exercise-frames/bulk-kb-bent-row-kb/2.webp",
+          "sha256": "af8d608c85695429a18b07faaa6c076efa55fd3dd599c12ccde1bf79e8fb613b"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-bent-row-kb/3.webp",
+          "sha256": "53a93243f314d6ac3c6f8458961f62d24c90e3bd149c248f3f5caa2b3a56cd00"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-bent-row-kb/4.webp",
           "sha256": "1a0c80a1f5bb0b7561fad45f7964d8ec4d222e40a6599c685b642db0a3909d7a"
         }
       ]
@@ -4793,10 +5049,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-gorilla-row-kb/1.webp",
-          "sha256": "04a405c5141280c72292c2b4ca1cf977a09f0e027826797e684ab55c50549eab"
+          "sha256": "9f15159fde4813e74b4dc9b8b9fd6ee3c5e3a403a098e468f85294ee915c1e85"
         },
         {
           "file": "/exercise-frames/bulk-kb-gorilla-row-kb/2.webp",
+          "sha256": "04a405c5141280c72292c2b4ca1cf977a09f0e027826797e684ab55c50549eab"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-gorilla-row-kb/3.webp",
+          "sha256": "ef7cc6a7ab07c6852dfb458018c94f50dd2e05110f35593e5717a95ccae4d9fc"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-gorilla-row-kb/4.webp",
           "sha256": "8e3c26504c24f54aec9dd8cfe10d11a3c4c600fc4fe3491a1c6e9cadafc64693"
         }
       ]
@@ -4811,10 +5075,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-goblet-march-kb/1.webp",
-          "sha256": "b8a0cc2b4b4103fc68ce7f8a94c22f7a4ea2817dfd7e49cc31c7872f8f2f7d59"
+          "sha256": "5e443bfac8d950b343fb3475accc3868dc4410a0645877ddbded18c2ddeacaf0"
         },
         {
           "file": "/exercise-frames/bulk-kb-goblet-march-kb/2.webp",
+          "sha256": "b8a0cc2b4b4103fc68ce7f8a94c22f7a4ea2817dfd7e49cc31c7872f8f2f7d59"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-goblet-march-kb/3.webp",
+          "sha256": "39792e60ec1640c799aee87fc62897b874ae8d6d5f20dccaa18526288b1c9366"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-goblet-march-kb/4.webp",
           "sha256": "63babda456cf8c68b5b654bbe051e1c58935632df265b35f3aa9003eb6d5fa73"
         }
       ]
@@ -4843,10 +5115,18 @@
         },
         {
           "file": "/exercise-frames/bulk-kb-around-body-kb/1.webp",
-          "sha256": "884fde2f25a1c1311c58ab79ac20d9b4f17af4a54a20ff9f373a3c09d3a7f9f9"
+          "sha256": "b06000ce5b900c446406d9baf6bfff06f71266574c7ad4843d218764f419f827"
         },
         {
           "file": "/exercise-frames/bulk-kb-around-body-kb/2.webp",
+          "sha256": "884fde2f25a1c1311c58ab79ac20d9b4f17af4a54a20ff9f373a3c09d3a7f9f9"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-around-body-kb/3.webp",
+          "sha256": "f8c947d929216c3eeb70686f0ac816d2ecf8a3b94ead69c94cf3a4038541fcaf"
+        },
+        {
+          "file": "/exercise-frames/bulk-kb-around-body-kb/4.webp",
           "sha256": "c577ce8d76d9d53dd5958c215deeb5b116f10d47ea25a603a5561734968b9dd8"
         }
       ]
@@ -4861,10 +5141,18 @@
         },
         {
           "file": "/exercise-frames/bulk-band-squat-band/1.webp",
-          "sha256": "5fb82022aed3ed59ccb5c0c39dd6caba07f3ceb0312d86d34aa33ecda83210cf"
+          "sha256": "9514efa5a10e9bb290d8e5575f0665c700508f4b7dd08a1202a265046fa26961"
         },
         {
           "file": "/exercise-frames/bulk-band-squat-band/2.webp",
+          "sha256": "5fb82022aed3ed59ccb5c0c39dd6caba07f3ceb0312d86d34aa33ecda83210cf"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-squat-band/3.webp",
+          "sha256": "c8afa7365670a215de754d274ec1a09557da030611a8f3f7d3fa04efcee4b31f"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-squat-band/4.webp",
           "sha256": "becb31c1821113dcd91ccaeeb31a336294784f39452038606352884610612e97"
         }
       ]
@@ -4875,15 +5163,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-band-chest-press-band/0.webp",
-          "sha256": "82d2962ad4ee7b6bfdd2b4fa4e319d93bbd108be7c8b91c3d213c751dc633156"
+          "sha256": "bbdb0338ed3198c41ee7f999f800e18e94006a61035893a73dcd37184625428a"
         },
         {
           "file": "/exercise-frames/bulk-band-chest-press-band/1.webp",
-          "sha256": "3923aae8e3a1c4631f1fc4d1825ed69626eb792e4d846f3af5710014073c1003"
+          "sha256": "fa938b5f6955aa633f627c48f92811db9ce61770805ece9d13c2a9dbe5377330"
         },
         {
           "file": "/exercise-frames/bulk-band-chest-press-band/2.webp",
-          "sha256": "d0df1ee1b1b713ee75ba4237a5c76b23c75d751765a4f4c6c79f3f00ce4d6417"
+          "sha256": "7b11e77eea45ec721788d8bf3750ae2e972df9eca867000a8346cdba73fc2411"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-chest-press-band/3.webp",
+          "sha256": "27ea945595a0e6053418dd40b02e1a1cdb8c7aff9664b88ca5d5607d2ec7edad"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-chest-press-band/4.webp",
+          "sha256": "17b0c0ef6da6fc6b4238c2925c6057f048c74deb674d26eab5ce815aa99cbe3b"
         }
       ]
     },
@@ -4975,10 +5271,14 @@
         },
         {
           "file": "/exercise-frames/bulk-band-kickback-glute-band/1.webp",
-          "sha256": "7d35ac819ef7aac22f61981978cd298c2c82813e3b85645a2deccf73398caca0"
+          "sha256": "410f94d9e0fff4334925991762daa651ee8dcebf5752debf1b34d54fed7ee8c3"
         },
         {
           "file": "/exercise-frames/bulk-band-kickback-glute-band/2.webp",
+          "sha256": "7d35ac819ef7aac22f61981978cd298c2c82813e3b85645a2deccf73398caca0"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-kickback-glute-band/3.webp",
           "sha256": "11aeafc537a190e1d5c7e2359a7e1e02ca5828c7e1b8c999e32acd0f4c4e8148"
         }
       ]
@@ -4993,10 +5293,18 @@
         },
         {
           "file": "/exercise-frames/bulk-band-oh-tricep-band/1.webp",
-          "sha256": "85fe113f9d8d2ea58e48f38cb7bc17133d80bffa7fc868126473dd0b7c10d819"
+          "sha256": "2557700fbe68ec9a59459175a5731ea2e4fca42c76b15ac156919d44e422d0b6"
         },
         {
           "file": "/exercise-frames/bulk-band-oh-tricep-band/2.webp",
+          "sha256": "85fe113f9d8d2ea58e48f38cb7bc17133d80bffa7fc868126473dd0b7c10d819"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-oh-tricep-band/3.webp",
+          "sha256": "48a3e98569b509dc2852eb8a3ea37f95725e229ba0db092d0726a8f3b1aa2a3d"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-oh-tricep-band/4.webp",
           "sha256": "104693ccb4a3bed1455d1e0528ff64cdc43320a8b696e17c56522912b65a3610"
         }
       ]
@@ -5033,10 +5341,18 @@
         },
         {
           "file": "/exercise-frames/bulk-band-lateral-band/1.webp",
-          "sha256": "4fff3fb6bd3f6f80427d111136ceb6daa067e02feeae7268b77916d1665150fe"
+          "sha256": "76e3457e3d869207aa46928d5e005959cf9975fa3d2e8b9c4cfa52273f77b327"
         },
         {
           "file": "/exercise-frames/bulk-band-lateral-band/2.webp",
+          "sha256": "4fff3fb6bd3f6f80427d111136ceb6daa067e02feeae7268b77916d1665150fe"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-lateral-band/3.webp",
+          "sha256": "a2b5c33065c2e57f1f80317c1386070012d8fc182bc54a2371d38c52dab008be"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-lateral-band/4.webp",
           "sha256": "820a64b70f0511e0d30f475b42c3c4f2691d9985866c1be6aaa2de5b50f0b895"
         }
       ]
@@ -5051,10 +5367,18 @@
         },
         {
           "file": "/exercise-frames/bulk-band-gm-band/1.webp",
-          "sha256": "a910729f865a5024f93fb3a1a4a711003c95bf977dacd832b56c6b0267e4b06b"
+          "sha256": "dc0187b7d9342d0cd4783867802eed1009db80962ea58ed8c02a39a3e37a1f06"
         },
         {
           "file": "/exercise-frames/bulk-band-gm-band/2.webp",
+          "sha256": "a910729f865a5024f93fb3a1a4a711003c95bf977dacd832b56c6b0267e4b06b"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-gm-band/3.webp",
+          "sha256": "30f8c353fbdda6b7772ad91d7706634f23d68f47fe9b6f57731d6a7647635312"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-gm-band/4.webp",
           "sha256": "f18c7cfb4154502e1f7aa620c39a6e23371a9e920c34a9dcca70a9dd6bee19e4"
         }
       ]
@@ -5065,7 +5389,11 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-band-dead-bug-band/0.webp",
-          "sha256": "bbe694d97f9e83537cd716530515b3a2f9b5202abff2088269d3134eabd447f7"
+          "sha256": "77eb148280fe1f0ab78d99cee115e6f1aa1a790af1f2f6e2e8e20d67053e5cf7"
+        },
+        {
+          "file": "/exercise-frames/bulk-band-dead-bug-band/1.webp",
+          "sha256": "719d1dd4091fe0585414697a0e0a4acaaee220a494633ac4e52f0412e9ff8e09"
         }
       ]
     },
@@ -5093,10 +5421,18 @@
         },
         {
           "file": "/exercise-frames/bulk-bw-push-up-wide/1.webp",
-          "sha256": "e623c13972254a89b31a4ed49ec857072c075bcf1182c6e2a5727398e67c7091"
+          "sha256": "92898a195b9a42b9cbf6305989388d0c355104f01e1f048e88583fda206f8967"
         },
         {
           "file": "/exercise-frames/bulk-bw-push-up-wide/2.webp",
+          "sha256": "e623c13972254a89b31a4ed49ec857072c075bcf1182c6e2a5727398e67c7091"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-push-up-wide/3.webp",
+          "sha256": "258e56b5a76ebce517b28fa638388e21ff37dd519f0716166728c677dd9dd577"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-push-up-wide/4.webp",
           "sha256": "8af55c7cca30254a795245bc385705dbf48bbc9b89a16909b9a254a564509ad8"
         }
       ]
@@ -5126,15 +5462,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-bw-parallel-bar-dip/0.webp",
-          "sha256": "593b6656324a2e4b856d164c271e78c1c32ecc1bc85e4d3d0848954b8d066586"
+          "sha256": "4fb64f24c3a866587851ec34b6c890f0ee65f523553f3ca16d582c4777d7f189"
         },
         {
           "file": "/exercise-frames/bulk-bw-parallel-bar-dip/1.webp",
-          "sha256": "d0b3f19ebea5c151e75bc4b0c9c380800bda1abaef8f11b6c63bf9614592de4e"
+          "sha256": "31277fda201851e0295e1ad47b154cc0bcf13856d83b91aa13a921bac9bf3438"
         },
         {
           "file": "/exercise-frames/bulk-bw-parallel-bar-dip/2.webp",
-          "sha256": "499096ca202439c4b444223c10c4c50388cdb6dcb7ee95c137fa9fc5690055ec"
+          "sha256": "99815b7ef34d601f0fc8c722961472055dc6a6e1567f075233574fd1d0b9b2e8"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-parallel-bar-dip/3.webp",
+          "sha256": "392020944b736b9f095a8e667d2aa106ac1c5767d04f7b9a1815fb5ed12f3e32"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-parallel-bar-dip/4.webp",
+          "sha256": "9d6a0c707d861bdb4f9ccc63cc3678dbb27d2c162972aa17bd717eac9645f168"
         }
       ]
     },
@@ -5174,10 +5518,18 @@
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-wide/1.webp",
-          "sha256": "2cb1edbce6140f1fef3b87a07e754e16b192c4fdb516dc92bfaa21fd9e336af0"
+          "sha256": "90b7aca0424737107420fb52bae39158acfc0ca3f9728d6991543d0c4ef70cc3"
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-wide/2.webp",
+          "sha256": "2cb1edbce6140f1fef3b87a07e754e16b192c4fdb516dc92bfaa21fd9e336af0"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-wide/3.webp",
+          "sha256": "a9e49cb816fdd044a953614e159f93d6857926760c19f020f629ac1a504b6f75"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-wide/4.webp",
           "sha256": "03fc2fd5bd583f12c7656d5e4ca92efd5af171b1af9132ac9e2b86ccd6fa81db"
         }
       ]
@@ -5192,10 +5544,18 @@
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-neutral/1.webp",
-          "sha256": "568a85f7601881754d145fb549773516c1deb871455455200dc4bfd4c193ed3e"
+          "sha256": "86751325c12756794207f279d32765a59ca3b04eb679d2cc3699f44a31fd1b43"
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-neutral/2.webp",
+          "sha256": "568a85f7601881754d145fb549773516c1deb871455455200dc4bfd4c193ed3e"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-neutral/3.webp",
+          "sha256": "ea3c1670683094a330016810cd5ea91edbfb6b6845bf7268a56ba84c45f6d7bb"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-neutral/4.webp",
           "sha256": "fb384bae7fe07ae3d10eae396a90dc69ca10eb9cfb6c7ff05abe37887eed80b1"
         }
       ]
@@ -5210,10 +5570,18 @@
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-typewriter/1.webp",
-          "sha256": "536b1688b7623bd3ef2cb4d43d3f1b62cf4d4db9982d634b2893c9d33e43e3f7"
+          "sha256": "570a74fd817d1b459d162d98604ba69d650e4bad8b9fccc1dfa2e41138615b8c"
         },
         {
           "file": "/exercise-frames/bulk-bw-pull-up-typewriter/2.webp",
+          "sha256": "536b1688b7623bd3ef2cb4d43d3f1b62cf4d4db9982d634b2893c9d33e43e3f7"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-typewriter/3.webp",
+          "sha256": "7826936fb875e9a33bf95a81bb7022874c46ade0a57b7ff4c7a14ad4f55532b5"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-pull-up-typewriter/4.webp",
           "sha256": "a46274870db8d0a9555ee8943514f1f7c08e49b4b34e8f5699770bac9fb05f53"
         }
       ]
@@ -5238,15 +5606,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-bw-shrimp-squat-assisted/0.webp",
-          "sha256": "7b09faf104aaf5e3b44801b8fab0b2b4f7a38deef06d19e00e827a352209eb40"
+          "sha256": "01d0d6fa60176bfe6a20beed8eadc2fea4c44e22a7098da6a69aed5fbdf013a6"
         },
         {
           "file": "/exercise-frames/bulk-bw-shrimp-squat-assisted/1.webp",
-          "sha256": "622deac243d5bb2a70cad81a1456e18c7701d28a84fd95c88f62b7f92af25a44"
+          "sha256": "f81eda477acf2eab7eee1765132b3599fc32a077bf5031e1df964e2f9cc0bca1"
         },
         {
           "file": "/exercise-frames/bulk-bw-shrimp-squat-assisted/2.webp",
-          "sha256": "b42f250e5207a1cabb176b0657d43d70f5633a14ce70857e4fd34c814dbc57ef"
+          "sha256": "a98082edefec727241a2836d2b426fbd75efb08b765585a1521c656d318662d1"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-shrimp-squat-assisted/3.webp",
+          "sha256": "fe5d4d8b19a8e782fec518152f5952080537288d5718e78ad47f5c0899bdb9b1"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-shrimp-squat-assisted/4.webp",
+          "sha256": "7039f284ca0cb7a033680f5be3b2cae91b41066b4365606a9b3397393d101ffe"
         }
       ]
     },
@@ -5332,6 +5708,10 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-bw-crow-prep-bw/0.webp",
+          "sha256": "4e643b16990d36937ede47dff0f9ba56692401e06a34bb8a3e49e727bab47c51"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-crow-prep-bw/1.webp",
           "sha256": "a36222c2d0f912bb51947181bf062934c3369bacb57a80026732aa72f9f5737c"
         }
       ]
@@ -5346,10 +5726,18 @@
         },
         {
           "file": "/exercise-frames/bulk-bw-hanging-leg-raise/1.webp",
-          "sha256": "688d665a41c7c04d45a5ff9f13796c5cd37876e7446d916756954b92f8550659"
+          "sha256": "1778d44a03afff5496859cd64b4edb955c87ebdaa2798bed2fcfe37221be49bd"
         },
         {
           "file": "/exercise-frames/bulk-bw-hanging-leg-raise/2.webp",
+          "sha256": "688d665a41c7c04d45a5ff9f13796c5cd37876e7446d916756954b92f8550659"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-hanging-leg-raise/3.webp",
+          "sha256": "14e31b5692b377093217fc7c6735dfea3c62066df1bad54497debfe37f909c78"
+        },
+        {
+          "file": "/exercise-frames/bulk-bw-hanging-leg-raise/4.webp",
           "sha256": "5b234577a3c324be748c6c5a68cb530bec05fc84273a417e36cf57990a662834"
         }
       ]
@@ -5364,7 +5752,7 @@
         },
         {
           "file": "/exercise-frames/bulk-mach-leg-press/1.webp",
-          "sha256": "e151f288956bb9c40d8a4b158cd967e738180ab41a2f57866a26d3b2fa89566b"
+          "sha256": "d4ff700f48c5478801aaa0d1de7dfab2307ba3ede557f21fd3e7810c2ae66e6b"
         }
       ]
     },
@@ -5410,15 +5798,23 @@
       "frames": [
         {
           "file": "/exercise-frames/bulk-mach-lat-machine/0.webp",
-          "sha256": "1dc456d676c25ec84d87038f104b922f3c4f52d85744badbfa3cf99c106be0fa"
+          "sha256": "0a19c8a7902995cc292bc1f76b68dc3474016783b437fb7955bd0d119b46081b"
         },
         {
           "file": "/exercise-frames/bulk-mach-lat-machine/1.webp",
-          "sha256": "841feed4f08a027f68be27a4d41897e12ff81c95ea2d1b523f0bd916f69abcfc"
+          "sha256": "3e5cbfd112f96b7eeb894ba9c6e8b585556e8dbf9ec9c17b0fe7dee7d2c53dda"
         },
         {
           "file": "/exercise-frames/bulk-mach-lat-machine/2.webp",
-          "sha256": "9ce1919b2417e479946bd488af48d8a3978a37ad794192b514819f1b0bdc8fef"
+          "sha256": "a2939e8ac000ce0388a77a9205a93fdc779319b6f733cd470e61eab0e29fafaf"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-lat-machine/3.webp",
+          "sha256": "d4a73e2d84a595d64f9ca6b46c0ebf7371b4cdd9245e3b071b1cbfe857b752ed"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-lat-machine/4.webp",
+          "sha256": "ad3320206ba4434d34cadfae75d13ca4c61f78092d440932ca2f618902350ff5"
         }
       ]
     },
@@ -5478,7 +5874,7 @@
         },
         {
           "file": "/exercise-frames/bulk-mach-hack-squat/1.webp",
-          "sha256": "6689f9dc14a804af9c95d2910959f75162b3abca24abf3864b4ed159c20e9bdb"
+          "sha256": "66b2f6277f9247660e35feff8fb02f086f308f7ebf63b47da947d582c2ed8eee"
         }
       ]
     },
@@ -5533,6 +5929,10 @@
         },
         {
           "file": "/exercise-frames/bulk-mach-pec-deck/1.webp",
+          "sha256": "bae5a8f12c3a1d83e8451a7896580f94517401cda293783ba5a611861510da0e"
+        },
+        {
+          "file": "/exercise-frames/bulk-mach-pec-deck/2.webp",
           "sha256": "eeff00d9f3aa3dd0a8e5f9745fb8cd5bab9dac5ca034f6aaea254515c23070f6"
         }
       ]
@@ -5661,6 +6061,10 @@
         },
         {
           "file": "/exercise-frames/bulk-core-v-ups/2.webp",
+          "sha256": "916c2df89ed85e234649806c5e356394730f99c1f3d2d0bc31d2701826be601d"
+        },
+        {
+          "file": "/exercise-frames/bulk-core-v-ups/3.webp",
           "sha256": "72dfe66f7b54b032a82c25545e40c42e688a87ec2a5b6f46e15e54d4af801822"
         }
       ]
